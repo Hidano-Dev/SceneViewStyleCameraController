@@ -24,7 +24,7 @@
   - 操作内容の録画・リプレイ
 - **Adjacent expectations**:
   - 対象 `Camera` の `transform` と `fieldOfView` を直接書き換えるため、他のカメラ制御スクリプトと同時使用する場合は利用側で調整すること
-  - Unity の新旧 Input System のどちらを採用するかは設計フェーズで確定する（本要求では入力抽象を前提とする）
+  - 入力取得は Unity の新 Input System（`com.unity.inputsystem`）のみを前提とし、旧 `UnityEngine.Input` は使用しない
 
 ## Requirements
 
