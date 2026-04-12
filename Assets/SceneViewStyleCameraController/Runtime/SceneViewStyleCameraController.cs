@@ -26,6 +26,8 @@ namespace SceneViewStyleCameraController
         [SerializeField] private float fovSensitivity = 2.0f;
 
         private CameraState _cameraState;
+        private CameraState _initialCameraState;
+        private float _initialFov;
         private InputReaderService _inputReader;
         private bool _isActive;
         private float _lastValidInitialPivotDistance = 10f;
@@ -115,6 +117,15 @@ namespace SceneViewStyleCameraController
 
             var frame = _inputReader.ReadFrame();
 
+            // Ctrl+R → 初期状態にリセット
+            if (frame.isCtrlHeld && frame.isRPressed)
+            {
+                _cameraState = _initialCameraState;
+                _currentFov = _initialFov;
+                WriteCameraState();
+                return;
+            }
+
             bool isDragging = frame.isLeftButtonHeld || frame.isRightButtonHeld || frame.isMiddleButtonHeld;
             bool dragBlocked = frame.isDragBlockedByUI && isDragging;
             bool hasScrollInput = Mathf.Abs(frame.scrollDelta) > 0f;
@@ -186,7 +197,9 @@ namespace SceneViewStyleCameraController
                 initialPivotDistance
             );
 
+            _initialCameraState = _cameraState;
             _currentFov = targetCamera.fieldOfView;
+            _initialFov = _currentFov;
             _inputReader = new InputReaderService();
             _lastTargetCamera = targetCamera;
             _isActive = true;

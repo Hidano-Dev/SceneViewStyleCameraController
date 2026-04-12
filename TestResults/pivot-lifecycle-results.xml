@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="16" result="Passed" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.0513634">
+  <test-suite type="TestSuite" id="1000" name="SceneViewStyleCameraController" fullname="SceneViewStyleCameraController" runstate="Runnable" testcasecount="176" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.051363" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1191" name="SceneViewStyleCameraController.Tests.dll" fullname="D:/Personal/Repositries/SceneViewStyleCameraController/Library/ScriptAssemblies/SceneViewStyleCameraController.Tests.dll" runstate="Runnable" testcasecount="176" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.043759" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24260" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1192" name="SceneViewStyleCameraController" fullname="SceneViewStyleCameraController" runstate="Runnable" testcasecount="176" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.039580" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1193" name="Tests" fullname="SceneViewStyleCameraController.Tests" runstate="Runnable" testcasecount="176" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.037331" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1143" name="PivotLifecycleIntegrationTests" fullname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests" classname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.033450" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1154" name="Dolly_Backward_PivotPoint_Unchanged_DistanceIncreased" fullname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests.Dolly_Backward_PivotPoint_Unchanged_DistanceIncreased" methodname="Dolly_Backward_PivotPoint_Unchanged_DistanceIncreased" classname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests" runstate="Runnable" seed="1027203386" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.011582" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1155" name="Dolly_ClampedAtMinDistance_PivotPointUnchanged" fullname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests.Dolly_ClampedAtMinDistance_PivotPointUnchanged" methodname="Dolly_ClampedAtMinDistance_PivotPointUnchanged" classname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests" runstate="Runnable" seed="522881612" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.000818" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1153" name="Dolly_PivotPoint_Unchanged_DistanceUpdated" fullname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests.Dolly_PivotPoint_Unchanged_DistanceUpdated" methodname="Dolly_PivotPoint_Unchanged_DistanceUpdated" classname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests" runstate="Runnable" seed="508717903" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.000334" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1152" name="FlyThrough_MultipleAxes_PivotFollowsExactly" fullname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests.FlyThrough_MultipleAxes_PivotFollowsExactly" methodname="FlyThrough_MultipleAxes_PivotFollowsExactly" classname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests" runstate="Runnable" seed="1837973764" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.000551" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1151" name="FlyThrough_PivotPoint_MovesWithCamera_DistancePreserved" fullname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests.FlyThrough_PivotPoint_MovesWithCamera_DistancePreserved" methodname="FlyThrough_PivotPoint_MovesWithCamera_DistancePreserved" classname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests" runstate="Runnable" seed="1533494630" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.000237" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1157" name="Fov_ClampedAtMinDistance_PivotPointUnchanged" fullname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests.Fov_ClampedAtMinDistance_PivotPointUnchanged" methodname="Fov_ClampedAtMinDistance_PivotPointUnchanged" classname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests" runstate="Runnable" seed="1988731459" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.000652" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1156" name="Fov_PivotPoint_Unchanged_DistanceUpdated" fullname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests.Fov_PivotPoint_Unchanged_DistanceUpdated" methodname="Fov_PivotPoint_Unchanged_DistanceUpdated" classname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests" runstate="Runnable" seed="958505509" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.001388" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1149" name="LookAround_PivotPoint_RelocatedToNewForward_DistancePreserved" fullname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests.LookAround_PivotPoint_RelocatedToNewForward_DistancePreserved" methodname="LookAround_PivotPoint_RelocatedToNewForward_DistancePreserved" classname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests" runstate="Runnable" seed="1107104258" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.000655" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1146" name="OnEnable_PivotDistance_MatchesActualDistance" fullname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests.OnEnable_PivotDistance_MatchesActualDistance" methodname="OnEnable_PivotDistance_MatchesActualDistance" classname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests" runstate="Runnable" seed="1584144812" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.000219" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1145" name="OnEnable_PivotPoint_ArbitraryOrientation" fullname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests.OnEnable_PivotPoint_ArbitraryOrientation" methodname="OnEnable_PivotPoint_ArbitraryOrientation" classname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests" runstate="Runnable" seed="1624950082" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.000209" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1144" name="OnEnable_PivotPoint_SetToForwardTimesInitialDistance" fullname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests.OnEnable_PivotPoint_SetToForwardTimesInitialDistance" methodname="OnEnable_PivotPoint_SetToForwardTimesInitialDistance" classname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests" runstate="Runnable" seed="1544199275" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.000238" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1148" name="OnValidate_NegativeInitialPivotDistance_LogsWarningAndReverts" fullname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests.OnValidate_NegativeInitialPivotDistance_LogsWarningAndReverts" methodname="OnValidate_NegativeInitialPivotDistance_LogsWarningAndReverts" classname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests" runstate="Runnable" seed="1872945434" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.003333" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SceneViewStyleCameraController] initialPivotDistance must be greater than 0. Reverting to previous valid value (5).
+]]></output>
+            </test-case>
+            <test-case id="1147" name="OnValidate_ZeroInitialPivotDistance_LogsWarningAndReverts" fullname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests.OnValidate_ZeroInitialPivotDistance_LogsWarningAndReverts" methodname="OnValidate_ZeroInitialPivotDistance_LogsWarningAndReverts" classname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests" runstate="Runnable" seed="59745168" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.000797" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[SceneViewStyleCameraController] initialPivotDistance must be greater than 0. Reverting to previous valid value (10).
+]]></output>
+            </test-case>
+            <test-case id="1150" name="Pan_PivotPoint_MovesWithCamera_DistancePreserved" fullname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests.Pan_PivotPoint_MovesWithCamera_DistancePreserved" methodname="Pan_PivotPoint_MovesWithCamera_DistancePreserved" classname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests" runstate="Runnable" seed="1306800173" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.000379" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1159" name="Sequential_FlyThroughThenDolly_PivotLifecycleConsistent" fullname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests.Sequential_FlyThroughThenDolly_PivotLifecycleConsistent" methodname="Sequential_FlyThroughThenDolly_PivotLifecycleConsistent" classname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests" runstate="Runnable" seed="804453174" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.000236" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1158" name="Sequential_PanDollyLookAroundFov_PivotLifecycleConsistent" fullname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests.Sequential_PanDollyLookAroundFov_PivotLifecycleConsistent" methodname="Sequential_PanDollyLookAroundFov_PivotLifecycleConsistent" classname="SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests" runstate="Runnable" seed="1698865359" result="Passed" start-time="2026-04-12 01:55:40Z" end-time="2026-04-12 01:55:40Z" duration="0.000674" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: D:/Personal/Repositries/SceneViewStyleCameraController/TestResults/pivot-lifecycle-results.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

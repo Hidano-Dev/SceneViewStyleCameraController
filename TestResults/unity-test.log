@@ -1,0 +1,635 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.3/staging' branch; Version is '6000.3.10f1 (e35f0c77bd8e) revision 14901004'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26200) Professional' Language: 'ja' Physical Memory: 65249 MB
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Hidano" at "2026-04-12T01:51:31.0323243Z"
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-04-12T01:51:31Z
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.3.10f1\Editor\Unity.exe
+-runTests
+-batchmode
+-projectPath
+D:/Personal/Repositries/SceneViewStyleCameraController
+-testResults
+D:/Personal/Repositries/SceneViewStyleCameraController/TestResults/sensitivity-input-integration.xml
+-testFilter
+SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests
+-testPlatform
+EditMode
+-logFile
+D:/Personal/Repositries/SceneViewStyleCameraController/TestResults/unity-test.log
+Successfully changed project path to: D:/Personal/Repositries/SceneViewStyleCameraController
+D:/Personal/Repositries/SceneViewStyleCameraController
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+Player connection [86880]  Target information:
+
+Player connection [86880]  * "[IP] 192.168.0.112 [Port] 55508 [Flags] 2 [Guid] 2575192472 [EditorId] 2575192472 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-794D179) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [86880] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [86880] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-85940" after 0.2 seconds.
+[Licensing::Module] Licensing is not yet initialized.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.17.4+4293ba1
+  Session Id:              a91f65bd33c847ca92bd615f180820c8
+  Correlation Id:          c6a196f6fe26bfb2f35714e84a0a34ae
+  External correlation Id: 643945011808481308
+  Machine Id:              NJnCi2kLka6rUvnOkC/kk5D1Dzo=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Hidano" (connect: 0.00s, validation: 0.00s, handshake: 0.54s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Hidano-notifications" at "2026-04-12T01:51:31.5728785Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-T84G-QMAM-EH5R-BCHN-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: Unlimited
+[Licensing::Module] License group:
+  Id: 15669647304215-unvgi-UnitXXXX
+  Product: Unity Pro
+  Type: Assigned
+  Expiration: 2026-11-15T00:00:00Z
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Module] Licensing Background thread has ended after 0.54s
+[Licensing::Module] Licensing is initialized (took 0.04s).
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-T84G-QMAM-EH5R-BCHN-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: Unlimited
+[Licensing::Module] License group:
+  Id: 15669647304215-unvgi-UnitXXXX
+  Product: Unity Pro
+  Type: Assigned
+  Expiration: 2026-11-15T00:00:00Z
+Library Redirect Path: Library/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Refreshing native plugins compatible for Editor in 0.27 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 6000.3.10f1 (e35f0c77bd8e)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.3.10f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/Personal/Repositries/SceneViewStyleCameraController/Assets
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 4070 Ti SUPER (ID=0x2705)
+    Vendor:   NVIDIA
+    VRAM:     16061 MB
+    Driver:   32.0.15.9579
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.3.10f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.3.10f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.3.10f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56940
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.3.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.000932 seconds.
+- Loaded All Assemblies, in  0.257 seconds
+Native extension for WindowsStandalone target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.242 seconds
+Domain Reload Profiling: 498ms
+	BeginReloadAssembly (96ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (17ms)
+	RebuildCommonClasses (22ms)
+	RebuildNativeTypeToScriptingClass (8ms)
+	initialDomainReloadingComplete (28ms)
+	LoadAllAssembliesAndSetupDomain (102ms)
+		LoadAssemblies (78ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (100ms)
+			TypeCache.Refresh (99ms)
+				TypeCache.ScanAssembly (90ms)
+			BuildScriptInfoCaches (0ms)
+			ResolveRequiredComponents (0ms)
+	FinalizeReload (243ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (220ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (28ms)
+			SetLoadedEditorAssemblies (3ms)
+			BeforeProcessingInitializeOnLoad (53ms)
+			ProcessInitializeOnLoadAttributes (89ms)
+			ProcessInitializeOnLoadMethodAttributes (47ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: F4-T84G-QMAM-EH5R-BCHN-XXXX
+  Product: Unity Personal
+  Type: ULF
+  Expiration: Unlimited
+[Licensing::Module] License group:
+  Id: 15669647304215-unvgi-UnitXXXX
+  Product: Unity Pro
+  Type: Assigned
+  Expiration: 2026-11-15T00:00:00Z
+Application.AssetDatabase Initial Refresh Start
+Package Manager log level set to [2]
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 55 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ads@4.16.4 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.ads@e89225828059)
+    com.unity.ai.navigation@2.0.10 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.ai.navigation@c33a115e9883)
+    com.unity.analytics@3.8.2 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.analytics@c9d14a6bdec6)
+    com.unity.collab-proxy@2.11.3 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.collab-proxy@e566cd3e7623)
+    com.unity.ide.rider@3.0.39 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.ide.rider@4504839d03f7)
+    com.unity.ide.visualstudio@2.0.26 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.18.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.inputsystem@57d0e36f6123)
+    com.unity.purchasing@4.14.2 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.purchasing@039fd41c6e81)
+    com.unity.timeline@1.8.10 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.timeline@7f8b2fb101b6)
+    com.unity.xr.legacyinputhelpers@2.1.13 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.xr.legacyinputhelpers@9535ff2c27ac)
+    com.unity.services.core@1.16.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.services.core@8ba50f624741)
+    com.unity.services.analytics@6.2.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.services.analytics@b6335889ba61)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+  Built-in packages:
+    com.unity.2d.sprite@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.2d.sprite@d14b9d497a24)
+    com.unity.2d.tilemap@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.2d.tilemap@f011712243ad)
+    com.unity.multiplayer.center@1.0.1 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.multiplayer.center@f01f4ba8d00a)
+    com.unity.test-framework@1.6.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.test-framework@0b7a23ab2e1d)
+    com.unity.ugui@2.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.ugui@bb329a87fcdc)
+    com.unity.modules.accessibility@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.screencapture@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tilemap@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.ui@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.vr@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.vr)
+    com.unity.modules.wind@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.0.5 (location: D:\Personal\Repositries\SceneViewStyleCameraController\Library\PackageCache\com.unity.ext.nunit@d8c07649098d)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.01 seconds
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:80
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\Personal\Repositries\SceneViewStyleCameraController\
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc - - 200 - application/grpc 23.4183ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.3.10f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aEDbg.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: D:/Personal/Repositries/SceneViewStyleCameraController
+DisplayProgressbar: Compiling Scripts
+Starting: C:\Program Files\Unity\Hub\Editor\6000.3.10f1\Editor\Data\netcorerun\netcorerun.exe "C:\Program Files\Unity\Hub\Editor\6000.3.10f1\Editor\Data\Tools\BuildPipeline\ScriptCompilationBuildProgram.exe" "Library/Bee/1900b0aEDbg.dag.json" "Library/Bee/1900b0aEDbg-inputdata.json" "Library\Bee\buildprogram0.traceevents"
+WorkingDir: D:/Personal/Repositries/SceneViewStyleCameraController
+ExitCode: 4 Duration: 4s397ms
+[506/739    0s] CopyFiles Library/ScriptAssemblies/Unity.AI.Navigation.Editor.ConversionSystem.dll
+[507/739    0s] CopyFiles Library/ScriptAssemblies/Analytics.pdb
+[508/739    0s] CopyFiles Library/ScriptAssemblies/IAPResolver.pdb
+[509/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.SpatialTracking.pdb
+[511/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.dll
+[513/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.SpatialTracking.dll
+[516/739    0s] CopyFiles Library/ScriptAssemblies/IAPResolver.dll
+[519/739    0s] CopyFiles Library/ScriptAssemblies/Unity.AI.Navigation.Editor.ConversionSystem.pdb
+[520/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Multiplayer.Center.Common.pdb
+[521/739    0s] CopyFiles Library/ScriptAssemblies/Analytics.dll
+[523/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Timeline.pdb
+[528/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Advertisements.dll
+[532/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Purchasing.WinRTCore.dll
+[533/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Multiplayer.Center.Common.dll
+[537/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Timeline.dll
+[538/739    0s] CopyFiles Library/ScriptAssemblies/Unity.AI.Navigation.dll
+[541/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.pdb
+[542/739    0s] CopyFiles Library/ScriptAssemblies/Unity.InternalAPIEngineBridge.004.dll
+[543/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Analytics.DataPrivacy.pdb
+[544/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Analytics.DataPrivacy.dll
+[545/739    0s] CopyFiles Library/ScriptAssemblies/Unity.2D.Sprite.Editor.pdb
+[546/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Purchasing.SecurityCore.dll
+[547/739    0s] CopyFiles Library/ScriptAssemblies/Unity.PlasticSCM.Editor.Entities.dll
+[548/739    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.pdb
+[549/739    0s] CopyFiles Library/ScriptAssemblies/Unity.PlasticSCM.Editor.Entities.pdb
+[550/739    0s] CopyFiles Library/ScriptAssemblies/Unity.CollabProxy.Editor.dll
+[551/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Advertisements.Editor.dll
+[552/739    0s] CopyFiles Library/ScriptAssemblies/Unity.2D.Sprite.Editor.dll
+[553/739    0s] CopyFiles Library/ScriptAssemblies/Unity.CollabProxy.Editor.pdb
+[554/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Purchasing.SecurityCore.pdb
+[555/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Advertisements.Editor.pdb
+[556/739    0s] CopyFiles Library/ScriptAssemblies/Unity.2D.Tilemap.Editor.pdb
+[557/739    0s] CopyFiles Library/ScriptAssemblies/Unity.InternalAPIEngineBridge.004.pdb
+[558/739    0s] CopyFiles Library/ScriptAssemblies/Unity.AI.Navigation.pdb
+[559/739    0s] CopyFiles Library/ScriptAssemblies/Unity.2D.Tilemap.Editor.dll
+[560/739    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.dll
+[561/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Purchasing.WinRTCore.pdb
+[562/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Advertisements.pdb
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/1900b0aEDbg-inputdata.json
+[563/739    4s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.AI.Navigation.Editor.dll (+2 others)
+[564/739    4s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.XR.LegacyInputHelpers.dll (+2 others)
+[565/739    4s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Multiplayer.Center.Editor.dll (+2 others)
+[566/739    4s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Analytics.dll (+2 others)
+[567/739    4s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.Purchasing.WinRTStub.dll (+2 others)
+[568/739    4s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.Purchasing.SecurityStub.dll (+2 others)
+[569/739    4s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.ForUI.dll (+2 others)
+[570/739    4s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Internal.dll (+2 others)
+[571/739    4s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.SpatialTracking.dll (+2 others)
+[572/739    4s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/SceneViewStyleCameraController.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.AI.Navigation.Editor.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.XR.LegacyInputHelpers.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Multiplayer.Center.Editor.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Analytics.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Internal.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.Purchasing.SecurityStub.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.Purchasing.WinRTStub.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.SpatialTracking.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.InputSystem.ForUI.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[573/739    4s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Timeline.Editor.dll (+2 others)
+[574/739    4s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Timeline.Editor.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+*** Tundra requires additional run (4.38 seconds), 50 items updated, 562 evaluated
+ExitCode: 0 Duration: 0s251ms
+Starting: C:\Program Files\Unity\Hub\Editor\6000.3.10f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aEDbg.dag" --continue-on-failure --dagfilejson="Library\Bee\1900b0aEDbg.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: D:/Personal/Repositries/SceneViewStyleCameraController
+ExitCode: 0 Duration: 1s169ms
+Finished compiling graph: 742 nodes, 12954 flattened edges (11986 ToBuild, 138 ToUse), maximum node priority 506
+[560/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Purchasing.SecurityStub.dll
+[592/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Analytics.dll
+[594/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Purchasing.SecurityStub.pdb
+[601/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Purchasing.WinRTStub.dll
+[603/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Analytics.pdb
+[604/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Purchasing.WinRTStub.pdb
+[608/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Internal.pdb
+[609/739    0s] CopyFiles Library/ScriptAssemblies/SceneViewStyleCameraController.dll
+[610/739    0s] CopyFiles Library/ScriptAssemblies/SceneViewStyleCameraController.pdb
+[611/739    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.ForUI.dll
+[612/739    0s] CopyFiles Library/ScriptAssemblies/Unity.InputSystem.ForUI.pdb
+[613/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.XR.LegacyInputHelpers.dll
+[614/739    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.SpatialTracking.pdb
+[615/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Timeline.Editor.dll
+[616/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Timeline.Editor.pdb
+[617/739    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.dll
+[618/739    0s] CopyFiles Library/ScriptAssemblies/Unity.AI.Navigation.Editor.dll
+[619/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.XR.LegacyInputHelpers.pdb
+[620/739    0s] CopyFiles Library/ScriptAssemblies/Unity.AI.Navigation.Editor.pdb
+[621/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Multiplayer.Center.Editor.pdb
+[622/739    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.pdb
+[623/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Multiplayer.Center.Editor.dll
+[624/739    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.SpatialTracking.dll
+[625/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Internal.dll
+[626/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Environments.Internal.dll (+2 others)
+[627/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Threading.dll (+2 others)
+[628/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Telemetry.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Environments.Internal.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[630/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Environments.Internal.dll
+[631/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Environments.Internal.pdb
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Threading.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[632/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Device.dll (+2 others)
+[634/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Threading.dll
+[635/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Threading.pdb
+[636/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Purchasing.Common.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Telemetry.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[637/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Environments.dll (+2 others)
+[639/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Telemetry.dll
+[640/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Telemetry.pdb
+[641/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Configuration.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Device.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[642/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Scheduler.dll (+2 others)
+[644/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Device.pdb
+[645/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Device.dll
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Purchasing.Common.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[646/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Networking.dll (+2 others)
+[647/739    0s] CopyFiles Library/ScriptAssemblies/Purchasing.Common.dll
+[648/739    0s] CopyFiles Library/ScriptAssemblies/Purchasing.Common.pdb
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Environments.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[649/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.UI.Analytics.dll (+2 others)
+[653/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Environments.dll
+[654/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Environments.pdb
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Configuration.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[655/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.XR.LegacyInputHelpers.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Scheduler.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[658/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Configuration.dll
+[659/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Configuration.pdb
+[662/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Scheduler.dll
+[663/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Scheduler.pdb
+[664/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.AI.Navigation.Updater.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Networking.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[666/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Networking.pdb
+[667/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Networking.dll
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.UI.Analytics.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[668/739    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.UI.Analytics.pdb
+[669/739    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.UI.Analytics.dll
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEditor.XR.LegacyInputHelpers.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.AI.Navigation.Updater.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[670/739    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.XR.LegacyInputHelpers.pdb
+[671/739    0s] CopyFiles Library/ScriptAssemblies/Unity.AI.Navigation.Updater.pdb
+[672/739    0s] CopyFiles Library/ScriptAssemblies/Unity.AI.Navigation.Updater.dll
+[673/739    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.XR.LegacyInputHelpers.dll
+[674/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.Purchasing.AppleCore.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.Purchasing.AppleCore.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[675/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Components.dll (+2 others)
+[679/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Purchasing.AppleCore.pdb
+[680/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Purchasing.AppleCore.dll
+[681/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.Editor.dll (+2 others)
+[682/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Configuration.Editor.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Components.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.TextMeshPro.Editor.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[684/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Components.dll
+[685/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Components.pdb
+[686/739    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.Editor.pdb
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Configuration.Editor.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[687/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Registration.dll (+2 others)
+[689/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Configuration.Editor.dll
+[690/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Configuration.Editor.pdb
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Registration.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[693/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Registration.pdb
+[694/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Registration.dll
+[695/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.Purchasing.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.Purchasing.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[697/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Purchasing.pdb
+[698/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.Purchasing.AppleMacosStub.dll (+2 others)
+[699/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.Purchasing.AppleStub.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.Purchasing.AppleMacosStub.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.Purchasing.AppleStub.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[703/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Purchasing.AppleMacosStub.dll
+[704/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Purchasing.AppleStub.pdb
+[705/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Purchasing.AppleStub.dll
+[711/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Purchasing.AppleMacosStub.pdb
+[712/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Purchasing.dll
+[713/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.Purchasing.Codeless.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/UnityEngine.Purchasing.Codeless.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[715/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Purchasing.Codeless.pdb
+[716/739    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.Purchasing.Codeless.dll
+[717/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Editor.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Editor.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[725/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Editor.pdb
+[729/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Editor.dll
+[730/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Environments.Editor.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Core.Environments.Editor.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[733/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Environments.Editor.pdb
+[734/739    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.Editor.dll
+[735/739    0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Analytics.Editor.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aEDbg.dag/Unity.Services.Analytics.Editor.dll (+2 others) [CacheWrite 00000000000000000000000000000005]
+[736/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Analytics.Editor.pdb
+[737/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Core.Environments.Editor.dll
+[738/739    0s] CopyFiles Library/ScriptAssemblies/Unity.Services.Analytics.Editor.dll
+*** Tundra build success (1.15 seconds), 96 items updated, 739 evaluated
+AssetDatabase: script compilation time: 6.118825s
+Begin MonoManager ReloadAssembly
+Symbol file LoadedFromMemory is not a mono symbol file
+- Loaded All Assemblies, in  2.830 seconds
+Refreshing native plugins compatible for Editor in 1.61 ms, found 2 plugins.
+Native extension for WindowsStandalone target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:False
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.598 seconds
+Domain Reload Profiling: 3427ms
+	BeginReloadAssembly (222ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (4ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (131ms)
+	RebuildCommonClasses (21ms)
+	RebuildNativeTypeToScriptingClass (8ms)
+	initialDomainReloadingComplete (15ms)
+	LoadAllAssembliesAndSetupDomain (2562ms)
+		LoadAssemblies (2531ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (92ms)
+			TypeCache.Refresh (64ms)
+				TypeCache.ScanAssembly (56ms)
+			BuildScriptInfoCaches (25ms)
+			ResolveRequiredComponents (2ms)
+	FinalizeReload (599ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (525ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (14ms)
+			SetLoadedEditorAssemblies (3ms)
+			BeforeProcessingInitializeOnLoad (114ms)
+			ProcessInitializeOnLoadAttributes (272ms)
+			ProcessInitializeOnLoadMethodAttributes (119ms)
+			AfterProcessingInitializeOnLoad (2ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (4ms)
+Asset Pipeline Refresh (id=c1f8e81938cde2a479dda42b15cffefa): Total: 9.807 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=792 ms
+		Asset DB Callback time: managed=8 ms, native=15 ms
+		Scripting: domain reloads=1, domain reload time=2830 ms, compile time=6120 ms, other=41 ms
+		Project Asset Count: scripts=874, non-scripts=1164
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeCustomDependenciesCallbacks: 0.001ms
+	InvokePackagesCallback: 15.865ms
+	ApplyChangesToAssetFolders: 0.309ms
+	Scan: 60.916ms
+	OnSourceAssetsModified: 0.001ms
+	CategorizeAssetsWithTransientArtifact: 12.623ms
+	ProcessAssetsWithTransientArtifactChanges: 24.112ms
+	CategorizeAssets: 10.323ms
+	ImportOutOfDateAssets: 604.457ms (-5515.978ms without children)
+		CompileScripts: 6119.953ms
+		ReloadNativeAssets: 0.000ms
+		UnloadImportedAssets: 0.066ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.181ms
+		InitializingProgressBar: 0.000ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.000ms
+		OnDemandSchedulerStart: 0.235ms
+	PostProcessAllAssets: 8.382ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.001ms
+	UnloadStreamsBegin: 0.884ms
+	PersistCurrentRevisions: 0.044ms
+	UnloadStreamsEnd: 0.001ms
+	GenerateScriptTypeHashes: 1.062ms
+	Untracked: 9069.298ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Scanning for USB devices : 3.963ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-SceneViewStyleCameraController
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 3395 unused Assets / (2.5 MB). Loaded Objects now: 3974.
+Memory consumption went from 126.4 MB to 123.9 MB.
+Total: 8.203700 ms (FindLiveObjects: 0.187700 ms CreateObjectMapping: 0.094800 ms MarkObjects: 6.939600 ms  DeleteObjects: 0.981000 ms)
+
+[Project] Loading completed in 11.642 seconds
+	Project init time: 				11.112 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.238 seconds
+		Asset Database init time: 		0.146 seconds
+		Global illumination init time: 	0.002 seconds
+		Assemblies load time: 			0.510 seconds
+		Unity extensions init time: 	0.010 seconds
+		Asset Database refresh time: 	9.807 seconds
+	Scene opening time: 			0.108 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1775958702574,"processId":85940,"projectLoad":11.6420423,"projectInit":11.1119888,"templateInit":0.0,"packageManagerInit":0.2379476,"assetDatabaseInit":0.1463855,"globalIlluminationInit":0.0019223,"assembliesLoad":0.5101174,"unityExtensionsInit":0.0103818,"assetDatabaseRefresh":9.8073121,"sceneOpening":0.1084234}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1775958702574,"processId":85940,"editorVersion":"6000.3.10f1 (e35f0c77bd8e)","branch":"6000.3/staging","buildType":"Release","platform":"Windows"}
+Asset Pipeline Refresh (id=fc9faf1f9793be84182356b1313585a1): Total: 0.011 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Running tests for ExecutionSettings with details:
+targetPlatform = 
+playerHeartbeatTimeout = 600
+filters[0] = 
+   Filter with settings:
+   testMode = EditMode
+   targetPlatform = 
+   testNames = null
+   groupNames = SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests
+   categoryNames = null
+   assemblyNames = null
+ignoreTests = {}
+featureFlags = null
+
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:InitializeAndExecuteRun (string[]) (at ./Library/PackageCache/com.unity.test-framework@0b7a23ab2e1d/UnityEditor.TestRunner/CommandLineTest/Executer.cs:53)
+UnityEditor.TestTools.TestRunner.CommandLineTest.TestStarter:InitializeAndExecuteRun () (at ./Library/PackageCache/com.unity.test-framework@0b7a23ab2e1d/UnityEditor.TestRunner/CommandLineTest/TestStarter.cs:64)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@0b7a23ab2e1d/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 53)
+
+[UnityConnectServicesConfig] config is NOT valid, switching to default
+Created GICache directory at C:/Users/Hidano/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.005s, timestamps: [11.645 - 11.650]
+Unloading 10 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 16 unused Assets / (49.8 KB). Loaded Objects now: 4025.
+Memory consumption went from 123.4 MB to 123.4 MB.
+Total: 6.757800 ms (FindLiveObjects: 0.097800 ms CreateObjectMapping: 0.038200 ms MarkObjects: 6.596600 ms  DeleteObjects: 0.024400 ms)
+
+Saving results to: D:/Personal/Repositries/SceneViewStyleCameraController/TestResults/sensitivity-input-integration.xml
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4026.
+Memory consumption went from 121.3 MB to 121.3 MB.
+Total: 6.704200 ms (FindLiveObjects: 0.108400 ms CreateObjectMapping: 0.036800 ms MarkObjects: 6.553700 ms  DeleteObjects: 0.004600 ms)
+
+DisplayProgressbar: Undo
+Test run completed. Exiting with code 0 (Ok). Run completed.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitApplication (UnityEditor.TestTools.TestRunner.CommandLineTest.Executer/ReturnCodes,string) (at ./Library/PackageCache/com.unity.test-framework@0b7a23ab2e1d/UnityEditor.TestRunner/CommandLineTest/Executer.cs:81)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitIfRunIsCompleted () (at ./Library/PackageCache/com.unity.test-framework@0b7a23ab2e1d/UnityEditor.TestRunner/CommandLineTest/Executer.cs:74)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@0b7a23ab2e1d/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 81)
+
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-Hidano-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-Hidano channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+10:51:43.292 |V| RiderPlugin                    | :1                             | AppDomain.CurrentDomain.DomainUnload lifetimeDefinition.Terminate
+abort_threads: Failed aborting id: 0000000000014538, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000014D6C, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000014538, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 0000000000014D6C, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 4484
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1775958703376,"processId":85940,"allocatedMemory":12265067,"memoryLabels":[{"Default":14409},{"Permanent":15236},{"NewDelete":67715},{"Thread":4230344},{"Manager":50389},{"VertexData":8},{"Geometry":816},{"Texture":296},{"Shader":79381},{"Material":24},{"GfxDevice":55257},{"Animation":392},{"Audio":2664},{"FreeType":8},{"FontEngine":736},{"Physics":2090},{"Physics2D":16},{"Serialization":720},{"Input":14984},{"JobScheduler":33024},{"TextLib":216},{"Mono":32},{"ScriptingNativeRuntime":155060},{"BaseObject":1620208},{"Resource":1336},{"Renderer":3000},{"Transform":4685},{"File":18626},{"WebCam":616},{"Culling":32},{"Terrain":11394},{"Wind":24},{"STL":40},{"String":13458},{"DynamicArray":97282},{"HashMap":73833},{"Utility":2662998},{"Curl":2559},{"PoolAlloc":2056},{"AI":80},{"TypeTree":5341},{"ScriptManager":512},{"RuntimeInitializeOnLoadManager":64},{"SpriteAtlas":112},{"GI":7792},{"Director":8240},{"CloudService":288},{"WebRequest":808},{"VR":47994},{"SceneManager":504},{"Video":208},{"LazyScriptCache":32},{"Camera":17},{"Secure":2113},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":256},{"Hierarchy":608},{"CoreStats":13032},{"Identifiers":12960},{"Gui":96},{"EditorUtility":95377},{"VersionControl":4},{"Undo":947},{"AssetDatabase":2438303},{"EditorGi":328},{"UnityConnect":29232},{"Upm":1896},{"AssetCompliance":64},{"DrivenProperties":72},{"LocalIPC":212},{"ProfilerEditor":9746},{"CoreBusinessMetrics":2593},{"Licensing":664},{"AssetReference":32},{"IPCStream":32}]}

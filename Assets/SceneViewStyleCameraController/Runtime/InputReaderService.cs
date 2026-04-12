@@ -57,6 +57,7 @@ namespace SceneViewStyleCameraController
 
                 isAltHeld = keyboard.altKey.isPressed,
                 isShiftHeld = keyboard.shiftKey.isPressed,
+                isCtrlHeld = keyboard.ctrlKey.isPressed,
 
                 isWHeld = keyboard.wKey.isPressed,
                 isSHeld = keyboard.sKey.isPressed,
@@ -64,6 +65,7 @@ namespace SceneViewStyleCameraController
                 isDHeld = keyboard.dKey.isPressed,
                 isQHeld = keyboard.qKey.isPressed,
                 isEHeld = keyboard.eKey.isPressed,
+                isRPressed = keyboard.rKey.wasPressedThisFrame,
 
                 unscaledDeltaTime = Time.unscaledDeltaTime,
                 isDragBlockedByUI = _isDragBlockedByUI

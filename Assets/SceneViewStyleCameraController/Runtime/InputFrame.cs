@@ -16,6 +16,7 @@ namespace SceneViewStyleCameraController
 
         public bool isAltHeld;
         public bool isShiftHeld;
+        public bool isCtrlHeld;
 
         public bool isWHeld;
         public bool isSHeld;
@@ -23,6 +24,7 @@ namespace SceneViewStyleCameraController
         public bool isDHeld;
         public bool isQHeld;
         public bool isEHeld;
+        public bool isRPressed;
 
         public float unscaledDeltaTime;
         public bool isDragBlockedByUI;

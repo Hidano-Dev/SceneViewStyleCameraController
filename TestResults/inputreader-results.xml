@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="16" result="Passed" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.1341279">
+  <test-suite type="TestSuite" id="1000" name="SceneViewStyleCameraController" fullname="SceneViewStyleCameraController" runstate="Runnable" testcasecount="222" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.134128" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1237" name="SceneViewStyleCameraController.Tests.dll" fullname="D:/Personal/Repositries/SceneViewStyleCameraController/Library/ScriptAssemblies/SceneViewStyleCameraController.Tests.dll" runstate="Runnable" testcasecount="222" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.127395" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="84508" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1238" name="SceneViewStyleCameraController" fullname="SceneViewStyleCameraController" runstate="Runnable" testcasecount="222" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.124164" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1239" name="Tests" fullname="SceneViewStyleCameraController.Tests" runstate="Runnable" testcasecount="222" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.122750" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1083" name="InputReaderServiceTests" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.118469" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1098" name="ReadFrame_AfterDragRelease_BlockedFlagResets" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_AfterDragRelease_BlockedFlagResets" methodname="ReadFrame_AfterDragRelease_BlockedFlagResets" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="1353300100" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.052148" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1091" name="ReadFrame_AltKeyHeld_ReturnsTrue" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_AltKeyHeld_ReturnsTrue" methodname="ReadFrame_AltKeyHeld_ReturnsTrue" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="416862422" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.004125" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1097" name="ReadFrame_DragContinuation_DoesNotChangeBlockedFlag" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_DragContinuation_DoesNotChangeBlockedFlag" methodname="ReadFrame_DragContinuation_DoesNotChangeBlockedFlag" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="1862604" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.003424" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1096" name="ReadFrame_DragWithoutEventSystem_IsDragBlockedByUI_IsFalse" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_DragWithoutEventSystem_IsDragBlockedByUI_IsFalse" methodname="ReadFrame_DragWithoutEventSystem_IsDragBlockedByUI_IsFalse" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="22517608" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.005303" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1099" name="ReadFrame_InputNotConsumed_DevicesStillReadable" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_InputNotConsumed_DevicesStillReadable" methodname="ReadFrame_InputNotConsumed_DevicesStillReadable" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="1285664687" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.003295" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1088" name="ReadFrame_LeftButtonHeld_ReturnsTrue" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_LeftButtonHeld_ReturnsTrue" methodname="ReadFrame_LeftButtonHeld_ReturnsTrue" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="1656778202" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.003151" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1090" name="ReadFrame_MiddleButtonHeld_ReturnsTrue" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_MiddleButtonHeld_ReturnsTrue" methodname="ReadFrame_MiddleButtonHeld_ReturnsTrue" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="1911343570" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.003035" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1085" name="ReadFrame_NoDevices_ReturnsEmpty" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_NoDevices_ReturnsEmpty" methodname="ReadFrame_NoDevices_ReturnsEmpty" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="1655497646" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.006761" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1095" name="ReadFrame_NoDrag_IsDragBlockedByUI_IsFalse" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_NoDrag_IsDragBlockedByUI_IsFalse" methodname="ReadFrame_NoDrag_IsDragBlockedByUI_IsFalse" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="767980455" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.002680" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1087" name="ReadFrame_NoKeyboard_ReturnsEmpty" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_NoKeyboard_ReturnsEmpty" methodname="ReadFrame_NoKeyboard_ReturnsEmpty" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="188832199" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.002831" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1086" name="ReadFrame_NoMouse_ReturnsEmpty" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_NoMouse_ReturnsEmpty" methodname="ReadFrame_NoMouse_ReturnsEmpty" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="876074786" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.002860" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1084" name="ReadFrame_NotFocused_ReturnsEmpty" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_NotFocused_ReturnsEmpty" methodname="ReadFrame_NotFocused_ReturnsEmpty" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="1422311575" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.003181" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1089" name="ReadFrame_RightButtonHeld_ReturnsTrue" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_RightButtonHeld_ReturnsTrue" methodname="ReadFrame_RightButtonHeld_ReturnsTrue" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="674309564" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.004954" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1092" name="ReadFrame_ShiftKeyHeld_ReturnsTrue" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_ShiftKeyHeld_ReturnsTrue" methodname="ReadFrame_ShiftKeyHeld_ReturnsTrue" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="27189993" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.003154" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1094" name="ReadFrame_UnscaledDeltaTime_IsSet" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_UnscaledDeltaTime_IsSet" methodname="ReadFrame_UnscaledDeltaTime_IsSet" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="907741544" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.002727" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1093" name="ReadFrame_WASDQEKeys_ReturnCorrectState" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_WASDQEKeys_ReturnCorrectState" methodname="ReadFrame_WASDQEKeys_ReturnCorrectState" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="1843198933" result="Passed" start-time="2026-04-12 02:36:51Z" end-time="2026-04-12 02:36:51Z" duration="0.003073" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: D:/Personal/Repositries/SceneViewStyleCameraController/TestResults/inputreader-results.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

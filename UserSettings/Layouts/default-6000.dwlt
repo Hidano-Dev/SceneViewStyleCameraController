@@ -19,7 +19,7 @@ MonoBehaviour:
     width: 1920
     height: 1109
   m_ShowMode: 4
-  m_Title: Test Runner
+  m_Title: Project
   m_RootView: {fileID: 8}
   m_MinSize: {x: 875, y: 300}
   m_MaxSize: {x: 10000, y: 10000}
@@ -74,7 +74,7 @@ MonoBehaviour:
   m_MinSize: {x: 100, y: 112}
   m_MaxSize: {x: 8096, y: 16192}
   vertical: 1
-  controlID: 77
+  controlID: 57
   draggingID: 0
 --- !u!114 &4
 MonoBehaviour:
@@ -127,7 +127,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 112}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 108
+  controlID: 277
   draggingID: 0
 --- !u!114 &6
 MonoBehaviour:
@@ -139,7 +139,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 1
   m_Script: {fileID: 12006, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: TestRunnerWindow
+  m_Name: InspectorWindow
   m_EditorClassIdentifier: 
   m_Children: []
   m_Position:
@@ -148,14 +148,14 @@ MonoBehaviour:
     y: 0
     width: 484
     height: 1053
-  m_MinSize: {x: 51, y: 76}
+  m_MinSize: {x: 276, y: 76}
   m_MaxSize: {x: 4001, y: 4026}
-  m_ActualView: {fileID: 13}
+  m_ActualView: {fileID: 22}
   m_Panes:
   - {fileID: 22}
   - {fileID: 13}
-  m_Selected: 1
-  m_LastSelected: 0
+  m_Selected: 0
+  m_LastSelected: 1
 --- !u!114 &7
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -175,8 +175,8 @@ MonoBehaviour:
     y: 831
     width: 1148
     height: 222
-  m_MinSize: {x: 101, y: 126}
-  m_MaxSize: {x: 4001, y: 4026}
+  m_MinSize: {x: 100, y: 100}
+  m_MaxSize: {x: 4000, y: 4000}
   m_ActualView: {fileID: 26}
   m_Panes:
   - {fileID: 26}
@@ -280,7 +280,7 @@ MonoBehaviour:
   m_MinSize: {x: 100, y: 112}
   m_MaxSize: {x: 8096, y: 16192}
   vertical: 1
-  controlID: 19
+  controlID: 28
   draggingID: 0
 --- !u!114 &12
 MonoBehaviour:
@@ -292,7 +292,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 1
   m_Script: {fileID: 12006, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: SceneView
+  m_Name: GameView
   m_EditorClassIdentifier: 
   m_Children: []
   m_Position:
@@ -303,15 +303,15 @@ MonoBehaviour:
     height: 831
   m_MinSize: {x: 201, y: 226}
   m_MaxSize: {x: 4001, y: 4026}
-  m_ActualView: {fileID: 24}
+  m_ActualView: {fileID: 25}
   m_Panes:
   - {fileID: 25}
   - {fileID: 20}
   - {fileID: 18}
   - {fileID: 19}
   - {fileID: 24}
-  m_Selected: 4
-  m_LastSelected: 0
+  m_Selected: 0
+  m_LastSelected: 4
 --- !u!114 &13
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -329,7 +329,8 @@ MonoBehaviour:
   m_TitleContent:
     m_Text: Test Runner
     m_Image: {fileID: 0}
-    m_Tooltip: 
+    m_Tooltip: Test framework for running Edit mode and Play mode tests in Unity.
+      Part of the com.unity.test-framework package.
     m_TextWithWhitespace: "Test Runner\u200B"
   m_Pos:
     serializedVersion: 2
@@ -351,7 +352,7 @@ MonoBehaviour:
     m_OverlaysVisible: 1
     m_DynamicPanelBehavior: 0
   m_Spl:
-    ID: 545
+    ID: 142
     splitterInitialOffset: 0
     currentActiveSplitter: -1
     realSizes:
@@ -378,7 +379,7 @@ MonoBehaviour:
   m_TestListGUIs:
   - m_Window: {fileID: 13}
     runProgress:
-      RunGuid: c6fd0a25-f946-4181-ae6b-79533a321ae3
+      RunGuid: 1f71ce5c-0f02-4683-9f36-9adec5c36ce1
       ExecutionSettings:
         m_TargetPlatform: 0
         m_HasTargetPlatform: 0
@@ -391,7 +392,7 @@ MonoBehaviour:
         filters:
         - testMode: 1
           testNames:
-          - SceneViewStyleCameraController.Tests
+          - SceneViewStyleCameraController.Tests.InputReaderServiceTests
           groupNames: []
           categoryNames: []
           assemblyNames: []
@@ -406,7 +407,7 @@ MonoBehaviour:
           disableNestedEnumeratorBugfix: 0
         randomOrderSeed: 0
       HasFinished: 1
-      Progress: 1.0000015
+      Progress: 0.99999976
       CurrentStepName: Unlock Reload Assemblies
       CurrentStageName: 
     m_NewResultList:
@@ -414,8 +415,8 @@ MonoBehaviour:
       uniqueId: '[SceneViewStyleCameraController][suite]'
       name: SceneViewStyleCameraController
       fullName: SceneViewStyleCameraController
-      resultStatus: 2
-      duration: 0.2870984
+      resultStatus: 1
+      duration: 0.2827983
       messages: 
       output: 
       stacktrace: 
@@ -426,12 +427,12 @@ MonoBehaviour:
       categories: []
       parentId: 
       parentUniqueId: 
-    - id: 1236
+    - id: 1237
       uniqueId: '[SceneViewStyleCameraController.Tests.dll][suite]'
       name: SceneViewStyleCameraController.Tests.dll
       fullName: D:/Personal/Repositries/SceneViewStyleCameraController/Library/ScriptAssemblies/SceneViewStyleCameraController.Tests.dll
-      resultStatus: 2
-      duration: 0.2870984
+      resultStatus: 1
+      duration: 0.2827983
       messages: 
       output: 
       stacktrace: 
@@ -440,30 +441,14 @@ MonoBehaviour:
       description: 
       isSuite: 1
       categories: []
-      parentId: 1245
+      parentId: 1000
       parentUniqueId: '[SceneViewStyleCameraController][suite]'
-    - id: 1237
+    - id: 1238
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/[SceneViewStyleCameraController][suite]'
       name: SceneViewStyleCameraController
       fullName: SceneViewStyleCameraController
-      resultStatus: 2
-      duration: 0.2870984
-      messages: 
-      output: 
-      stacktrace: 
-      notRunnable: 0
-      ignoredOrSkipped: 0
-      description: 
-      isSuite: 1
-      categories: []
-      parentId: 1236
-      parentUniqueId: '[SceneViewStyleCameraController.Tests.dll][suite]'
-    - id: 1238
-      uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests][suite]'
-      name: Tests
-      fullName: SceneViewStyleCameraController.Tests
-      resultStatus: 2
-      duration: 0.2870984
+      resultStatus: 1
+      duration: 0.2827983
       messages: 
       output: 
       stacktrace: 
@@ -473,6 +458,22 @@ MonoBehaviour:
       isSuite: 1
       categories: []
       parentId: 1237
+      parentUniqueId: '[SceneViewStyleCameraController.Tests.dll][suite]'
+    - id: 1239
+      uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests][suite]'
+      name: Tests
+      fullName: SceneViewStyleCameraController.Tests
+      resultStatus: 1
+      duration: 0.2827983
+      messages: 
+      output: 
+      stacktrace: 
+      notRunnable: 0
+      ignoredOrSkipped: 0
+      description: 
+      isSuite: 1
+      categories: []
+      parentId: 1238
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/[SceneViewStyleCameraController][suite]'
     - id: 1001
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.CameraStateTests][suite]'
@@ -488,7 +489,7 @@ MonoBehaviour:
       description: 
       isSuite: 1
       categories: []
-      parentId: 1238
+      parentId: 1239
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests][suite]'
     - id: 1007
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/CameraStateTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.CameraStateTests.Constructor_ExtremeValues_StoredCorrectly]'
@@ -623,7 +624,7 @@ MonoBehaviour:
       description: 
       isSuite: 1
       categories: []
-      parentId: 1238
+      parentId: 1239
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests][suite]'
     - id: 1023
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/DollyHandlerTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.DollyHandlerTests.Apply_AlreadyAtMinDistance_ForwardDollyClamps]'
@@ -962,7 +963,7 @@ MonoBehaviour:
       description: 
       isSuite: 1
       categories: []
-      parentId: 1238
+      parentId: 1239
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests][suite]'
     - id: 1037
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/FlyThroughHandlerTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.FlyThroughHandlerTests.Apply_AKey_MovesLeftInLocalSpace]'
@@ -1386,7 +1387,7 @@ MonoBehaviour:
       description: 
       isSuite: 1
       categories: []
-      parentId: 1238
+      parentId: 1239
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests][suite]'
     - id: 1067
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/FovHandlerTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.FovHandlerTests.Apply_CameraPositionUpdatedWithPivotDistance]'
@@ -1810,7 +1811,7 @@ MonoBehaviour:
       description: 
       isSuite: 1
       categories: []
-      parentId: 1238
+      parentId: 1239
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests][suite]'
     - id: 1080
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/InputFrameTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.InputFrameTests.Empty_AllFieldsAreDefault]'
@@ -1867,8 +1868,8 @@ MonoBehaviour:
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.InputReaderServiceTests][suite]'
       name: InputReaderServiceTests
       fullName: SceneViewStyleCameraController.Tests.InputReaderServiceTests
-      resultStatus: 2
-      duration: 0.2232983
+      resultStatus: 1
+      duration: 0.2189982
       messages: 
       output: 
       stacktrace: 
@@ -1877,14 +1878,14 @@ MonoBehaviour:
       description: 
       isSuite: 1
       categories: []
-      parentId: 1238
+      parentId: 1239
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests][suite]'
     - id: 1097
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/InputReaderServiceTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_AfterDragRelease_BlockedFlagResets]'
       name: ReadFrame_AfterDragRelease_BlockedFlagResets
       fullName: SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_AfterDragRelease_BlockedFlagResets
       resultStatus: 1
-      duration: 0.0334328
+      duration: 0.036837
       messages: 
       output: 
       stacktrace: 
@@ -1900,14 +1901,11 @@ MonoBehaviour:
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/InputReaderServiceTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_AltKeyHeld_ReturnsTrue]'
       name: ReadFrame_AltKeyHeld_ReturnsTrue
       fullName: SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_AltKeyHeld_ReturnsTrue
-      resultStatus: 2
-      duration: 0.014831
-      messages: "  Expected: True\r\n  But was:  False\r\n"
+      resultStatus: 1
+      duration: 0.0115994
+      messages: 
       output: 
-      stacktrace: 'at SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_AltKeyHeld_ReturnsTrue
-        () [0x00032] in D:\Personal\Repositries\SceneViewStyleCameraController\Assets\SceneViewStyleCameraController\Tests\InputReaderServiceTests.cs:97
-
-'
+      stacktrace: 
       notRunnable: 0
       ignoredOrSkipped: 0
       description: 
@@ -1921,7 +1919,7 @@ MonoBehaviour:
       name: ReadFrame_DragContinuation_DoesNotChangeBlockedFlag
       fullName: SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_DragContinuation_DoesNotChangeBlockedFlag
       resultStatus: 1
-      duration: 0.0179438
+      duration: 0.0109964
       messages: 
       output: 
       stacktrace: 
@@ -1938,7 +1936,7 @@ MonoBehaviour:
       name: ReadFrame_DragWithoutEventSystem_IsDragBlockedByUI_IsFalse
       fullName: SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_DragWithoutEventSystem_IsDragBlockedByUI_IsFalse
       resultStatus: 1
-      duration: 0.0115203
+      duration: 0.0109649
       messages: 
       output: 
       stacktrace: 
@@ -1955,7 +1953,7 @@ MonoBehaviour:
       name: ReadFrame_InputNotConsumed_DevicesStillReadable
       fullName: SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_InputNotConsumed_DevicesStillReadable
       resultStatus: 1
-      duration: 0.0122328
+      duration: 0.0109128
       messages: 
       output: 
       stacktrace: 
@@ -1971,14 +1969,11 @@ MonoBehaviour:
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/InputReaderServiceTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_LeftButtonHeld_ReturnsTrue]'
       name: ReadFrame_LeftButtonHeld_ReturnsTrue
       fullName: SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_LeftButtonHeld_ReturnsTrue
-      resultStatus: 2
-      duration: 0.011501
-      messages: "  Expected: True\r\n  But was:  False\r\n"
+      resultStatus: 1
+      duration: 0.0108456
+      messages: 
       output: 
-      stacktrace: 'at SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_LeftButtonHeld_ReturnsTrue
-        () [0x00032] in D:\Personal\Repositries\SceneViewStyleCameraController\Assets\SceneViewStyleCameraController\Tests\InputReaderServiceTests.cs:65
-
-'
+      stacktrace: 
       notRunnable: 0
       ignoredOrSkipped: 0
       description: 
@@ -1991,14 +1986,11 @@ MonoBehaviour:
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/InputReaderServiceTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_MiddleButtonHeld_ReturnsTrue]'
       name: ReadFrame_MiddleButtonHeld_ReturnsTrue
       fullName: SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_MiddleButtonHeld_ReturnsTrue
-      resultStatus: 2
-      duration: 0.015524
-      messages: "  Expected: True\r\n  But was:  False\r\n"
+      resultStatus: 1
+      duration: 0.0108128
+      messages: 
       output: 
-      stacktrace: 'at SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_MiddleButtonHeld_ReturnsTrue
-        () [0x00032] in D:\Personal\Repositries\SceneViewStyleCameraController\Assets\SceneViewStyleCameraController\Tests\InputReaderServiceTests.cs:87
-
-'
+      stacktrace: 
       notRunnable: 0
       ignoredOrSkipped: 0
       description: 
@@ -2012,7 +2004,7 @@ MonoBehaviour:
       name: ReadFrame_NoDevices_ReturnsEmpty
       fullName: SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_NoDevices_ReturnsEmpty
       resultStatus: 1
-      duration: 0.0211182
+      duration: 0.017713
       messages: 
       output: 
       stacktrace: 
@@ -2029,7 +2021,7 @@ MonoBehaviour:
       name: ReadFrame_NoDrag_IsDragBlockedByUI_IsFalse
       fullName: SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_NoDrag_IsDragBlockedByUI_IsFalse
       resultStatus: 1
-      duration: 0.0145357
+      duration: 0.0105347
       messages: 
       output: 
       stacktrace: 
@@ -2046,7 +2038,7 @@ MonoBehaviour:
       name: ReadFrame_NoKeyboard_ReturnsEmpty
       fullName: SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_NoKeyboard_ReturnsEmpty
       resultStatus: 1
-      duration: 0.0109025
+      duration: 0.0104842
       messages: 
       output: 
       stacktrace: 
@@ -2063,7 +2055,24 @@ MonoBehaviour:
       name: ReadFrame_NoMouse_ReturnsEmpty
       fullName: SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_NoMouse_ReturnsEmpty
       resultStatus: 1
-      duration: 0.0108974
+      duration: 0.0103053
+      messages: 
+      output: 
+      stacktrace: 
+      notRunnable: 0
+      ignoredOrSkipped: 0
+      description: 
+      isSuite: 0
+      categories:
+      - Uncategorized
+      parentId: 1083
+      parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.InputReaderServiceTests][suite]'
+    - id: 1084
+      uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/InputReaderServiceTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_NotFocused_ReturnsEmpty]'
+      name: ReadFrame_NotFocused_ReturnsEmpty
+      fullName: SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_NotFocused_ReturnsEmpty
+      resultStatus: 1
+      duration: 0.0140901
       messages: 
       output: 
       stacktrace: 
@@ -2079,14 +2088,11 @@ MonoBehaviour:
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/InputReaderServiceTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_RightButtonHeld_ReturnsTrue]'
       name: ReadFrame_RightButtonHeld_ReturnsTrue
       fullName: SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_RightButtonHeld_ReturnsTrue
-      resultStatus: 2
-      duration: 0.0146023
-      messages: "  Expected: True\r\n  But was:  False\r\n"
+      resultStatus: 1
+      duration: 0.0208332
+      messages: 
       output: 
-      stacktrace: 'at SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_RightButtonHeld_ReturnsTrue
-        () [0x00032] in D:\Personal\Repositries\SceneViewStyleCameraController\Assets\SceneViewStyleCameraController\Tests\InputReaderServiceTests.cs:77
-
-'
+      stacktrace: 
       notRunnable: 0
       ignoredOrSkipped: 0
       description: 
@@ -2099,14 +2105,11 @@ MonoBehaviour:
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/InputReaderServiceTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_ShiftKeyHeld_ReturnsTrue]'
       name: ReadFrame_ShiftKeyHeld_ReturnsTrue
       fullName: SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_ShiftKeyHeld_ReturnsTrue
-      resultStatus: 2
-      duration: 0.011976
-      messages: "  Expected: True\r\n  But was:  False\r\n"
+      resultStatus: 1
+      duration: 0.0110336
+      messages: 
       output: 
-      stacktrace: 'at SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_ShiftKeyHeld_ReturnsTrue
-        () [0x00032] in D:\Personal\Repositries\SceneViewStyleCameraController\Assets\SceneViewStyleCameraController\Tests\InputReaderServiceTests.cs:107
-
-'
+      stacktrace: 
       notRunnable: 0
       ignoredOrSkipped: 0
       description: 
@@ -2119,14 +2122,11 @@ MonoBehaviour:
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/InputReaderServiceTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_UnscaledDeltaTime_IsSet]'
       name: ReadFrame_UnscaledDeltaTime_IsSet
       fullName: SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_UnscaledDeltaTime_IsSet
-      resultStatus: 2
-      duration: 0.0112251
-      messages: "  Expected: 0.0312803984f\r\n  But was:  0.0f\r\n"
+      resultStatus: 1
+      duration: 0.0102959
+      messages: 
       output: 
-      stacktrace: 'at SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_UnscaledDeltaTime_IsSet
-        () [0x0000d] in D:\Personal\Repositries\SceneViewStyleCameraController\Assets\SceneViewStyleCameraController\Tests\InputReaderServiceTests.cs:132
-
-'
+      stacktrace: 
       notRunnable: 0
       ignoredOrSkipped: 0
       description: 
@@ -2139,14 +2139,11 @@ MonoBehaviour:
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/InputReaderServiceTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_WASDQEKeys_ReturnCorrectState]'
       name: ReadFrame_WASDQEKeys_ReturnCorrectState
       fullName: SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_WASDQEKeys_ReturnCorrectState
-      resultStatus: 2
-      duration: 0.0110554
-      messages: "  Expected: True\r\n  But was:  False\r\n"
+      resultStatus: 1
+      duration: 0.0107393
+      messages: 
       output: 
-      stacktrace: 'at SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_WASDQEKeys_ReturnCorrectState
-        () [0x0007c] in D:\Personal\Repositries\SceneViewStyleCameraController\Assets\SceneViewStyleCameraController\Tests\InputReaderServiceTests.cs:119
-
-'
+      stacktrace: 
       notRunnable: 0
       ignoredOrSkipped: 0
       description: 
@@ -2155,7 +2152,7 @@ MonoBehaviour:
       - Uncategorized
       parentId: 1083
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.InputReaderServiceTests][suite]'
-    - id: 1099
+    - id: 1100
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests][suite]'
       name: LookAroundFlyThroughFovIntegrationTests
       fullName: SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests
@@ -2169,7 +2166,7 @@ MonoBehaviour:
       description: 
       isSuite: 1
       categories: []
-      parentId: 1238
+      parentId: 1239
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests][suite]'
     - id: 1109
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/LookAroundFlyThroughFovIntegrationTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.FlyThrough_FrameRateIndependent]'
@@ -2528,7 +2525,7 @@ MonoBehaviour:
       - Uncategorized
       parentId: 1099
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests][suite]'
-    - id: 1121
+    - id: 1122
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.LookAroundHandlerTests][suite]'
       name: LookAroundHandlerTests
       fullName: SceneViewStyleCameraController.Tests.LookAroundHandlerTests
@@ -2542,7 +2539,7 @@ MonoBehaviour:
       description: 
       isSuite: 1
       categories: []
-      parentId: 1238
+      parentId: 1239
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests][suite]'
     - id: 1135
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/LookAroundHandlerTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.LookAroundHandlerTests.Apply_CombinedYawAndPitch_PositionFixed_PivotRelocated]'
@@ -2816,7 +2813,7 @@ MonoBehaviour:
       - Uncategorized
       parentId: 1121
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.LookAroundHandlerTests][suite]'
-    - id: 1138
+    - id: 1139
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.OrbitHandlerTests][suite]'
       name: OrbitHandlerTests
       fullName: SceneViewStyleCameraController.Tests.OrbitHandlerTests
@@ -2830,7 +2827,7 @@ MonoBehaviour:
       description: 
       isSuite: 1
       categories: []
-      parentId: 1238
+      parentId: 1239
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests][suite]'
     - id: 1143
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/OrbitHandlerTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.OrbitHandlerTests.Apply_CameraPositionOrbitsAroundPivot]'
@@ -3104,7 +3101,7 @@ MonoBehaviour:
       - Uncategorized
       parentId: 1138
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.OrbitHandlerTests][suite]'
-    - id: 1155
+    - id: 1156
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests][suite]'
       name: OrbitPanDollyIntegrationTests
       fullName: SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests
@@ -3118,7 +3115,7 @@ MonoBehaviour:
       description: 
       isSuite: 1
       categories: []
-      parentId: 1238
+      parentId: 1239
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests][suite]'
     - id: 1164
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/OrbitPanDollyIntegrationTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests.Dolly_MinDistanceClamp_Works]'
@@ -3375,7 +3372,7 @@ MonoBehaviour:
       - Uncategorized
       parentId: 1155
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests][suite]'
-    - id: 1171
+    - id: 1172
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.PanHandlerTests][suite]'
       name: PanHandlerTests
       fullName: SceneViewStyleCameraController.Tests.PanHandlerTests
@@ -3389,7 +3386,7 @@ MonoBehaviour:
       description: 
       isSuite: 1
       categories: []
-      parentId: 1238
+      parentId: 1239
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests][suite]'
     - id: 1186
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/PanHandlerTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.PanHandlerTests.Apply_DiagonalDelta_MovesInBothAxes]'
@@ -3663,7 +3660,7 @@ MonoBehaviour:
       - Uncategorized
       parentId: 1171
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.PanHandlerTests][suite]'
-    - id: 1188
+    - id: 1189
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests][suite]'
       name: PivotLifecycleIntegrationTests
       fullName: SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests
@@ -3677,7 +3674,7 @@ MonoBehaviour:
       description: 
       isSuite: 1
       categories: []
-      parentId: 1238
+      parentId: 1239
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests][suite]'
     - id: 1199
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/PivotLifecycleIntegrationTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests.Dolly_Backward_PivotPoint_Unchanged_DistanceIncreased]'
@@ -3957,7 +3954,7 @@ MonoBehaviour:
       - Uncategorized
       parentId: 1188
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.PivotLifecycleIntegrationTests][suite]'
-    - id: 1205
+    - id: 1206
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests][suite]'
       name: SensitivityInputIntegrationTests
       fullName: SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests
@@ -3971,7 +3968,7 @@ MonoBehaviour:
       description: 
       isSuite: 1
       categories: []
-      parentId: 1238
+      parentId: 1239
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests][suite]'
     - id: 1225
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/SensitivityInputIntegrationTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.FlyThrough_MovementProportionalToUnscaledDeltaTime]'
@@ -4347,7 +4344,7 @@ MonoBehaviour:
       - Uncategorized
       parentId: 1205
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests][suite]'
-    - id: 1228
+    - id: 1229
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.SensitivitySettingsTests][suite]'
       name: SensitivitySettingsTests
       fullName: SceneViewStyleCameraController.Tests.SensitivitySettingsTests
@@ -4361,7 +4358,7 @@ MonoBehaviour:
       description: 
       isSuite: 1
       categories: []
-      parentId: 1238
+      parentId: 1239
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests][suite]'
     - id: 1230
       uniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/SensitivitySettingsTests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.SensitivitySettingsTests.AllEightSensitivityFields_AreExposed]'
@@ -4482,13 +4479,13 @@ MonoBehaviour:
       - Uncategorized
       parentId: 1228
       parentUniqueId: 'SceneViewStyleCameraController.Tests.dll/SceneViewStyleCameraController/Tests/[SceneViewStyleCameraController.Tests][SceneViewStyleCameraController.Tests.SensitivitySettingsTests][suite]'
-    m_ResultText: InputReaderServiceTests (15 tests)  7 tests failed (0.223s)
+    m_ResultText: OrbitPanDollyIntegrationTests (15 tests) (0.004s)
     m_ResultStacktrace: 
     m_TestListState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs: 2c900b80
-      m_LastClickedID: -2146725844
-      m_ExpandedIDs: 2c900b80aee1698d7f208fe0742c76fe391c472bffffff7f
+      m_SelectedIDs: 59923166
+      m_LastClickedID: 1714524761
+      m_ExpandedIDs: aee1698d7f208fe0742c76fe391c472bffffff7f
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -4518,7 +4515,7 @@ MonoBehaviour:
     m_SelectedOption: 0
   - m_Window: {fileID: 13}
     runProgress:
-      RunGuid: c6fd0a25-f946-4181-ae6b-79533a321ae3
+      RunGuid: 1f71ce5c-0f02-4683-9f36-9adec5c36ce1
       ExecutionSettings:
         m_TargetPlatform: 0
         m_HasTargetPlatform: 0
@@ -4531,7 +4528,7 @@ MonoBehaviour:
         filters:
         - testMode: 1
           testNames:
-          - SceneViewStyleCameraController.Tests
+          - SceneViewStyleCameraController.Tests.InputReaderServiceTests
           groupNames: []
           categoryNames: []
           assemblyNames: []
@@ -4546,7 +4543,7 @@ MonoBehaviour:
           disableNestedEnumeratorBugfix: 0
         randomOrderSeed: 0
       HasFinished: 1
-      Progress: 1.0000015
+      Progress: 0.99999976
       CurrentStepName: Unlock Reload Assemblies
       CurrentStageName: 
     m_NewResultList:
@@ -4602,7 +4599,7 @@ MonoBehaviour:
     m_SelectedOption: 0
   - m_Window: {fileID: 13}
     runProgress:
-      RunGuid: c6fd0a25-f946-4181-ae6b-79533a321ae3
+      RunGuid: 1f71ce5c-0f02-4683-9f36-9adec5c36ce1
       ExecutionSettings:
         m_TargetPlatform: 0
         m_HasTargetPlatform: 0
@@ -4615,7 +4612,7 @@ MonoBehaviour:
         filters:
         - testMode: 1
           testNames:
-          - SceneViewStyleCameraController.Tests
+          - SceneViewStyleCameraController.Tests.InputReaderServiceTests
           groupNames: []
           categoryNames: []
           assemblyNames: []
@@ -4630,7 +4627,7 @@ MonoBehaviour:
           disableNestedEnumeratorBugfix: 0
         randomOrderSeed: 0
       HasFinished: 1
-      Progress: 1.0000015
+      Progress: 0.99999976
       CurrentStepName: Unlock Reload Assemblies
       CurrentStageName: 
     m_NewResultList:
@@ -5004,7 +5001,7 @@ MonoBehaviour:
     m_DynamicPanelBehavior: 0
   m_LockTracker:
     m_IsLocked: 0
-  m_LastSelectedObjectID: 0
+  m_LastSelectedObjectID: -2386
 --- !u!114 &16
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -5310,7 +5307,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Resources
+    - Assets/SceneViewStyleCameraController
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -5330,7 +5327,15 @@ MonoBehaviour:
     m_SelectedIDs: []
     m_LastClickedID:
       m_Data: 0
-    m_ExpandedIDs: []
+    m_ExpandedIDs:
+    - m_Data: 0
+    - m_Data: 33430
+    - m_Data: 33432
+    - m_Data: 33434
+    - m_Data: 33436
+    - m_Data: 33438
+    - m_Data: 33440
+    - m_Data: 33442
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -5358,18 +5363,18 @@ MonoBehaviour:
       m_ResourceFile: 
   m_AssetTreeState:
     scrollPos: {x: 0, y: 0}
-    m_SelectedIDs: []
+    m_SelectedIDs:
+    - m_Data: 33842
     m_LastClickedID:
-      m_Data: 0
+      m_Data: 33842
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 33484
-    - m_Data: 33526
-    - m_Data: 33528
-    - m_Data: 33550
-    - m_Data: 33580
-    - m_Data: 33582
-    - m_Data: 33586
+    - m_Data: 33430
+    - m_Data: 33432
+    - m_Data: 33434
+    - m_Data: 33436
+    - m_Data: 33596
+    - m_Data: 33800
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -5396,8 +5401,9 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
   m_ListAreaState:
-    m_SelectedInstanceIDs: []
-    m_LastClickedInstanceID: 0
+    m_SelectedInstanceIDs:
+    - m_Data: 33842
+    m_LastClickedInstanceID: 33842
     m_HadKeyboardFocusLastEvent: 0
     m_ExpandedInstanceIDs: []
     m_RenameOverlay:
@@ -5501,8 +5507,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Hierarchy\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 1
-    y: 24
+    x: 1148
+    y: 79
     width: 286
     height: 305
   m_SerializedDataModeController:
@@ -5521,13 +5527,14 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs: []
+      m_SelectedIDs:
+      - m_Data: 33842
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -2178
-      - m_Data: -1972
-      - m_Data: -1298
+      - m_Data: -1984
+      - m_Data: -1838
+      - m_Data: -1296
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -6164,7 +6171,7 @@ MonoBehaviour:
   m_Position:
     m_Target: {x: 0, y: 0, z: 0}
     speed: 2
-    m_Value: {x: 0.013367651, y: 0.7381012, z: -0.03792849}
+    m_Value: {x: 0, y: 0, z: 0}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -6212,11 +6219,11 @@ MonoBehaviour:
   m_Rotation:
     m_Target: {x: -0.08717229, y: 0.89959055, z: -0.21045254, w: -0.3726226}
     speed: 2
-    m_Value: {x: -0.0017034168, y: 0.9897929, z: 0.011877893, w: 0.14200813}
+    m_Value: {x: -0.08717229, y: 0.89959055, z: -0.21045254, w: -0.3726226}
   m_Size:
     m_Target: 10
     speed: 2
-    m_Value: 0.9508816
+    m_Value: 10
   m_Ortho:
     m_Target: 0
     speed: 2
@@ -6229,7 +6236,7 @@ MonoBehaviour:
     m_EasingEnabled: 1
     m_EasingDuration: 0.4
     m_AccelerationEnabled: 1
-    m_FieldOfViewHorizontalOrVertical: 60
+    m_FieldOfViewHorizontalOrVertical: 65
     m_NearClip: 0.03
     m_FarClip: 10000
     m_DynamicClip: 1
@@ -6273,8 +6280,8 @@ MonoBehaviour:
     serializedVersion: 2
     x: 0
     y: 79
-    width: 1005
-    height: 770
+    width: 1147
+    height: 805
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -6302,7 +6309,7 @@ MonoBehaviour:
   m_UseMipMap: 0
   m_VSyncEnabled: 0
   m_Gizmos: 0
-  m_Stats: 0
+  m_Stats: 1
   m_SelectedSizes: 0b000000000000000000000000000000000000000000000000000000000000000000000000000000
   m_ZoomArea:
     m_HRangeLocked: 0
@@ -6330,10 +6337,10 @@ MonoBehaviour:
       serializedVersion: 2
       x: 0
       y: 21
-      width: 1005
-      height: 749
-    m_Scale: {x: 0.13085938, y: 0.13085938}
-    m_Translation: {x: 502.5, y: 374.5}
+      width: 1147
+      height: 784
+    m_Scale: {x: 0.14934896, y: 0.14934896}
+    m_Translation: {x: 573.5, y: 392}
     m_MarginLeft: 0
     m_MarginRight: 0
     m_MarginTop: 0
@@ -6341,12 +6348,12 @@ MonoBehaviour:
     m_LastShownAreaInsideMargins:
       serializedVersion: 2
       x: -3840
-      y: -2861.8508
+      y: -2624.7253
       width: 7680
-      height: 5723.7017
+      height: 5249.4507
     m_MinimalGUI: 1
-  m_defaultScale: 0.13085938
-  m_LastWindowPixelSize: {x: 1005, y: 770}
+  m_defaultScale: 0.14934896
+  m_LastWindowPixelSize: {x: 1147, y: 805}
   m_ClearInEditMode: 1
   m_NoCameraWarning: 1
   m_LowResolutionForAspectRatios: 01000000000000000000
