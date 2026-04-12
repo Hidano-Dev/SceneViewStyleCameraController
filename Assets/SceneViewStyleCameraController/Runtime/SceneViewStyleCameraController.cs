@@ -1,3 +1,4 @@
+using SceneViewStyleCameraController.Handlers;
 using UnityEngine;
 
 namespace SceneViewStyleCameraController
@@ -28,6 +29,8 @@ namespace SceneViewStyleCameraController
         private InputReaderService _inputReader;
         private bool _isActive;
         private float _lastValidInitialPivotDistance = 10f;
+        private Camera _lastTargetCamera;
+        private float _currentFov;
 
         internal CameraState CurrentState => _cameraState;
         internal bool IsActive => _isActive;
@@ -71,6 +74,7 @@ namespace SceneViewStyleCameraController
         {
             _isActive = false;
             _inputReader = null;
+            _lastTargetCamera = null;
         }
 
         private void OnValidate()
@@ -89,6 +93,86 @@ namespace SceneViewStyleCameraController
             }
         }
 
+        private void Update()
+        {
+            if (targetCamera == null)
+            {
+                if (_isActive)
+                {
+                    _isActive = false;
+                    _lastTargetCamera = null;
+                }
+                return;
+            }
+
+            if (targetCamera != _lastTargetCamera)
+            {
+                InitializeState();
+            }
+
+            if (!_isActive)
+                return;
+
+            var frame = _inputReader.ReadFrame();
+
+            bool isDragging = frame.isLeftButtonHeld || frame.isRightButtonHeld || frame.isMiddleButtonHeld;
+            bool dragBlocked = frame.isDragBlockedByUI && isDragging;
+            bool hasScrollInput = Mathf.Abs(frame.scrollDelta) > 0f;
+
+            var state = _cameraState;
+
+            if (!dragBlocked)
+            {
+                // Alt + left drag → Orbit
+                if (frame.isAltHeld && frame.isLeftButtonHeld && !frame.isRightButtonHeld && !frame.isMiddleButtonHeld)
+                {
+                    state = OrbitHandler.Apply(state, frame.mouseDelta, GetOrbitSensitivity(), minPivotDistance);
+                }
+                // Middle drag (with or without Alt) → Pan
+                else if (frame.isMiddleButtonHeld)
+                {
+                    state = PanHandler.Apply(state, frame.mouseDelta, GetPanSensitivity(), minPivotDistance);
+                }
+                // Alt + right drag → Dolly (drag-based)
+                else if (frame.isAltHeld && frame.isRightButtonHeld)
+                {
+                    state = DollyHandler.Apply(state, frame.mouseDelta.y, GetDollyDragSensitivity(), minPivotDistance);
+                }
+                // Right drag without Alt → LookAround + FlyThrough
+                else if (frame.isRightButtonHeld && !frame.isAltHeld)
+                {
+                    state = LookAroundHandler.Apply(state, frame.mouseDelta, GetLookAroundSensitivity(), minPivotDistance);
+                    state = FlyThroughHandler.Apply(state, frame, GetFlyMoveSensitivity(), GetFlyBoostMultiplier(), minPivotDistance);
+                }
+            }
+
+            // Shift + scroll → FoV (independent of drag)
+            if (frame.isShiftHeld && hasScrollInput)
+            {
+                var result = FovHandler.Apply(
+                    state, _currentFov, frame.scrollDelta, GetFovSensitivity(),
+                    minPivotDistance, targetCamera.orthographic);
+                state = result.newState;
+                _currentFov = result.newFov;
+            }
+            // Scroll without Shift → Dolly (scroll-based, independent of drag)
+            else if (!frame.isShiftHeld && hasScrollInput)
+            {
+                state = DollyHandler.Apply(state, frame.scrollDelta, GetDollyScrollSensitivity(), minPivotDistance);
+            }
+
+            _cameraState = state;
+
+            WriteCameraState();
+        }
+
+        private void WriteCameraState()
+        {
+            targetCamera.transform.position = _cameraState.position;
+            targetCamera.transform.rotation = _cameraState.rotation;
+            targetCamera.fieldOfView = _currentFov;
+        }
+
         private void InitializeState()
         {
             var t = targetCamera.transform;
@@ -102,7 +186,9 @@ namespace SceneViewStyleCameraController
                 initialPivotDistance
             );
 
+            _currentFov = targetCamera.fieldOfView;
             _inputReader = new InputReaderService();
+            _lastTargetCamera = targetCamera;
             _isActive = true;
         }
     }
