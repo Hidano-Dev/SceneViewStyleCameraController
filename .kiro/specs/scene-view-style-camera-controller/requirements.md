@@ -25,7 +25,8 @@
   - Scene ビュー「F キーで選択オブジェクトにフレーミング」相当の機能
 - **Adjacent expectations**:
   - 対象 `Camera` の `transform` と `fieldOfView` を直接書き換えるため、他のカメラ制御スクリプトと同時使用する場合は利用側で競合を調整すること
-  - 入力取得は Unity の新 Input System（`com.unity.inputsystem`）のみを前提とし、旧 `UnityEngine.Input` は使用しない
+  - 入力取得は Unity の新 Input System（`com.unity.inputsystem`）のみを前提とし、旧 `UnityEngine.Input` は使用しない。Assembly Definition（`.asmdef`）で `com.unity.inputsystem` への依存を明示する
+  - ピボット距離はカメラとピボット間の距離を単一スカラー値として管理し、ドリー操作のみがこの値を変更する（Unity Scene ビューの実挙動に準拠）
 
 ## Requirements
 
@@ -86,7 +87,7 @@
 
 1. When Alt キーが押下されていない状態でマウス右ボタンのドラッグ差分が発生する, the SceneViewStyleCameraController shall カメラ自身の位置を中心としたヨーおよびピッチ回転をカメラに適用する
 2. While ルックアラウンド操作中, the SceneViewStyleCameraController shall カメラのワールド座標位置を変化させない
-3. When ルックアラウンドによる回転が適用される, the SceneViewStyleCameraController shall 回転後のビュー前方向ベクトルに基づき、従来のピボット距離を保つ位置にピボット点を更新する
+3. When ルックアラウンドによる回転が適用される, the SceneViewStyleCameraController shall 回転後のビュー前方向ベクトルに基づき、内部で保持するピボット距離（スカラー値）を維持した位置にピボット点を再配置する
 4. The SceneViewStyleCameraController shall ルックアラウンド時のピッチ角を −89 度〜＋89 度の範囲にクランプする
 5. When ルックアラウンド入力の差分が発生する, the SceneViewStyleCameraController shall Requirement 7 で定義するルックアラウンド感度倍率を乗じた角度差分で回転量を算出する
 
@@ -114,7 +115,7 @@
 2. The SceneViewStyleCameraController shall 各感度倍率の初期値を Unity Scene ビューの操作感に近い値としてパラメータ化して提供し、初期値の妥当性を「Scene ビュー上の同一操作量と比較して ±20% 以内の視覚的変化量」を検証基準とする
 3. When インスペクタ上で感度倍率値が変更される, the SceneViewStyleCameraController shall 変更値を次フレーム以降の入力処理に即時反映する
 4. If 感度倍率値が 0 以下に設定される, the SceneViewStyleCameraController shall 当該操作系の入力を無効化し、負値による動作方向の反転は行わない
-5. The SceneViewStyleCameraController shall 全感度倍率パラメータをまとめて `ScriptableObject` として外部保存および読み込みできる手段を提供する
+5. The SceneViewStyleCameraController shall 全感度倍率パラメータをまとめて `ScriptableObject` アセットとしてインスペクタから参照・適用できる手段を提供する（ランタイム中のプロファイル動的切り替えはサポートしない）
 
 ### Requirement 8: ビューポート構図を保つ FoV 操作
 
@@ -151,7 +152,8 @@
 
 1. When コンポーネントが有効化され、かつ対象カメラが割り当て済みである, the SceneViewStyleCameraController shall 対象カメラのビュー前方向へ設定された初期ピボット距離だけ離れた点を初期ピボット点として設定する
 2. The SceneViewStyleCameraController shall 初期ピボット距離をインスペクタから変更できる数値フィールドとして公開し、デフォルト値を持つ
-3. When ルックアラウンドまたはフライスルーによってカメラが移動または回転する, the SceneViewStyleCameraController shall ピボット点を「カメラ前方へ従来のピボット距離を保った位置」に更新する
-4. When パンまたはフライスルーによってカメラが平行移動する, the SceneViewStyleCameraController shall ピボット点を同一の移動ベクトルで平行移動する
-5. When ドリーまたは FoV 操作によってカメラ位置のみが変化する, the SceneViewStyleCameraController shall ピボット点のワールド座標を変更しない
+3. When ルックアラウンドによってカメラが回転する, the SceneViewStyleCameraController shall ピボット点を「カメラ前方へ内部保持するピボット距離だけ離れた位置」に再配置する（ピボット距離スカラーは変更しない）
+4. When パンまたはフライスルーによってカメラが平行移動する, the SceneViewStyleCameraController shall ピボット点を同一の移動ベクトルで平行移動する（ピボット距離スカラーは変更しない）
+5. When ドリーによってカメラ位置がビュー方向に移動する, the SceneViewStyleCameraController shall ピボット点のワールド座標を変更せず、ピボット距離スカラーを新しいカメラ〜ピボット間距離に更新する
+6. When FoV 操作によってカメラ位置が前後する, the SceneViewStyleCameraController shall ピボット点のワールド座標を変更せず、ピボット距離スカラーを新しいカメラ〜ピボット間距離に更新する
 6. If 初期ピボット距離として 0 以下の値が設定される, the SceneViewStyleCameraController shall 設定値を無視して直前の有効な初期ピボット距離を使用し、警告ログを出力する
