@@ -14,8 +14,21 @@ namespace SceneViewStyleCameraController.Tests
         {
             base.Setup();
             _service = new InputReaderService();
+            _service.IsFocused = () => true;
             _mouse = InputSystem.AddDevice<Mouse>();
             _keyboard = InputSystem.AddDevice<Keyboard>();
+        }
+
+        [Test]
+        public void ReadFrame_NotFocused_ReturnsEmpty()
+        {
+            _service.IsFocused = () => false;
+            Press(_mouse.leftButton);
+
+            var frame = _service.ReadFrame();
+
+            Assert.AreEqual(Vector2.zero, frame.mouseDelta);
+            Assert.IsFalse(frame.isLeftButtonHeld);
         }
 
         [Test]

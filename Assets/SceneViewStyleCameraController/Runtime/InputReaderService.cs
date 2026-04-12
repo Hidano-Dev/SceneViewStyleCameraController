@@ -14,9 +14,11 @@ namespace SceneViewStyleCameraController
         private bool _wasDragging;
         private bool _isDragBlockedByUI;
 
+        internal System.Func<bool> IsFocused = () => Application.isFocused;
+
         public InputFrame ReadFrame()
         {
-            if (!Application.isFocused)
+            if (!IsFocused())
                 return InputFrame.Empty;
 
             var mouse = Mouse.current;
