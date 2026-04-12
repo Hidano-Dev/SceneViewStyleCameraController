@@ -194,5 +194,105 @@ namespace SceneViewStyleCameraController.Tests
             float actualDistance = Vector3.Distance(result.pivotPoint, result.position);
             Assert.AreEqual(result.pivotDistance, actualDistance, 0.001f);
         }
+
+        [Test]
+        public void Apply_FovAtMin1_FurtherDecreaseStaysClamped()
+        {
+            var state = CreateDefaultState();
+            var (_, newFov) = FovHandler.Apply(state, 1f, -10f, DefaultSensitivity, DefaultMinPivotDistance, false);
+
+            Assert.GreaterOrEqual(newFov, 1f);
+        }
+
+        [Test]
+        public void Apply_FovAtMax179_FurtherIncreaseStaysClamped()
+        {
+            var state = CreateDefaultState();
+            var (_, newFov) = FovHandler.Apply(state, 179f, 10f, DefaultSensitivity, DefaultMinPivotDistance, false);
+
+            Assert.LessOrEqual(newFov, 179f);
+        }
+
+        [Test]
+        public void Apply_DollyZoomFormula_AtLowFov()
+        {
+            var state = CreateDefaultState();
+            // 低い FoV から操作しても Dolly-Zoom 式が成り立つ
+            float lowFov = 5f;
+            var (result, newFov) = FovHandler.Apply(state, lowFov, 2f, DefaultSensitivity, DefaultMinPivotDistance, false);
+
+            float lhs = state.pivotDistance * Mathf.Tan(lowFov * 0.5f * Mathf.Deg2Rad);
+            float rhs = result.pivotDistance * Mathf.Tan(newFov * 0.5f * Mathf.Deg2Rad);
+
+            Assert.AreEqual(lhs, rhs, 0.01f);
+        }
+
+        [Test]
+        public void Apply_DollyZoomFormula_AtHighFov()
+        {
+            var state = CreateDefaultState();
+            float highFov = 150f;
+            var (result, newFov) = FovHandler.Apply(state, highFov, -10f, DefaultSensitivity, DefaultMinPivotDistance, false);
+
+            float lhs = state.pivotDistance * Mathf.Tan(highFov * 0.5f * Mathf.Deg2Rad);
+            float rhs = result.pivotDistance * Mathf.Tan(newFov * 0.5f * Mathf.Deg2Rad);
+
+            Assert.AreEqual(lhs, rhs, 0.1f);
+        }
+
+        [Test]
+        public void Apply_MinPivotDistanceClamp_DollyZoomReCalculatesFov()
+        {
+            // minPivotDistance でクランプされたとき、FoV が逆算されて整合性が保たれる
+            var state = new CameraState(new Vector3(0f, 0f, -1f), Quaternion.identity, Vector3.zero, 1f);
+            float largeFovIncrease = 200f;
+            var (result, newFov) = FovHandler.Apply(state, DefaultFov, largeFovIncrease, DefaultSensitivity, DefaultMinPivotDistance, false);
+
+            Assert.GreaterOrEqual(result.pivotDistance, DefaultMinPivotDistance);
+            Assert.GreaterOrEqual(newFov, 1f);
+            Assert.LessOrEqual(newFov, 179f);
+        }
+
+        [Test]
+        public void Apply_VerySmallScrollDelta_SmallFovChange()
+        {
+            var state = CreateDefaultState();
+            var (_, newFov) = FovHandler.Apply(state, DefaultFov, 0.01f, DefaultSensitivity, DefaultMinPivotDistance, false);
+
+            float change = Mathf.Abs(newFov - DefaultFov);
+            Assert.Greater(change, 0f);
+            Assert.Less(change, 1f);
+        }
+
+        [Test]
+        public void Apply_EpsilonSensitivity_StillApplies()
+        {
+            var state = CreateDefaultState();
+            var (_, newFov) = FovHandler.Apply(state, DefaultFov, 100f, 0.001f, DefaultMinPivotDistance, false);
+
+            Assert.AreNotEqual(DefaultFov, newFov);
+        }
+
+        [Test]
+        public void Apply_Orthographic_WithLargeScroll_StillIgnored()
+        {
+            var state = CreateDefaultState();
+            var (result, resultFov) = FovHandler.Apply(state, DefaultFov, 10000f, DefaultSensitivity, DefaultMinPivotDistance, true);
+
+            Assert.AreEqual(state.position, result.position);
+            Assert.AreEqual(state.pivotDistance, result.pivotDistance);
+            Assert.AreEqual(DefaultFov, resultFov);
+        }
+
+        [Test]
+        public void Apply_PivotDistanceClamp_CameraPositionConsistent()
+        {
+            // クランプ後もカメラ位置が pivotPoint から pivotDistance の距離にある
+            var state = CreateDefaultState();
+            var (result, _) = FovHandler.Apply(state, DefaultFov, 200f, DefaultSensitivity, DefaultMinPivotDistance, false);
+
+            float actualDist = Vector3.Distance(result.pivotPoint, result.position);
+            Assert.AreEqual(result.pivotDistance, actualDist, 0.001f);
+        }
     }
 }

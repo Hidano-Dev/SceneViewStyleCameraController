@@ -159,5 +159,68 @@ namespace SceneViewStyleCameraController.Tests
             Assert.AreEqual(state.position.y, result.position.y, 0.001f);
             Assert.AreNotEqual(state.position.z, result.position.z);
         }
+
+        [Test]
+        public void Apply_EpsilonSensitivity_StillMoves()
+        {
+            var state = CreateDefaultState();
+            var result = PanHandler.Apply(state, new Vector2(10000f, 0f), 0.0001f, DefaultMinPivotDistance);
+
+            // 極小だが正の感度であれば移動する
+            Assert.AreNotEqual(state.position.x, result.position.x);
+        }
+
+        [Test]
+        public void Apply_VeryLargeDelta_PositionAndPivotStillMoveSameAmount()
+        {
+            var state = CreateDefaultState();
+            var result = PanHandler.Apply(state, new Vector2(100000f, 100000f), DefaultSensitivity, DefaultMinPivotDistance);
+
+            Vector3 posDelta = result.position - state.position;
+            Vector3 pivotDelta = result.pivotPoint - state.pivotPoint;
+
+            Assert.AreEqual(posDelta.x, pivotDelta.x, 0.01f);
+            Assert.AreEqual(posDelta.y, pivotDelta.y, 0.01f);
+            Assert.AreEqual(posDelta.z, pivotDelta.z, 0.01f);
+        }
+
+        [Test]
+        public void Apply_VerySmallPivotDistance_SmallMovement()
+        {
+            // pivotDistance が小さいとパン移動量も小さい（距離に比例）
+            var state = new CameraState(new Vector3(0f, 0f, -0.2f), Quaternion.identity, Vector3.zero, 0.2f);
+            var result = PanHandler.Apply(state, new Vector2(100f, 0f), DefaultSensitivity, DefaultMinPivotDistance);
+
+            float moveAmount = Vector3.Distance(state.position, result.position);
+            Assert.Greater(moveAmount, 0f);
+            Assert.Less(moveAmount, 1f); // 小さな pivotDistance なので移動量は小さい
+        }
+
+        [Test]
+        public void Apply_DiagonalDelta_MovesInBothAxes()
+        {
+            var state = CreateDefaultState();
+            var result = PanHandler.Apply(state, new Vector2(100f, 100f), DefaultSensitivity, DefaultMinPivotDistance);
+
+            // X と Y の両方が変化すること
+            Assert.AreNotEqual(state.position.x, result.position.x);
+            Assert.AreNotEqual(state.position.y, result.position.y);
+        }
+
+        [Test]
+        public void Apply_SensitivityScalesMovement()
+        {
+            var state = CreateDefaultState();
+            var delta = new Vector2(100f, 0f);
+
+            var resultLow = PanHandler.Apply(state, delta, 0.0005f, DefaultMinPivotDistance);
+            var resultHigh = PanHandler.Apply(state, delta, 0.002f, DefaultMinPivotDistance);
+
+            float moveLow = Vector3.Distance(state.position, resultLow.position);
+            float moveHigh = Vector3.Distance(state.position, resultHigh.position);
+
+            Assert.Greater(moveHigh, moveLow);
+            Assert.AreEqual(moveHigh / moveLow, 0.002f / 0.0005f, 0.001f);
+        }
     }
 }

@@ -249,5 +249,119 @@ namespace SceneViewStyleCameraController.Tests
             Assert.Greater(result.position.x, state.position.x);
             Assert.AreEqual(state.position.y, result.position.y, 0.001f);
         }
+
+        [Test]
+        public void Apply_OpposingKeys_WAndS_CancelOut()
+        {
+            var state = CreateDefaultState();
+            var frame = CreateFrame(w: true, s: true);
+
+            var result = FlyThroughHandler.Apply(state, frame, DefaultSensitivity, DefaultBoostMultiplier, DefaultMinPivotDistance);
+
+            // W と S は前後方向で打ち消し合うが、正規化が入るため方向が残る可能性あり
+            // ここでは W+S で direction が zero になるか確認
+            // forward - forward = zero → 移動なし
+            Assert.AreEqual(state.position.x, result.position.x, 0.0001f);
+            Assert.AreEqual(state.position.z, result.position.z, 0.0001f);
+        }
+
+        [Test]
+        public void Apply_OpposingKeys_AAndD_CancelOut()
+        {
+            var state = CreateDefaultState();
+            var frame = CreateFrame(a: true, d: true);
+
+            var result = FlyThroughHandler.Apply(state, frame, DefaultSensitivity, DefaultBoostMultiplier, DefaultMinPivotDistance);
+
+            Assert.AreEqual(state.position.x, result.position.x, 0.0001f);
+        }
+
+        [Test]
+        public void Apply_OpposingKeys_QAndE_CancelOut()
+        {
+            var state = CreateDefaultState();
+            var frame = CreateFrame(q: true, e: true);
+
+            var result = FlyThroughHandler.Apply(state, frame, DefaultSensitivity, DefaultBoostMultiplier, DefaultMinPivotDistance);
+
+            Assert.AreEqual(state.position.y, result.position.y, 0.0001f);
+        }
+
+        [Test]
+        public void Apply_AllSixKeys_MovesInDiagonal()
+        {
+            var state = CreateDefaultState();
+            var frame = CreateFrame(w: true, d: true, e: true);
+
+            var result = FlyThroughHandler.Apply(state, frame, DefaultSensitivity, DefaultBoostMultiplier, DefaultMinPivotDistance);
+
+            // 3方向同時なので全軸が変化する
+            Assert.AreNotEqual(state.position.x, result.position.x);
+            Assert.AreNotEqual(state.position.y, result.position.y);
+            Assert.AreNotEqual(state.position.z, result.position.z);
+        }
+
+        [Test]
+        public void Apply_ZeroDeltaTime_NoMovement()
+        {
+            var state = CreateDefaultState();
+            var frame = CreateFrame(w: true, deltaTime: 0f);
+
+            var result = FlyThroughHandler.Apply(state, frame, DefaultSensitivity, DefaultBoostMultiplier, DefaultMinPivotDistance);
+
+            Assert.AreEqual(state.position.x, result.position.x, 0.0001f);
+            Assert.AreEqual(state.position.y, result.position.y, 0.0001f);
+            Assert.AreEqual(state.position.z, result.position.z, 0.0001f);
+        }
+
+        [Test]
+        public void Apply_VeryLargeDeltaTime_ProportionalMovement()
+        {
+            var state = CreateDefaultState();
+            var frameNormal = CreateFrame(w: true, deltaTime: 0.016f);
+            var frameLarge = CreateFrame(w: true, deltaTime: 1.6f);
+
+            var resultNormal = FlyThroughHandler.Apply(state, frameNormal, DefaultSensitivity, DefaultBoostMultiplier, DefaultMinPivotDistance);
+            var resultLarge = FlyThroughHandler.Apply(state, frameLarge, DefaultSensitivity, DefaultBoostMultiplier, DefaultMinPivotDistance);
+
+            float distNormal = Vector3.Distance(state.position, resultNormal.position);
+            float distLarge = Vector3.Distance(state.position, resultLarge.position);
+
+            Assert.AreEqual(distLarge / distNormal, 100f, 0.01f);
+        }
+
+        [Test]
+        public void Apply_BoostMultiplierOne_SameAsNoBoost()
+        {
+            var state = CreateDefaultState();
+            var frameNormal = CreateFrame(w: true, shift: false);
+            var frameBoosted = CreateFrame(w: true, shift: true);
+
+            var resultNormal = FlyThroughHandler.Apply(state, frameNormal, DefaultSensitivity, 1f, DefaultMinPivotDistance);
+            var resultBoosted = FlyThroughHandler.Apply(state, frameBoosted, DefaultSensitivity, 1f, DefaultMinPivotDistance);
+
+            float distNormal = Vector3.Distance(state.position, resultNormal.position);
+            float distBoosted = Vector3.Distance(state.position, resultBoosted.position);
+
+            Assert.AreEqual(distNormal, distBoosted, 0.0001f);
+        }
+
+        [Test]
+        public void Apply_UnscaledDeltaTime_UsedForMovement()
+        {
+            // unscaledDeltaTime フィールドが実際に使用されていることを確認
+            var state = CreateDefaultState();
+            var frame1 = CreateFrame(w: true, deltaTime: 0.01f);
+            var frame2 = CreateFrame(w: true, deltaTime: 0.05f);
+
+            var result1 = FlyThroughHandler.Apply(state, frame1, DefaultSensitivity, DefaultBoostMultiplier, DefaultMinPivotDistance);
+            var result2 = FlyThroughHandler.Apply(state, frame2, DefaultSensitivity, DefaultBoostMultiplier, DefaultMinPivotDistance);
+
+            float dist1 = Vector3.Distance(state.position, result1.position);
+            float dist2 = Vector3.Distance(state.position, result2.position);
+
+            // deltaTime が 5 倍なら移動距離も 5 倍
+            Assert.AreEqual(dist2 / dist1, 5f, 0.001f);
+        }
     }
 }

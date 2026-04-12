@@ -100,8 +100,8 @@ namespace SceneViewStyleCameraController.Tests
             Vector3 euler = result.rotation.eulerAngles;
             float pitch = euler.x;
             if (pitch > 180f) pitch -= 360f;
-            Assert.GreaterOrEqual(pitch, -89f);
-            Assert.LessOrEqual(pitch, 89f);
+            // Quaternion.Euler の往復で微小誤差が生じるため許容値を設ける
+            Assert.AreEqual(-89f, pitch, 0.01f);
         }
 
         // --- FlyThrough: 右ボタン保持中の WASDQE 移動 ---
