@@ -1,0 +1,1132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="160" result="Failed(Child)" total="160" passed="148" failed="12" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.2017714">
+  <test-suite type="TestSuite" id="1000" name="SceneViewStyleCameraController" fullname="SceneViewStyleCameraController" runstate="Runnable" testcasecount="160" result="Failed" site="Child" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.201771" total="160" passed="148" failed="12" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1174" name="SceneViewStyleCameraController.Tests.dll" fullname="D:/Personal/Repositries/SceneViewStyleCameraController/Library/ScriptAssemblies/SceneViewStyleCameraController.Tests.dll" runstate="Runnable" testcasecount="160" result="Failed" site="Child" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.195947" total="160" passed="148" failed="12" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="58716" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1175" name="SceneViewStyleCameraController" fullname="SceneViewStyleCameraController" runstate="Runnable" testcasecount="160" result="Failed" site="Child" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.195467" total="160" passed="148" failed="12" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1176" name="Tests" fullname="SceneViewStyleCameraController.Tests" runstate="Runnable" testcasecount="160" result="Failed" site="Child" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.195041" total="160" passed="148" failed="12" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1001" name="CameraStateTests" fullname="SceneViewStyleCameraController.Tests.CameraStateTests" classname="SceneViewStyleCameraController.Tests.CameraStateTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.018979" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1002" name="Constructor_SetsAllFields" fullname="SceneViewStyleCameraController.Tests.CameraStateTests.Constructor_SetsAllFields" methodname="Constructor_SetsAllFields" classname="SceneViewStyleCameraController.Tests.CameraStateTests" runstate="Runnable" seed="879493550" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.009539" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="HandlerPattern_ReturnsNewInstance" fullname="SceneViewStyleCameraController.Tests.CameraStateTests.HandlerPattern_ReturnsNewInstance" methodname="HandlerPattern_ReturnsNewInstance" classname="SceneViewStyleCameraController.Tests.CameraStateTests" runstate="Runnable" seed="1738206370" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000385" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="ValueType_CopySemantics" fullname="SceneViewStyleCameraController.Tests.CameraStateTests.ValueType_CopySemantics" methodname="ValueType_CopySemantics" classname="SceneViewStyleCameraController.Tests.CameraStateTests" runstate="Runnable" seed="313251773" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000289" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1005" name="DollyHandlerTests" fullname="SceneViewStyleCameraController.Tests.DollyHandlerTests" classname="SceneViewStyleCameraController.Tests.DollyHandlerTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.006872" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1012" name="Apply_ClampAtMinPivotDistance" fullname="SceneViewStyleCameraController.Tests.DollyHandlerTests.Apply_ClampAtMinPivotDistance" methodname="Apply_ClampAtMinPivotDistance" classname="SceneViewStyleCameraController.Tests.DollyHandlerTests" runstate="Runnable" seed="974478912" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.002671" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="Apply_ClampAtMinPivotDistance_PositionCorrect" fullname="SceneViewStyleCameraController.Tests.DollyHandlerTests.Apply_ClampAtMinPivotDistance_PositionCorrect" methodname="Apply_ClampAtMinPivotDistance_PositionCorrect" classname="SceneViewStyleCameraController.Tests.DollyHandlerTests" runstate="Runnable" seed="1179376045" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000164" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="Apply_NegativeDolly_MovesBackward" fullname="SceneViewStyleCameraController.Tests.DollyHandlerTests.Apply_NegativeDolly_MovesBackward" methodname="Apply_NegativeDolly_MovesBackward" classname="SceneViewStyleCameraController.Tests.DollyHandlerTests" runstate="Runnable" seed="1683631490" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000292" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="Apply_NegativeSensitivity_ReturnsOriginalState" fullname="SceneViewStyleCameraController.Tests.DollyHandlerTests.Apply_NegativeSensitivity_ReturnsOriginalState" methodname="Apply_NegativeSensitivity_ReturnsOriginalState" classname="SceneViewStyleCameraController.Tests.DollyHandlerTests" runstate="Runnable" seed="1832919926" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000190" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="Apply_PivotDistanceUpdated" fullname="SceneViewStyleCameraController.Tests.DollyHandlerTests.Apply_PivotDistanceUpdated" methodname="Apply_PivotDistanceUpdated" classname="SceneViewStyleCameraController.Tests.DollyHandlerTests" runstate="Runnable" seed="971888624" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000135" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="Apply_PivotPointUnchanged" fullname="SceneViewStyleCameraController.Tests.DollyHandlerTests.Apply_PivotPointUnchanged" methodname="Apply_PivotPointUnchanged" classname="SceneViewStyleCameraController.Tests.DollyHandlerTests" runstate="Runnable" seed="987884052" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000142" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="Apply_PositiveDolly_MovesForward" fullname="SceneViewStyleCameraController.Tests.DollyHandlerTests.Apply_PositiveDolly_MovesForward" methodname="Apply_PositiveDolly_MovesForward" classname="SceneViewStyleCameraController.Tests.DollyHandlerTests" runstate="Runnable" seed="1344276527" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000135" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="Apply_RotatedCamera_MovesAlongViewDirection" fullname="SceneViewStyleCameraController.Tests.DollyHandlerTests.Apply_RotatedCamera_MovesAlongViewDirection" methodname="Apply_RotatedCamera_MovesAlongViewDirection" classname="SceneViewStyleCameraController.Tests.DollyHandlerTests" runstate="Runnable" seed="1895341433" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000202" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="Apply_RotationUnchanged" fullname="SceneViewStyleCameraController.Tests.DollyHandlerTests.Apply_RotationUnchanged" methodname="Apply_RotationUnchanged" classname="SceneViewStyleCameraController.Tests.DollyHandlerTests" runstate="Runnable" seed="974902809" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000147" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="Apply_SensitivityScalesMovement" fullname="SceneViewStyleCameraController.Tests.DollyHandlerTests.Apply_SensitivityScalesMovement" methodname="Apply_SensitivityScalesMovement" classname="SceneViewStyleCameraController.Tests.DollyHandlerTests" runstate="Runnable" seed="1646863762" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000159" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="Apply_ZeroDollyAmount_NoChange" fullname="SceneViewStyleCameraController.Tests.DollyHandlerTests.Apply_ZeroDollyAmount_NoChange" methodname="Apply_ZeroDollyAmount_NoChange" classname="SceneViewStyleCameraController.Tests.DollyHandlerTests" runstate="Runnable" seed="1344319519" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000149" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="Apply_ZeroSensitivity_ReturnsOriginalState" fullname="SceneViewStyleCameraController.Tests.DollyHandlerTests.Apply_ZeroSensitivity_ReturnsOriginalState" methodname="Apply_ZeroSensitivity_ReturnsOriginalState" classname="SceneViewStyleCameraController.Tests.DollyHandlerTests" runstate="Runnable" seed="1616667156" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000183" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1018" name="FlyThroughHandlerTests" fullname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests" classname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.005805" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1026" name="Apply_AKey_MovesLeftInLocalSpace" fullname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests.Apply_AKey_MovesLeftInLocalSpace" methodname="Apply_AKey_MovesLeftInLocalSpace" classname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests" runstate="Runnable" seed="1805730777" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000741" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="Apply_DKey_MovesRightInLocalSpace" fullname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests.Apply_DKey_MovesRightInLocalSpace" methodname="Apply_DKey_MovesRightInLocalSpace" classname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests" runstate="Runnable" seed="716241775" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000160" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1027" name="Apply_EKey_MovesUpInWorldSpace" fullname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests.Apply_EKey_MovesUpInWorldSpace" methodname="Apply_EKey_MovesUpInWorldSpace" classname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests" runstate="Runnable" seed="358520066" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000173" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1033" name="Apply_MovementScalesWithDeltaTime" fullname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests.Apply_MovementScalesWithDeltaTime" methodname="Apply_MovementScalesWithDeltaTime" classname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests" runstate="Runnable" seed="1647827011" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000184" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="Apply_NegativeSensitivity_ReturnsOriginalState" fullname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests.Apply_NegativeSensitivity_ReturnsOriginalState" methodname="Apply_NegativeSensitivity_ReturnsOriginalState" classname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests" runstate="Runnable" seed="1494023505" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000192" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="Apply_NoKeysPressed_ReturnsOriginalState" fullname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests.Apply_NoKeysPressed_ReturnsOriginalState" methodname="Apply_NoKeysPressed_ReturnsOriginalState" classname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests" runstate="Runnable" seed="2115932161" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000195" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1030" name="Apply_PivotDistanceUnchanged" fullname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests.Apply_PivotDistanceUnchanged" methodname="Apply_PivotDistanceUnchanged" classname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests" runstate="Runnable" seed="30958889" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000144" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1029" name="Apply_PositionAndPivotMoveSameAmount" fullname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests.Apply_PositionAndPivotMoveSameAmount" methodname="Apply_PositionAndPivotMoveSameAmount" classname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests" runstate="Runnable" seed="1244184796" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000172" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1028" name="Apply_QKey_MovesDownInWorldSpace" fullname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests.Apply_QKey_MovesDownInWorldSpace" methodname="Apply_QKey_MovesDownInWorldSpace" classname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests" runstate="Runnable" seed="97982288" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000164" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="Apply_RightButtonNotHeld_ReturnsOriginalState" fullname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests.Apply_RightButtonNotHeld_ReturnsOriginalState" methodname="Apply_RightButtonNotHeld_ReturnsOriginalState" classname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests" runstate="Runnable" seed="875756539" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000181" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1034" name="Apply_RotatedCamera_WKeyMovesAlongLocalForward" fullname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests.Apply_RotatedCamera_WKeyMovesAlongLocalForward" methodname="Apply_RotatedCamera_WKeyMovesAlongLocalForward" classname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests" runstate="Runnable" seed="2131410430" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000190" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1031" name="Apply_RotationUnchanged" fullname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests.Apply_RotationUnchanged" methodname="Apply_RotationUnchanged" classname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests" runstate="Runnable" seed="957360229" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000185" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1032" name="Apply_ShiftBoost_IncreasesMovementSpeed" fullname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests.Apply_ShiftBoost_IncreasesMovementSpeed" methodname="Apply_ShiftBoost_IncreasesMovementSpeed" classname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests" runstate="Runnable" seed="1400447443" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000208" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="Apply_SKey_MovesBackwardInLocalSpace" fullname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests.Apply_SKey_MovesBackwardInLocalSpace" methodname="Apply_SKey_MovesBackwardInLocalSpace" classname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests" runstate="Runnable" seed="1936647998" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000146" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1023" name="Apply_WKey_MovesForwardInLocalSpace" fullname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests.Apply_WKey_MovesForwardInLocalSpace" methodname="Apply_WKey_MovesForwardInLocalSpace" classname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests" runstate="Runnable" seed="379839680" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000138" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="Apply_ZeroSensitivity_ReturnsOriginalState" fullname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests.Apply_ZeroSensitivity_ReturnsOriginalState" methodname="Apply_ZeroSensitivity_ReturnsOriginalState" classname="SceneViewStyleCameraController.Tests.FlyThroughHandlerTests" runstate="Runnable" seed="960580988" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000199" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1035" name="FovHandlerTests" fullname="SceneViewStyleCameraController.Tests.FovHandlerTests" classname="SceneViewStyleCameraController.Tests.FovHandlerTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.005760" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1048" name="Apply_CameraPositionUpdatedWithPivotDistance" fullname="SceneViewStyleCameraController.Tests.FovHandlerTests.Apply_CameraPositionUpdatedWithPivotDistance" methodname="Apply_CameraPositionUpdatedWithPivotDistance" classname="SceneViewStyleCameraController.Tests.FovHandlerTests" runstate="Runnable" seed="1686898038" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000756" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1041" name="Apply_DollyZoomFormula_Satisfied" fullname="SceneViewStyleCameraController.Tests.FovHandlerTests.Apply_DollyZoomFormula_Satisfied" methodname="Apply_DollyZoomFormula_Satisfied" classname="SceneViewStyleCameraController.Tests.FovHandlerTests" runstate="Runnable" seed="111843905" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000163" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1044" name="Apply_FovClampedToMax179" fullname="SceneViewStyleCameraController.Tests.FovHandlerTests.Apply_FovClampedToMax179" methodname="Apply_FovClampedToMax179" classname="SceneViewStyleCameraController.Tests.FovHandlerTests" runstate="Runnable" seed="386563576" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000221" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1045" name="Apply_FovClampedToMin1" fullname="SceneViewStyleCameraController.Tests.FovHandlerTests.Apply_FovClampedToMin1" methodname="Apply_FovClampedToMin1" classname="SceneViewStyleCameraController.Tests.FovHandlerTests" runstate="Runnable" seed="1221922711" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000157" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1046" name="Apply_MinPivotDistanceClamp" fullname="SceneViewStyleCameraController.Tests.FovHandlerTests.Apply_MinPivotDistanceClamp" methodname="Apply_MinPivotDistanceClamp" classname="SceneViewStyleCameraController.Tests.FovHandlerTests" runstate="Runnable" seed="1218050164" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000139" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1043" name="Apply_NegativeScroll_DecreasesFov" fullname="SceneViewStyleCameraController.Tests.FovHandlerTests.Apply_NegativeScroll_DecreasesFov" methodname="Apply_NegativeScroll_DecreasesFov" classname="SceneViewStyleCameraController.Tests.FovHandlerTests" runstate="Runnable" seed="485566625" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000132" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1037" name="Apply_NegativeSensitivity_ReturnsOriginalState" fullname="SceneViewStyleCameraController.Tests.FovHandlerTests.Apply_NegativeSensitivity_ReturnsOriginalState" methodname="Apply_NegativeSensitivity_ReturnsOriginalState" classname="SceneViewStyleCameraController.Tests.FovHandlerTests" runstate="Runnable" seed="449933471" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000191" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1038" name="Apply_Orthographic_ReturnsOriginalState" fullname="SceneViewStyleCameraController.Tests.FovHandlerTests.Apply_Orthographic_ReturnsOriginalState" methodname="Apply_Orthographic_ReturnsOriginalState" classname="SceneViewStyleCameraController.Tests.FovHandlerTests" runstate="Runnable" seed="1014788678" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000230" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1039" name="Apply_PivotPointUnchanged" fullname="SceneViewStyleCameraController.Tests.FovHandlerTests.Apply_PivotPointUnchanged" methodname="Apply_PivotPointUnchanged" classname="SceneViewStyleCameraController.Tests.FovHandlerTests" runstate="Runnable" seed="1336367141" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000152" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1042" name="Apply_PositiveScroll_IncreasesFov" fullname="SceneViewStyleCameraController.Tests.FovHandlerTests.Apply_PositiveScroll_IncreasesFov" methodname="Apply_PositiveScroll_IncreasesFov" classname="SceneViewStyleCameraController.Tests.FovHandlerTests" runstate="Runnable" seed="1029466293" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000149" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1050" name="Apply_RotatedCamera_PositionAlongViewDirection" fullname="SceneViewStyleCameraController.Tests.FovHandlerTests.Apply_RotatedCamera_PositionAlongViewDirection" methodname="Apply_RotatedCamera_PositionAlongViewDirection" classname="SceneViewStyleCameraController.Tests.FovHandlerTests" runstate="Runnable" seed="531115439" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000213" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1040" name="Apply_RotationUnchanged" fullname="SceneViewStyleCameraController.Tests.FovHandlerTests.Apply_RotationUnchanged" methodname="Apply_RotationUnchanged" classname="SceneViewStyleCameraController.Tests.FovHandlerTests" runstate="Runnable" seed="957386877" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000169" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1049" name="Apply_SensitivityScalesFovChange" fullname="SceneViewStyleCameraController.Tests.FovHandlerTests.Apply_SensitivityScalesFovChange" methodname="Apply_SensitivityScalesFovChange" classname="SceneViewStyleCameraController.Tests.FovHandlerTests" runstate="Runnable" seed="293655336" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000211" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1047" name="Apply_ZeroScrollDelta_NoChange" fullname="SceneViewStyleCameraController.Tests.FovHandlerTests.Apply_ZeroScrollDelta_NoChange" methodname="Apply_ZeroScrollDelta_NoChange" classname="SceneViewStyleCameraController.Tests.FovHandlerTests" runstate="Runnable" seed="1797854120" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000174" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1036" name="Apply_ZeroSensitivity_ReturnsOriginalState" fullname="SceneViewStyleCameraController.Tests.FovHandlerTests.Apply_ZeroSensitivity_ReturnsOriginalState" methodname="Apply_ZeroSensitivity_ReturnsOriginalState" classname="SceneViewStyleCameraController.Tests.FovHandlerTests" runstate="Runnable" seed="307313747" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000226" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1051" name="InputFrameTests" fullname="SceneViewStyleCameraController.Tests.InputFrameTests" classname="SceneViewStyleCameraController.Tests.InputFrameTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.002314" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1052" name="Empty_AllFieldsAreDefault" fullname="SceneViewStyleCameraController.Tests.InputFrameTests.Empty_AllFieldsAreDefault" methodname="Empty_AllFieldsAreDefault" classname="SceneViewStyleCameraController.Tests.InputFrameTests" runstate="Runnable" seed="1127247304" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000502" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1053" name="Empty_HandlerTreatsAsNoOperation" fullname="SceneViewStyleCameraController.Tests.InputFrameTests.Empty_HandlerTreatsAsNoOperation" methodname="Empty_HandlerTreatsAsNoOperation" classname="SceneViewStyleCameraController.Tests.InputFrameTests" runstate="Runnable" seed="1616846993" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000360" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1054" name="ValueType_CopySemantics" fullname="SceneViewStyleCameraController.Tests.InputFrameTests.ValueType_CopySemantics" methodname="ValueType_CopySemantics" classname="SceneViewStyleCameraController.Tests.InputFrameTests" runstate="Runnable" seed="1648758935" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000305" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1055" name="InputReaderServiceTests" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" testcasecount="15" result="Failed" site="Child" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.106948" total="15" passed="8" failed="7" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1069" name="ReadFrame_AfterDragRelease_BlockedFlagResets" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_AfterDragRelease_BlockedFlagResets" methodname="ReadFrame_AfterDragRelease_BlockedFlagResets" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="1605398713" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.047404" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1062" name="ReadFrame_AltKeyHeld_ReturnsTrue" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_AltKeyHeld_ReturnsTrue" methodname="ReadFrame_AltKeyHeld_ReturnsTrue" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="2146329296" result="Failed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.007853" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_AltKeyHeld_ReturnsTrue () [0x00032] in D:\Personal\Repositries\SceneViewStyleCameraController\Assets\SceneViewStyleCameraController\Tests\InputReaderServiceTests.cs:97
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1068" name="ReadFrame_DragContinuation_DoesNotChangeBlockedFlag" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_DragContinuation_DoesNotChangeBlockedFlag" methodname="ReadFrame_DragContinuation_DoesNotChangeBlockedFlag" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="676274424" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.005712" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1067" name="ReadFrame_DragWithoutEventSystem_IsDragBlockedByUI_IsFalse" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_DragWithoutEventSystem_IsDragBlockedByUI_IsFalse" methodname="ReadFrame_DragWithoutEventSystem_IsDragBlockedByUI_IsFalse" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="27644137" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.003339" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1070" name="ReadFrame_InputNotConsumed_DevicesStillReadable" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_InputNotConsumed_DevicesStillReadable" methodname="ReadFrame_InputNotConsumed_DevicesStillReadable" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="280418296" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.004214" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1059" name="ReadFrame_LeftButtonHeld_ReturnsTrue" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_LeftButtonHeld_ReturnsTrue" methodname="ReadFrame_LeftButtonHeld_ReturnsTrue" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="291201693" result="Failed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.003354" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_LeftButtonHeld_ReturnsTrue () [0x00032] in D:\Personal\Repositries\SceneViewStyleCameraController\Assets\SceneViewStyleCameraController\Tests\InputReaderServiceTests.cs:65
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1061" name="ReadFrame_MiddleButtonHeld_ReturnsTrue" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_MiddleButtonHeld_ReturnsTrue" methodname="ReadFrame_MiddleButtonHeld_ReturnsTrue" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="562837477" result="Failed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.003218" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_MiddleButtonHeld_ReturnsTrue () [0x00032] in D:\Personal\Repositries\SceneViewStyleCameraController\Assets\SceneViewStyleCameraController\Tests\InputReaderServiceTests.cs:87
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1056" name="ReadFrame_NoDevices_ReturnsEmpty" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_NoDevices_ReturnsEmpty" methodname="ReadFrame_NoDevices_ReturnsEmpty" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="1790340329" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.003491" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1066" name="ReadFrame_NoDrag_IsDragBlockedByUI_IsFalse" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_NoDrag_IsDragBlockedByUI_IsFalse" methodname="ReadFrame_NoDrag_IsDragBlockedByUI_IsFalse" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="986698803" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.002822" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1058" name="ReadFrame_NoKeyboard_ReturnsEmpty" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_NoKeyboard_ReturnsEmpty" methodname="ReadFrame_NoKeyboard_ReturnsEmpty" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="1971125906" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.002800" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1057" name="ReadFrame_NoMouse_ReturnsEmpty" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_NoMouse_ReturnsEmpty" methodname="ReadFrame_NoMouse_ReturnsEmpty" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="2120634860" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.002780" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1060" name="ReadFrame_RightButtonHeld_ReturnsTrue" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_RightButtonHeld_ReturnsTrue" methodname="ReadFrame_RightButtonHeld_ReturnsTrue" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="2049421254" result="Failed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.003511" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_RightButtonHeld_ReturnsTrue () [0x00032] in D:\Personal\Repositries\SceneViewStyleCameraController\Assets\SceneViewStyleCameraController\Tests\InputReaderServiceTests.cs:77
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1063" name="ReadFrame_ShiftKeyHeld_ReturnsTrue" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_ShiftKeyHeld_ReturnsTrue" methodname="ReadFrame_ShiftKeyHeld_ReturnsTrue" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="507810088" result="Failed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.003265" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_ShiftKeyHeld_ReturnsTrue () [0x00032] in D:\Personal\Repositries\SceneViewStyleCameraController\Assets\SceneViewStyleCameraController\Tests\InputReaderServiceTests.cs:107
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1065" name="ReadFrame_UnscaledDeltaTime_IsSet" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_UnscaledDeltaTime_IsSet" methodname="ReadFrame_UnscaledDeltaTime_IsSet" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="1410648726" result="Failed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.006216" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: 0.0250001978f
+  But was:  0.0f
+]]></message>
+                <stack-trace><![CDATA[at SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_UnscaledDeltaTime_IsSet () [0x0000d] in D:\Personal\Repositries\SceneViewStyleCameraController\Assets\SceneViewStyleCameraController\Tests\InputReaderServiceTests.cs:132
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1064" name="ReadFrame_WASDQEKeys_ReturnCorrectState" fullname="SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_WASDQEKeys_ReturnCorrectState" methodname="ReadFrame_WASDQEKeys_ReturnCorrectState" classname="SceneViewStyleCameraController.Tests.InputReaderServiceTests" runstate="Runnable" seed="1342383970" result="Failed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.003591" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at SceneViewStyleCameraController.Tests.InputReaderServiceTests.ReadFrame_WASDQEKeys_ReturnCorrectState () [0x0007c] in D:\Personal\Repositries\SceneViewStyleCameraController\Assets\SceneViewStyleCameraController\Tests\InputReaderServiceTests.cs:119
+]]></stack-trace>
+              </failure>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1071" name="LookAroundFlyThroughFovIntegrationTests" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" testcasecount="21" result="Failed" site="Child" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.010530" total="21" passed="20" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1081" name="FlyThrough_FrameRateIndependent" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.FlyThrough_FrameRateIndependent" methodname="FlyThrough_FrameRateIndependent" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="1158426580" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000364" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1082" name="FlyThrough_NoMoveWhenRightButtonNotHeld" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.FlyThrough_NoMoveWhenRightButtonNotHeld" methodname="FlyThrough_NoMoveWhenRightButtonNotHeld" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="284237753" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000197" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1079" name="FlyThrough_PivotDistanceIsPreserved" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.FlyThrough_PivotDistanceIsPreserved" methodname="FlyThrough_PivotDistanceIsPreserved" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="291987649" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000162" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1078" name="FlyThrough_PositionAndPivotMoveEqually" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.FlyThrough_PositionAndPivotMoveEqually" methodname="FlyThrough_PositionAndPivotMoveEqually" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="2133414018" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000179" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1080" name="FlyThrough_ShiftBoostIncreasesSpeed" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.FlyThrough_ShiftBoostIncreasesSpeed" methodname="FlyThrough_ShiftBoostIncreasesSpeed" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="324324936" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000255" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1077" name="FlyThrough_WASDMovesCamera" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.FlyThrough_WASDMovesCamera" methodname="FlyThrough_WASDMovesCamera" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="1891512197" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.001207" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1085" name="Fov_CameraPositionAndFovUpdateInSameFrame" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.Fov_CameraPositionAndFovUpdateInSameFrame" methodname="Fov_CameraPositionAndFovUpdateInSameFrame" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="2128190642" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000236" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1086" name="Fov_ClampedTo1_179" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.Fov_ClampedTo1_179" methodname="Fov_ClampedTo1_179" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="1052267383" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000244" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1083" name="Fov_DollyZoomFormulaIsSatisfied" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.Fov_DollyZoomFormulaIsSatisfied" methodname="Fov_DollyZoomFormulaIsSatisfied" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="229976679" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000199" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1087" name="Fov_OrthographicCamera_IgnoresInput" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.Fov_OrthographicCamera_IgnoresInput" methodname="Fov_OrthographicCamera_IgnoresInput" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="708858761" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000182" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1084" name="Fov_PivotPointIsUnchanged" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.Fov_PivotPointIsUnchanged" methodname="Fov_PivotPointIsUnchanged" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="682881055" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000152" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1076" name="LookAround_PitchIsClamped" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.LookAround_PitchIsClamped" methodname="LookAround_PitchIsClamped" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="937827917" result="Failed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000631" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: greater than or equal to -89.0f
+  But was:  -89.000061f
+]]></message>
+                <stack-trace><![CDATA[at SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.LookAround_PitchIsClamped () [0x00051] in D:\Personal\Repositries\SceneViewStyleCameraController\Assets\SceneViewStyleCameraController\Tests\LookAroundFlyThroughFovIntegrationTests.cs:103
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1075" name="LookAround_PivotDistanceIsPreserved" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.LookAround_PivotDistanceIsPreserved" methodname="LookAround_PivotDistanceIsPreserved" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="1208464560" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000173" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1074" name="LookAround_PivotPointRelocatedToNewForward" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.LookAround_PivotPointRelocatedToNewForward" methodname="LookAround_PivotPointRelocatedToNewForward" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="628211624" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000192" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1072" name="LookAround_PositionIsFixed" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.LookAround_PositionIsFixed" methodname="LookAround_PositionIsFixed" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="1153759334" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000159" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1073" name="LookAround_RotationChanges" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.LookAround_RotationChanges" methodname="LookAround_RotationChanges" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="109575115" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000160" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1091" name="Sequential_AllThreeOperations_StateRemainsConsistent" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.Sequential_AllThreeOperations_StateRemainsConsistent" methodname="Sequential_AllThreeOperations_StateRemainsConsistent" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="1225412675" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000393" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1090" name="Sequential_FlyThroughThenFov_StateRemainsConsistent" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.Sequential_FlyThroughThenFov_StateRemainsConsistent" methodname="Sequential_FlyThroughThenFov_StateRemainsConsistent" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="1845032593" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000201" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1088" name="Sequential_LookAroundThenFlyThrough_StateRemainsConsistent" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.Sequential_LookAroundThenFlyThrough_StateRemainsConsistent" methodname="Sequential_LookAroundThenFlyThrough_StateRemainsConsistent" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="2034455731" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000254" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1089" name="Sequential_LookAroundThenFov_StateRemainsConsistent" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.Sequential_LookAroundThenFov_StateRemainsConsistent" methodname="Sequential_LookAroundThenFov_StateRemainsConsistent" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="1128471799" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000204" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1092" name="Sequential_MultipleIterations_StateRemainsConsistent" fullname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests.Sequential_MultipleIterations_StateRemainsConsistent" methodname="Sequential_MultipleIterations_StateRemainsConsistent" classname="SceneViewStyleCameraController.Tests.LookAroundFlyThroughFovIntegrationTests" runstate="Runnable" seed="27872169" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000311" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1093" name="LookAroundHandlerTests" fullname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests" classname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests" runstate="Runnable" testcasecount="10" result="Failed" site="Child" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.004005" total="10" passed="8" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1095" name="Apply_NegativeSensitivity_ReturnsOriginalState" fullname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests.Apply_NegativeSensitivity_ReturnsOriginalState" methodname="Apply_NegativeSensitivity_ReturnsOriginalState" classname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests" runstate="Runnable" seed="2142867293" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000288" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1101" name="Apply_PitchClamp_LowerBound" fullname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests.Apply_PitchClamp_LowerBound" methodname="Apply_PitchClamp_LowerBound" classname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests" runstate="Runnable" seed="578833564" result="Failed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000348" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: greater than or equal to -89.0f
+  But was:  -89.000061f
+]]></message>
+                <stack-trace><![CDATA[at SceneViewStyleCameraController.Tests.LookAroundHandlerTests.Apply_PitchClamp_LowerBound () [0x00091] in D:\Personal\Repositries\SceneViewStyleCameraController\Assets\SceneViewStyleCameraController\Tests\LookAroundHandlerTests.cs:123
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1100" name="Apply_PitchClamp_UpperBound" fullname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests.Apply_PitchClamp_UpperBound" methodname="Apply_PitchClamp_UpperBound" classname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests" runstate="Runnable" seed="1873855836" result="Failed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000321" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: less than or equal to 89.0f
+  But was:  89.0000534f
+]]></message>
+                <stack-trace><![CDATA[at SceneViewStyleCameraController.Tests.LookAroundHandlerTests.Apply_PitchClamp_UpperBound () [0x00091] in D:\Personal\Repositries\SceneViewStyleCameraController\Assets\SceneViewStyleCameraController\Tests\LookAroundHandlerTests.cs:104
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1097" name="Apply_PivotDistanceUnchanged" fullname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests.Apply_PivotDistanceUnchanged" methodname="Apply_PivotDistanceUnchanged" classname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests" runstate="Runnable" seed="254939071" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000151" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1099" name="Apply_PivotPointDistanceFromPositionEqualsPivotDistance" fullname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests.Apply_PivotPointDistanceFromPositionEqualsPivotDistance" methodname="Apply_PivotPointDistanceFromPositionEqualsPivotDistance" classname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests" runstate="Runnable" seed="898899385" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000169" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1098" name="Apply_PivotPointRelocatedToNewForward" fullname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests.Apply_PivotPointRelocatedToNewForward" methodname="Apply_PivotPointRelocatedToNewForward" classname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests" runstate="Runnable" seed="614756633" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000185" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1096" name="Apply_PositionUnchanged" fullname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests.Apply_PositionUnchanged" methodname="Apply_PositionUnchanged" classname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests" runstate="Runnable" seed="1609106914" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000160" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1103" name="Apply_SensitivityScalesRotation" fullname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests.Apply_SensitivityScalesRotation" methodname="Apply_SensitivityScalesRotation" classname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests" runstate="Runnable" seed="1504008810" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000183" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1102" name="Apply_ZeroDelta_NoChange" fullname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests.Apply_ZeroDelta_NoChange" methodname="Apply_ZeroDelta_NoChange" classname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests" runstate="Runnable" seed="173880690" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000197" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1094" name="Apply_ZeroSensitivity_ReturnsOriginalState" fullname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests.Apply_ZeroSensitivity_ReturnsOriginalState" methodname="Apply_ZeroSensitivity_ReturnsOriginalState" classname="SceneViewStyleCameraController.Tests.LookAroundHandlerTests" runstate="Runnable" seed="1700849327" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000219" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1104" name="OrbitHandlerTests" fullname="SceneViewStyleCameraController.Tests.OrbitHandlerTests" classname="SceneViewStyleCameraController.Tests.OrbitHandlerTests" runstate="Runnable" testcasecount="10" result="Failed" site="Child" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.004109" total="10" passed="8" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1109" name="Apply_CameraPositionOrbitsAroundPivot" fullname="SceneViewStyleCameraController.Tests.OrbitHandlerTests.Apply_CameraPositionOrbitsAroundPivot" methodname="Apply_CameraPositionOrbitsAroundPivot" classname="SceneViewStyleCameraController.Tests.OrbitHandlerTests" runstate="Runnable" seed="988807920" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000542" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1106" name="Apply_NegativeSensitivity_ReturnsOriginalState" fullname="SceneViewStyleCameraController.Tests.OrbitHandlerTests.Apply_NegativeSensitivity_ReturnsOriginalState" methodname="Apply_NegativeSensitivity_ReturnsOriginalState" classname="SceneViewStyleCameraController.Tests.OrbitHandlerTests" runstate="Runnable" seed="1303611769" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000207" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1112" name="Apply_PitchClamp_LowerBound" fullname="SceneViewStyleCameraController.Tests.OrbitHandlerTests.Apply_PitchClamp_LowerBound" methodname="Apply_PitchClamp_LowerBound" classname="SceneViewStyleCameraController.Tests.OrbitHandlerTests" runstate="Runnable" seed="1951690578" result="Failed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000316" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: greater than or equal to -89.0f
+  But was:  -89.000061f
+]]></message>
+                <stack-trace><![CDATA[at SceneViewStyleCameraController.Tests.OrbitHandlerTests.Apply_PitchClamp_LowerBound () [0x00093] in D:\Personal\Repositries\SceneViewStyleCameraController\Assets\SceneViewStyleCameraController\Tests\OrbitHandlerTests.cs:124
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1111" name="Apply_PitchClamp_UpperBound" fullname="SceneViewStyleCameraController.Tests.OrbitHandlerTests.Apply_PitchClamp_UpperBound" methodname="Apply_PitchClamp_UpperBound" classname="SceneViewStyleCameraController.Tests.OrbitHandlerTests" runstate="Runnable" seed="2067529613" result="Failed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000313" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Expected: less than or equal to 89.0f
+  But was:  89.0000534f
+]]></message>
+                <stack-trace><![CDATA[at SceneViewStyleCameraController.Tests.OrbitHandlerTests.Apply_PitchClamp_UpperBound () [0x00093] in D:\Personal\Repositries\SceneViewStyleCameraController\Assets\SceneViewStyleCameraController\Tests\OrbitHandlerTests.cs:105
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1108" name="Apply_PivotDistanceUnchanged" fullname="SceneViewStyleCameraController.Tests.OrbitHandlerTests.Apply_PivotDistanceUnchanged" methodname="Apply_PivotDistanceUnchanged" classname="SceneViewStyleCameraController.Tests.OrbitHandlerTests" runstate="Runnable" seed="1047274088" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000142" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1107" name="Apply_PivotPointUnchanged" fullname="SceneViewStyleCameraController.Tests.OrbitHandlerTests.Apply_PivotPointUnchanged" methodname="Apply_PivotPointUnchanged" classname="SceneViewStyleCameraController.Tests.OrbitHandlerTests" runstate="Runnable" seed="1117585287" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000155" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1114" name="Apply_SensitivityScalesRotation" fullname="SceneViewStyleCameraController.Tests.OrbitHandlerTests.Apply_SensitivityScalesRotation" methodname="Apply_SensitivityScalesRotation" classname="SceneViewStyleCameraController.Tests.OrbitHandlerTests" runstate="Runnable" seed="1655131462" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000178" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1110" name="Apply_YawRotation_AroundWorldYAxis" fullname="SceneViewStyleCameraController.Tests.OrbitHandlerTests.Apply_YawRotation_AroundWorldYAxis" methodname="Apply_YawRotation_AroundWorldYAxis" classname="SceneViewStyleCameraController.Tests.OrbitHandlerTests" runstate="Runnable" seed="269994820" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000137" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1113" name="Apply_ZeroDelta_NoChange" fullname="SceneViewStyleCameraController.Tests.OrbitHandlerTests.Apply_ZeroDelta_NoChange" methodname="Apply_ZeroDelta_NoChange" classname="SceneViewStyleCameraController.Tests.OrbitHandlerTests" runstate="Runnable" seed="1740426075" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000183" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1105" name="Apply_ZeroSensitivity_ReturnsOriginalState" fullname="SceneViewStyleCameraController.Tests.OrbitHandlerTests.Apply_ZeroSensitivity_ReturnsOriginalState" methodname="Apply_ZeroSensitivity_ReturnsOriginalState" classname="SceneViewStyleCameraController.Tests.OrbitHandlerTests" runstate="Runnable" seed="1234690832" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000192" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1115" name="OrbitPanDollyIntegrationTests" fullname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests" classname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.006284" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1124" name="Dolly_MinDistanceClamp_Works" fullname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests.Dolly_MinDistanceClamp_Works" methodname="Dolly_MinDistanceClamp_Works" classname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests" runstate="Runnable" seed="1622521220" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000295" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1125" name="Dolly_PivotPointIsUnchanged" fullname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests.Dolly_PivotPointIsUnchanged" methodname="Dolly_PivotPointIsUnchanged" classname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests" runstate="Runnable" seed="1657130752" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000170" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1122" name="DollyDrag_FunctionsCorrectly" fullname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests.DollyDrag_FunctionsCorrectly" methodname="DollyDrag_FunctionsCorrectly" classname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests" runstate="Runnable" seed="851549694" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000368" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1123" name="DollyScroll_FunctionsCorrectly" fullname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests.DollyScroll_FunctionsCorrectly" methodname="DollyScroll_FunctionsCorrectly" classname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests" runstate="Runnable" seed="411793375" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000174" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1117" name="Orbit_CameraRotatesAroundPivotPoint" fullname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests.Orbit_CameraRotatesAroundPivotPoint" methodname="Orbit_CameraRotatesAroundPivotPoint" classname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests" runstate="Runnable" seed="1168928449" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000203" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1116" name="Orbit_PivotDistanceIsPreserved" fullname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests.Orbit_PivotDistanceIsPreserved" methodname="Orbit_PivotDistanceIsPreserved" classname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests" runstate="Runnable" seed="1598746850" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000133" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1118" name="Orbit_PivotPointIsUnchanged" fullname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests.Orbit_PivotPointIsUnchanged" methodname="Orbit_PivotPointIsUnchanged" classname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests" runstate="Runnable" seed="146442631" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000147" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1119" name="Pan_MiddleDragAndAltMiddleDrag_ProduceSameResult" fullname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests.Pan_MiddleDragAndAltMiddleDrag_ProduceSameResult" methodname="Pan_MiddleDragAndAltMiddleDrag_ProduceSameResult" classname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests" runstate="Runnable" seed="304447479" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000402" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1120" name="Pan_PivotDistanceIsPreserved" fullname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests.Pan_PivotDistanceIsPreserved" methodname="Pan_PivotDistanceIsPreserved" classname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests" runstate="Runnable" seed="1535608244" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000175" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1121" name="Pan_PositionAndPivotMoveByEqualAmount" fullname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests.Pan_PositionAndPivotMoveByEqualAmount" methodname="Pan_PositionAndPivotMoveByEqualAmount" classname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests" runstate="Runnable" seed="1058077953" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000183" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1130" name="Sequential_DollyClampThenOrbit_PivotDistanceStaysAtMin" fullname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests.Sequential_DollyClampThenOrbit_PivotDistanceStaysAtMin" methodname="Sequential_DollyClampThenOrbit_PivotDistanceStaysAtMin" classname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests" runstate="Runnable" seed="985943454" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000258" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1128" name="Sequential_DollyThenOrbitThenPan_StateRemainsConsistent" fullname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests.Sequential_DollyThenOrbitThenPan_StateRemainsConsistent" methodname="Sequential_DollyThenOrbitThenPan_StateRemainsConsistent" classname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests" runstate="Runnable" seed="1084875120" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000330" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1129" name="Sequential_MultipleIterations_StateRemainsConsistent" fullname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests.Sequential_MultipleIterations_StateRemainsConsistent" methodname="Sequential_MultipleIterations_StateRemainsConsistent" classname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests" runstate="Runnable" seed="1686261619" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000264" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1126" name="Sequential_OrbitThenPanThenDolly_StateRemainsConsistent" fullname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests.Sequential_OrbitThenPanThenDolly_StateRemainsConsistent" methodname="Sequential_OrbitThenPanThenDolly_StateRemainsConsistent" classname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests" runstate="Runnable" seed="689588461" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000321" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1127" name="Sequential_PanThenOrbitThenDolly_StateRemainsConsistent" fullname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests.Sequential_PanThenOrbitThenDolly_StateRemainsConsistent" methodname="Sequential_PanThenOrbitThenDolly_StateRemainsConsistent" classname="SceneViewStyleCameraController.Tests.OrbitPanDollyIntegrationTests" runstate="Runnable" seed="1644788679" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000293" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1131" name="PanHandlerTests" fullname="SceneViewStyleCameraController.Tests.PanHandlerTests" classname="SceneViewStyleCameraController.Tests.PanHandlerTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.003975" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1141" name="Apply_DifferenceVectorPreserved" fullname="SceneViewStyleCameraController.Tests.PanHandlerTests.Apply_DifferenceVectorPreserved" methodname="Apply_DifferenceVectorPreserved" classname="SceneViewStyleCameraController.Tests.PanHandlerTests" runstate="Runnable" seed="1708913902" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000244" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1137" name="Apply_MovesAlongLocalRightAxis" fullname="SceneViewStyleCameraController.Tests.PanHandlerTests.Apply_MovesAlongLocalRightAxis" methodname="Apply_MovesAlongLocalRightAxis" classname="SceneViewStyleCameraController.Tests.PanHandlerTests" runstate="Runnable" seed="940729599" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000158" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1138" name="Apply_MovesAlongLocalUpAxis" fullname="SceneViewStyleCameraController.Tests.PanHandlerTests.Apply_MovesAlongLocalUpAxis" methodname="Apply_MovesAlongLocalUpAxis" classname="SceneViewStyleCameraController.Tests.PanHandlerTests" runstate="Runnable" seed="1720076024" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000150" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1139" name="Apply_MoveScalesWithPivotDistance" fullname="SceneViewStyleCameraController.Tests.PanHandlerTests.Apply_MoveScalesWithPivotDistance" methodname="Apply_MoveScalesWithPivotDistance" classname="SceneViewStyleCameraController.Tests.PanHandlerTests" runstate="Runnable" seed="1597447093" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000207" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1133" name="Apply_NegativeSensitivity_ReturnsOriginalState" fullname="SceneViewStyleCameraController.Tests.PanHandlerTests.Apply_NegativeSensitivity_ReturnsOriginalState" methodname="Apply_NegativeSensitivity_ReturnsOriginalState" classname="SceneViewStyleCameraController.Tests.PanHandlerTests" runstate="Runnable" seed="204756964" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000198" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1134" name="Apply_PivotDistanceUnchanged" fullname="SceneViewStyleCameraController.Tests.PanHandlerTests.Apply_PivotDistanceUnchanged" methodname="Apply_PivotDistanceUnchanged" classname="SceneViewStyleCameraController.Tests.PanHandlerTests" runstate="Runnable" seed="258336655" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000129" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1135" name="Apply_PositionAndPivotMoveBySameAmount" fullname="SceneViewStyleCameraController.Tests.PanHandlerTests.Apply_PositionAndPivotMoveBySameAmount" methodname="Apply_PositionAndPivotMoveBySameAmount" classname="SceneViewStyleCameraController.Tests.PanHandlerTests" runstate="Runnable" seed="903287164" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000159" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1142" name="Apply_RotatedCamera_PansAlongLocalAxes" fullname="SceneViewStyleCameraController.Tests.PanHandlerTests.Apply_RotatedCamera_PansAlongLocalAxes" methodname="Apply_RotatedCamera_PansAlongLocalAxes" classname="SceneViewStyleCameraController.Tests.PanHandlerTests" runstate="Runnable" seed="834158748" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000241" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1136" name="Apply_RotationUnchanged" fullname="SceneViewStyleCameraController.Tests.PanHandlerTests.Apply_RotationUnchanged" methodname="Apply_RotationUnchanged" classname="SceneViewStyleCameraController.Tests.PanHandlerTests" runstate="Runnable" seed="649561134" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000199" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1140" name="Apply_ZeroDelta_NoChange" fullname="SceneViewStyleCameraController.Tests.PanHandlerTests.Apply_ZeroDelta_NoChange" methodname="Apply_ZeroDelta_NoChange" classname="SceneViewStyleCameraController.Tests.PanHandlerTests" runstate="Runnable" seed="1573485893" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000248" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1132" name="Apply_ZeroSensitivity_ReturnsOriginalState" fullname="SceneViewStyleCameraController.Tests.PanHandlerTests.Apply_ZeroSensitivity_ReturnsOriginalState" methodname="Apply_ZeroSensitivity_ReturnsOriginalState" classname="SceneViewStyleCameraController.Tests.PanHandlerTests" runstate="Runnable" seed="1719890640" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000201" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1143" name="SensitivityInputIntegrationTests" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" testcasecount="22" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.012617" total="22" passed="22" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1163" name="FlyThrough_MovementProportionalToUnscaledDeltaTime" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.FlyThrough_MovementProportionalToUnscaledDeltaTime" methodname="FlyThrough_MovementProportionalToUnscaledDeltaTime" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="468163111" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000353" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1161" name="FlyThrough_UnscaledDeltaTime_WorksWhenTimeScaleZero" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.FlyThrough_UnscaledDeltaTime_WorksWhenTimeScaleZero" methodname="FlyThrough_UnscaledDeltaTime_WorksWhenTimeScaleZero" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="345073299" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000237" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1162" name="FlyThrough_ZeroDeltaTime_NoMovement" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.FlyThrough_ZeroDeltaTime_NoMovement" methodname="FlyThrough_ZeroDeltaTime_NoMovement" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="704504536" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000188" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1158" name="NegativeSensitivity_DoesNotReverseDirection" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.NegativeSensitivity_DoesNotReverseDirection" methodname="NegativeSensitivity_DoesNotReverseDirection" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="1730675139" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000310" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1146" name="SensitivityChange_DollyDrag_ImmediatelyReflected" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.SensitivityChange_DollyDrag_ImmediatelyReflected" methodname="SensitivityChange_DollyDrag_ImmediatelyReflected" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="1413998664" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000804" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1147" name="SensitivityChange_DollyScroll_ImmediatelyReflected" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.SensitivityChange_DollyScroll_ImmediatelyReflected" methodname="SensitivityChange_DollyScroll_ImmediatelyReflected" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="950820820" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000338" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1149" name="SensitivityChange_FlyMove_ImmediatelyReflected" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.SensitivityChange_FlyMove_ImmediatelyReflected" methodname="SensitivityChange_FlyMove_ImmediatelyReflected" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="452508193" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000426" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1150" name="SensitivityChange_Fov_ImmediatelyReflected" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.SensitivityChange_Fov_ImmediatelyReflected" methodname="SensitivityChange_Fov_ImmediatelyReflected" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="2100539631" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000428" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1148" name="SensitivityChange_LookAround_ImmediatelyReflected" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.SensitivityChange_LookAround_ImmediatelyReflected" methodname="SensitivityChange_LookAround_ImmediatelyReflected" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="1915520667" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000322" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1144" name="SensitivityChange_Orbit_ImmediatelyReflected" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.SensitivityChange_Orbit_ImmediatelyReflected" methodname="SensitivityChange_Orbit_ImmediatelyReflected" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="472096935" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000349" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1145" name="SensitivityChange_Pan_ImmediatelyReflected" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.SensitivityChange_Pan_ImmediatelyReflected" methodname="SensitivityChange_Pan_ImmediatelyReflected" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="1924433038" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000288" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1164" name="Sequential_AllOperationsWithSettings_StateRemainsConsistent" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.Sequential_AllOperationsWithSettings_StateRemainsConsistent" methodname="Sequential_AllOperationsWithSettings_StateRemainsConsistent" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="1893327436" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000369" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1165" name="Sequential_SensitivityChangeMidSequence_ReflectedImmediately" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.Sequential_SensitivityChangeMidSequence_ReflectedImmediately" methodname="Sequential_SensitivityChangeMidSequence_ReflectedImmediately" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="1361996924" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000378" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1159" name="UIBlock_DragStartBlocked_OperationSkipped" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.UIBlock_DragStartBlocked_OperationSkipped" methodname="UIBlock_DragStartBlocked_OperationSkipped" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="1031397797" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000194" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1160" name="UIBlock_MidDragUIOverlap_OperationContinues" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.UIBlock_MidDragUIOverlap_OperationContinues" methodname="UIBlock_MidDragUIOverlap_OperationContinues" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="1897217702" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000262" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1153" name="ZeroSensitivity_DollyDrag_NoChange" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.ZeroSensitivity_DollyDrag_NoChange" methodname="ZeroSensitivity_DollyDrag_NoChange" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="396755996" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000163" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1154" name="ZeroSensitivity_DollyScroll_NoChange" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.ZeroSensitivity_DollyScroll_NoChange" methodname="ZeroSensitivity_DollyScroll_NoChange" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="1579346168" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000195" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1156" name="ZeroSensitivity_FlyMove_NoChange" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.ZeroSensitivity_FlyMove_NoChange" methodname="ZeroSensitivity_FlyMove_NoChange" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="1957531695" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000179" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1157" name="ZeroSensitivity_Fov_NoChange" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.ZeroSensitivity_Fov_NoChange" methodname="ZeroSensitivity_Fov_NoChange" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="1917602294" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000182" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1155" name="ZeroSensitivity_LookAround_NoChange" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.ZeroSensitivity_LookAround_NoChange" methodname="ZeroSensitivity_LookAround_NoChange" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="1041707828" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000215" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1151" name="ZeroSensitivity_Orbit_NoChange" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.ZeroSensitivity_Orbit_NoChange" methodname="ZeroSensitivity_Orbit_NoChange" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="1146786761" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000328" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1152" name="ZeroSensitivity_Pan_NoChange" fullname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests.ZeroSensitivity_Pan_NoChange" methodname="ZeroSensitivity_Pan_NoChange" classname="SceneViewStyleCameraController.Tests.SensitivityInputIntegrationTests" runstate="Runnable" seed="957848261" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000198" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1166" name="SensitivitySettingsTests" fullname="SceneViewStyleCameraController.Tests.SensitivitySettingsTests" classname="SceneViewStyleCameraController.Tests.SensitivitySettingsTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.003601" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1168" name="AllEightSensitivityFields_AreExposed" fullname="SceneViewStyleCameraController.Tests.SensitivitySettingsTests.AllEightSensitivityFields_AreExposed" methodname="AllEightSensitivityFields_AreExposed" classname="SceneViewStyleCameraController.Tests.SensitivitySettingsTests" runstate="Runnable" seed="1403736704" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000400" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1173" name="CreateAssetMenu_AttributeExists" fullname="SceneViewStyleCameraController.Tests.SensitivitySettingsTests.CreateAssetMenu_AttributeExists" methodname="CreateAssetMenu_AttributeExists" classname="SceneViewStyleCameraController.Tests.SensitivitySettingsTests" runstate="Runnable" seed="1715971854" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000248" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1167" name="DefaultValues_MatchSceneViewDefaults" fullname="SceneViewStyleCameraController.Tests.SensitivitySettingsTests.DefaultValues_MatchSceneViewDefaults" methodname="DefaultValues_MatchSceneViewDefaults" classname="SceneViewStyleCameraController.Tests.SensitivitySettingsTests" runstate="Runnable" seed="1305633178" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000197" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1172" name="IsScriptableObject" fullname="SceneViewStyleCameraController.Tests.SensitivitySettingsTests.IsScriptableObject" methodname="IsScriptableObject" classname="SceneViewStyleCameraController.Tests.SensitivitySettingsTests" runstate="Runnable" seed="1452546354" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000498" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1169" name="OnValidate_ClampsNegativeValuesToZero" fullname="SceneViewStyleCameraController.Tests.SensitivitySettingsTests.OnValidate_ClampsNegativeValuesToZero" methodname="OnValidate_ClampsNegativeValuesToZero" classname="SceneViewStyleCameraController.Tests.SensitivitySettingsTests" runstate="Runnable" seed="946340553" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000367" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1171" name="OnValidate_ClampsZeroToZero" fullname="SceneViewStyleCameraController.Tests.SensitivitySettingsTests.OnValidate_ClampsZeroToZero" methodname="OnValidate_ClampsZeroToZero" classname="SceneViewStyleCameraController.Tests.SensitivitySettingsTests" runstate="Runnable" seed="1406706894" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000212" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1170" name="OnValidate_KeepsPositiveValuesUnchanged" fullname="SceneViewStyleCameraController.Tests.SensitivitySettingsTests.OnValidate_KeepsPositiveValuesUnchanged" methodname="OnValidate_KeepsPositiveValuesUnchanged" classname="SceneViewStyleCameraController.Tests.SensitivitySettingsTests" runstate="Runnable" seed="1524113558" result="Passed" start-time="2026-04-12 01:27:42Z" end-time="2026-04-12 01:27:42Z" duration="0.000215" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: D:/Personal/Repositries/SceneViewStyleCameraController/TestResults.xml
+Saving results to: D:/Personal/Repositries/SceneViewStyleCameraController/TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,29 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2010
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SceneViewStyleCameraController.Tests", "SceneViewStyleCameraController.Tests.csproj", "{b9632f0e-c931-26db-c2d6-36d2a5266cf5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SceneViewStyleCameraController", "SceneViewStyleCameraController.csproj", "{27a2d510-5996-7481-dbaa-e920e7a0f8f0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp", "Assembly-CSharp.csproj", "{93fd5677-007d-6fee-9751-e45900ac9d42}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assembly-CSharp-Editor", "Assembly-CSharp-Editor.csproj", "{5280f2fb-a16b-fa06-f333-e358fea4ef45}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{b9632f0e-c931-26db-c2d6-36d2a5266cf5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{b9632f0e-c931-26db-c2d6-36d2a5266cf5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{27a2d510-5996-7481-dbaa-e920e7a0f8f0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{27a2d510-5996-7481-dbaa-e920e7a0f8f0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{93fd5677-007d-6fee-9751-e45900ac9d42}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{93fd5677-007d-6fee-9751-e45900ac9d42}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5280f2fb-a16b-fa06-f333-e358fea4ef45}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5280f2fb-a16b-fa06-f333-e358fea4ef45}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
