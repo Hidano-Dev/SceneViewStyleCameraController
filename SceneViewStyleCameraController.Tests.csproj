@@ -53,6 +53,7 @@
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\OrbitHandlerTests.cs" />
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\InputReaderServiceTests.cs" />
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\SensitivityInputIntegrationTests.cs" />
+    <Compile Include="Assets\SceneViewStyleCameraController\Tests\PivotLifecycleIntegrationTests.cs" />
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\PanHandlerTests.cs" />
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\FlyThroughHandlerTests.cs" />
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\LookAroundFlyThroughFovIntegrationTests.cs" />
