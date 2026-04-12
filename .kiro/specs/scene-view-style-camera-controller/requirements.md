@@ -73,7 +73,7 @@
 #### Acceptance Criteria
 
 1. When Alt キーが押下された状態でマウス右ボタンのドラッグ差分が発生する, the SceneViewStyleCameraController shall マウスの水平方向差分に応じてカメラをビュー前方向へ前後移動させる
-2. When マウスホイールのスクロール差分が発生する, the SceneViewStyleCameraController shall スクロール量に応じてカメラをビュー前方向へ前後移動させる
+2. When Shift キーが押下されていない状態でマウスホイールのスクロール差分が発生する, the SceneViewStyleCameraController shall スクロール量に応じてカメラをビュー前方向へ前後移動させる
 3. While ドリー操作中, the SceneViewStyleCameraController shall ピボット点のワールド座標を変更せず、カメラ位置のみを更新する
 4. If ドリー後のカメラ位置がピボット点に対して設定された最小距離を下回る, the SceneViewStyleCameraController shall カメラ位置を最小距離の位置でクランプし、それ以上の接近を行わない
 5. When ドリー入力の差分が発生する, the SceneViewStyleCameraController shall Requirement 7 で定義するドリー感度倍率を乗じた移動量で位置更新を行う
@@ -111,7 +111,7 @@
 #### Acceptance Criteria
 
 1. The SceneViewStyleCameraController shall 以下の操作系それぞれに対して独立した感度倍率パラメータをインスペクタ上に公開する: オービット、パン、ドリー（右ドラッグ）、ドリー（ホイール）、ルックアラウンド、フライ移動、フライ加速、FoV 変更
-2. The SceneViewStyleCameraController shall 各感度倍率の初期値を Unity Scene ビューの操作感に近い値として提供する
+2. The SceneViewStyleCameraController shall 各感度倍率の初期値を Unity Scene ビューの操作感に近い値としてパラメータ化して提供し、初期値の妥当性を「Scene ビュー上の同一操作量と比較して ±20% 以内の視覚的変化量」を検証基準とする
 3. When インスペクタ上で感度倍率値が変更される, the SceneViewStyleCameraController shall 変更値を次フレーム以降の入力処理に即時反映する
 4. If 感度倍率値が 0 以下に設定される, the SceneViewStyleCameraController shall 当該操作系の入力を無効化し、負値による動作方向の反転は行わない
 5. The SceneViewStyleCameraController shall 全感度倍率パラメータをまとめて `ScriptableObject` として外部保存および読み込みできる手段を提供する
@@ -122,7 +122,7 @@
 
 #### Acceptance Criteria
 
-1. The SceneViewStyleCameraController shall FoV 変更専用の入力チャネルを 1 系統以上提供する
+1. The SceneViewStyleCameraController shall Shift キーが押下された状態でのマウスホイールスクロールを FoV 変更入力として受け付ける
 2. When FoV 変更入力の差分が発生する, the SceneViewStyleCameraController shall `d_old × tan(FoV_old / 2) = d_new × tan(FoV_new / 2)` の関係を満たす新しい FoV 値とカメラ位置を同一フレームで適用する
 3. While FoV 操作中, the SceneViewStyleCameraController shall ピボット点のワールド座標を変更しない
 4. The SceneViewStyleCameraController shall FoV を Unity の `Camera.fieldOfView` が許容する範囲（1 度〜179 度）内にクランプする
