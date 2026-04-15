@@ -147,7 +147,8 @@ namespace SceneViewStyleCameraController
                 // Alt + right drag → Dolly (drag-based)
                 else if (frame.isAltHeld && frame.isRightButtonHeld)
                 {
-                    state = DollyHandler.Apply(state, frame.mouseDelta.y, GetDollyDragSensitivity(), minPivotDistance);
+                    float dollyDelta = frame.mouseDelta.x + frame.mouseDelta.y;
+                    state = DollyHandler.Apply(state, dollyDelta, GetDollyDragSensitivity(), minPivotDistance);
                 }
                 // Right drag without Alt → LookAround + FlyThrough
                 else if (frame.isRightButtonHeld && !frame.isAltHeld)
