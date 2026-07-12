@@ -12,6 +12,8 @@ namespace SceneViewStyleCameraController
         [SerializeField] private SensitivitySettings sensitivityPreset;
 
         [Header("Pivot")]
+        [Tooltip("初期注視点として使う Transform。未設定時はカメラ前方 × Initial Pivot Distance が注視点になる。")]
+        [SerializeField] private Transform defaultPivotTarget;
         [SerializeField] private float initialPivotDistance = 10f;
         [SerializeField] private float minPivotDistance = 0.1f;
 
@@ -62,14 +64,39 @@ namespace SceneViewStyleCameraController
 
             if (targetCamera == null)
             {
+                targetCamera = ResolveTargetCamera();
+            }
+
+            if (targetCamera == null)
+            {
                 Debug.LogWarning(
-                    $"[{nameof(SceneViewStyleCameraController)}] targetCamera is not assigned. " +
+                    $"[{nameof(SceneViewStyleCameraController)}] targetCamera is not assigned and no camera " +
+                    "was found on this GameObject or in the scene. " +
                     "Input processing will be disabled until a camera is assigned.",
                     this);
                 return;
             }
 
             InitializeState();
+        }
+
+        /// <summary>
+        /// targetCamera 未設定時のフォールバック解決。
+        /// 自身の GameObject 上の Camera を優先し、なければシーン内で depth が最大の Camera を返す。
+        /// </summary>
+        private Camera ResolveTargetCamera()
+        {
+            if (TryGetComponent<Camera>(out var ownCamera))
+                return ownCamera;
+
+            Camera highestDepthCamera = null;
+            foreach (var camera in FindObjectsByType<Camera>(FindObjectsSortMode.None))
+            {
+                if (highestDepthCamera == null || camera.depth > highestDepthCamera.depth)
+                    highestDepthCamera = camera;
+            }
+
+            return highestDepthCamera;
         }
 
         private void OnDisable()
@@ -188,14 +215,43 @@ namespace SceneViewStyleCameraController
         private void InitializeState()
         {
             var t = targetCamera.transform;
-            var forward = t.forward;
-            var pivotPoint = t.position + forward * initialPivotDistance;
+            var position = t.position;
+            var rotation = t.rotation;
+            Vector3 pivotPoint;
+            float pivotDistance;
+
+            var toTarget = defaultPivotTarget != null
+                ? defaultPivotTarget.position - position
+                : Vector3.zero;
+
+            if (defaultPivotTarget != null && toTarget.sqrMagnitude > 1e-8f)
+            {
+                // 指定された注視点を向き、その点をピボットとして初期化する。
+                // ハンドラ群は「ピボットはカメラ前方軸上にある」不変条件を前提とするため、
+                // 距離クランプ後もピボットは前方軸上に再配置する。
+                pivotDistance = Mathf.Max(toTarget.magnitude, minPivotDistance);
+                rotation = Quaternion.LookRotation(toTarget);
+                pivotPoint = position + rotation * Vector3.forward * pivotDistance;
+            }
+            else
+            {
+                if (defaultPivotTarget != null)
+                {
+                    Debug.LogWarning(
+                        $"[{nameof(SceneViewStyleCameraController)}] defaultPivotTarget is at the same position " +
+                        "as the camera. Falling back to forward × initialPivotDistance.",
+                        this);
+                }
+
+                pivotPoint = position + rotation * Vector3.forward * initialPivotDistance;
+                pivotDistance = initialPivotDistance;
+            }
 
             _cameraState = new CameraState(
-                t.position,
-                t.rotation,
+                position,
+                rotation,
                 pivotPoint,
-                initialPivotDistance
+                pivotDistance
             );
 
             _initialCameraState = _cameraState;
@@ -204,6 +260,8 @@ namespace SceneViewStyleCameraController
             _inputReader = new InputReaderService();
             _lastTargetCamera = targetCamera;
             _isActive = true;
+
+            WriteCameraState();
         }
     }
 }

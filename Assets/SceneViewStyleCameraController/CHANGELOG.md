@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `Default Pivot Target`: 初期注視点を `Transform` で指定可能に（設定時はカメラが有効化時にその点を向き、ピボット点となる）
+- `Target Camera` 未設定時の自動解決（同一 GameObject 上の `GetComponent` → シーン内 `depth` 最大の `Camera`）
+- デフォルト感度プリセット `Settings/DefaultSensitivitySettings.asset`
+- セットアップ済み Prefab `Prefabs/SceneViewStyleCamera.prefab`（Camera / AudioListener / コントローラ同梱、シーンのカメラと置き換えるだけで使用可能）
+
 ## [1.0.0] - 2026-04-12
 
 ### Added

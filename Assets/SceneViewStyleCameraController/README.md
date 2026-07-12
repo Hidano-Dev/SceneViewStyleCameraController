@@ -39,8 +39,19 @@ Unity の Game ビュー上で、任意の `Camera` を Scene ビューと同じ
 
 ## Quick Start
 
+### Prefab を使う（推奨）
+
+1. `Prefabs/SceneViewStyleCamera.prefab` をシーンに配置
+2. 既存の Main Camera を削除（または無効化）
+3. Play モードで実行
+
+Prefab には `Camera` / `AudioListener` / `SceneViewStyleCameraController`（デフォルト感度プリセット設定済み）が含まれており、シーンのカメラを置き換えるだけで使えます。
+
+### 手動でセットアップする
+
 1. 任意の GameObject に `SceneViewStyleCameraController` コンポーネントを追加
 2. Inspector の **Target Camera** に操作したい `Camera` を割り当て
+   - 未割り当ての場合は自動解決されます（下記 Inspector Parameters 参照）
 3. Play モードで実行
 
 ## Controls
@@ -62,13 +73,14 @@ Unity の Game ビュー上で、任意の `Camera` を Scene ビューと同じ
 
 | パラメータ | 説明 |
 |-----------|------|
-| Target Camera | 操作対象の `Camera`。未設定時は警告ログを出力し入力を無視する |
+| Target Camera | 操作対象の `Camera`。未設定時は ①同じ GameObject 上の `Camera`（`GetComponent`）→ ②シーン内で `depth` が最大の `Camera` の順で自動解決する。それでも見つからない場合は警告ログを出力し入力を無視する |
 
 ### Pivot
 
 | パラメータ | デフォルト | 説明 |
 |-----------|-----------|------|
-| Initial Pivot Distance | 10 | 有効化時のピボット点（注視点）までの初期距離 |
+| Default Pivot Target | なし | 初期注視点として使う `Transform`。設定するとカメラは有効化時にこの点を向き、その位置がピボット点（オービット中心）になる。未設定時はカメラ前方 × Initial Pivot Distance |
+| Initial Pivot Distance | 10 | 有効化時のピボット点（注視点）までの初期距離（Default Pivot Target 未設定時に使用） |
 | Min Pivot Distance | 0.1 | ドリー/FoV 操作でピボットに近づける最小距離 |
 
 ### Sensitivity
