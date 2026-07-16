@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-07-17
+
+### Added
+
+- Inspector 等の外部からのカメラ Transform / FoV 編集を内部状態へ自動同期（再生中にマウス操作と Inspector の数値編集を相互に併用可能に。同期時はピボット距離を維持し、ピボットを新しい前方軸上へ再配置）
+
+### Changed
+
+- `Default Pivot Target` 未設定時の初期ピボット距離を `Initial Pivot Distance` とカメラのグローバル Z 座標の絶対値の小さい方に変更（下限は `Min Pivot Distance`。原点付近を注視する配置でピボットがカメラより奥へ行き過ぎないようにするため）
+
+## [1.0.3] - 2026-07-13
+
 ### Added
 
 - `Default Pivot Target`: 初期注視点を `Transform` で指定可能に（設定時はカメラが有効化時にその点を向き、ピボット点となる）
