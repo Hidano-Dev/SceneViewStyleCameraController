@@ -12,7 +12,7 @@ namespace SceneViewStyleCameraController
         [SerializeField] private SensitivitySettings sensitivityPreset;
 
         [Header("Pivot")]
-        [Tooltip("初期注視点として使う Transform。未設定時はカメラ前方 × Initial Pivot Distance が注視点になる。")]
+        [Tooltip("初期注視点として使う Transform。未設定時はカメラ前方の点が注視点になる（距離は Initial Pivot Distance とカメラのグローバル Z 座標の絶対値の小さい方）。")]
         [SerializeField] private Transform defaultPivotTarget;
         [SerializeField] private float initialPivotDistance = 10f;
         [SerializeField] private float minPivotDistance = 0.1f;
@@ -239,12 +239,18 @@ namespace SceneViewStyleCameraController
                 {
                     Debug.LogWarning(
                         $"[{nameof(SceneViewStyleCameraController)}] defaultPivotTarget is at the same position " +
-                        "as the camera. Falling back to forward × initialPivotDistance.",
+                        "as the camera. Falling back to the forward-axis pivot.",
                         this);
                 }
 
-                pivotPoint = position + rotation * Vector3.forward * initialPivotDistance;
-                pivotDistance = initialPivotDistance;
+                // 未設定時はカメラ前方の点をピボットにする。
+                // 距離は initialPivotDistance とカメラのグローバル Z 座標の絶対値の小さい方
+                // （原点付近を注視している配置でカメラより奥にピボットが行き過ぎないようにする）。
+                // Z=0 付近でゼロ距離にならないよう minPivotDistance を下限とする。
+                pivotDistance = Mathf.Max(
+                    Mathf.Min(initialPivotDistance, Mathf.Abs(position.z)),
+                    minPivotDistance);
+                pivotPoint = position + rotation * Vector3.forward * pivotDistance;
             }
 
             _cameraState = new CameraState(

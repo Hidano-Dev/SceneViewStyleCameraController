@@ -237,9 +237,10 @@ namespace SceneViewStyleCameraController.Tests
             InvokeOnEnable(controller);
 
             var state = controller.CurrentState;
-            Assert.AreEqual(10f, state.pivotDistance, 0.001f,
-                "Must fall back to initialPivotDistance");
-            Vector3 expectedPivot = state.position + (state.rotation * Vector3.forward) * 10f;
+            // フォールバック時の距離は min(initialPivotDistance, |カメラのグローバルZ|) → min(10, |1|) = 1
+            Assert.AreEqual(1f, state.pivotDistance, 0.001f,
+                "Must fall back to min(initialPivotDistance, abs(camera global Z))");
+            Vector3 expectedPivot = state.position + (state.rotation * Vector3.forward) * 1f;
             Assert.AreEqual(0f, Vector3.Distance(state.pivotPoint, expectedPivot), 0.001f);
 
             Object.DestroyImmediate(controllerGo);
@@ -258,6 +259,57 @@ namespace SceneViewStyleCameraController.Tests
             Assert.AreEqual(10f, state.pivotDistance, 0.001f);
             Assert.AreEqual(0f, Vector3.Distance(state.pivotPoint, Vector3.zero), 0.001f,
                 "Pivot must default to camera forward × initialPivotDistance");
+
+            Object.DestroyImmediate(controllerGo);
+            Object.DestroyImmediate(cameraGo);
+        }
+
+        [Test]
+        public void NoDefaultPivotTarget_CameraCloseToZeroZ_UsesAbsGlobalZ()
+        {
+            // |Z| = 4 < initialPivotDistance(10) → 距離は 4
+            var (cameraGo, controllerGo, controller) = CreateControllerWithCamera(new Vector3(2f, 3f, -4f));
+
+            InvokeOnEnable(controller);
+
+            var state = controller.CurrentState;
+            Assert.AreEqual(4f, state.pivotDistance, 0.001f,
+                "pivotDistance must be abs(camera global Z) when it is smaller than initialPivotDistance");
+            Assert.AreEqual(0f, Vector3.Distance(state.pivotPoint, new Vector3(2f, 3f, 0f)), 0.001f,
+                "Pivot must be on the camera forward axis at abs(global Z)");
+
+            Object.DestroyImmediate(controllerGo);
+            Object.DestroyImmediate(cameraGo);
+        }
+
+        [Test]
+        public void NoDefaultPivotTarget_CameraFarFromZeroZ_CappedAtInitialDistance()
+        {
+            // |Z| = 50 > initialPivotDistance(10) → 距離は 10
+            var (cameraGo, controllerGo, controller) = CreateControllerWithCamera(new Vector3(0f, 0f, -50f));
+
+            InvokeOnEnable(controller);
+
+            var state = controller.CurrentState;
+            Assert.AreEqual(10f, state.pivotDistance, 0.001f,
+                "pivotDistance must be capped at initialPivotDistance");
+            Assert.AreEqual(0f, Vector3.Distance(state.pivotPoint, new Vector3(0f, 0f, -40f)), 0.001f);
+
+            Object.DestroyImmediate(controllerGo);
+            Object.DestroyImmediate(cameraGo);
+        }
+
+        [Test]
+        public void NoDefaultPivotTarget_CameraAtZeroZ_ClampedToMinPivotDistance()
+        {
+            // |Z| = 0 → ゼロ距離は不正なので minPivotDistance(0.1) にクランプ
+            var (cameraGo, controllerGo, controller) = CreateControllerWithCamera(new Vector3(0f, 5f, 0f));
+
+            InvokeOnEnable(controller);
+
+            var state = controller.CurrentState;
+            Assert.AreEqual(0.1f, state.pivotDistance, 0.001f,
+                "pivotDistance must be clamped to minPivotDistance when camera global Z is 0");
 
             Object.DestroyImmediate(controllerGo);
             Object.DestroyImmediate(cameraGo);
