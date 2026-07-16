@@ -142,6 +142,8 @@ namespace SceneViewStyleCameraController
             if (!_isActive)
                 return;
 
+            SyncFromExternalChanges();
+
             var frame = _inputReader.ReadFrame();
 
             // Ctrl+R → 初期状態にリセット
@@ -203,6 +205,31 @@ namespace SceneViewStyleCameraController
             _cameraState = state;
 
             WriteCameraState();
+        }
+
+        /// <summary>
+        /// Inspector 等の外部からカメラの Transform / FoV が編集された場合に内部状態へ取り込む。
+        /// 前フレームで自分が書き込んだ値との差分で外部編集を検出する。
+        /// Transform 変更時は pivotDistance を維持し、新しい前方軸上にピボットを再配置する
+        /// （ハンドラ群の不変条件「ピボットはカメラ前方軸上」を保つため）。
+        /// </summary>
+        internal void SyncFromExternalChanges()
+        {
+            var t = targetCamera.transform;
+
+            if (t.position != _cameraState.position || t.rotation != _cameraState.rotation)
+            {
+                _cameraState = new CameraState(
+                    t.position,
+                    t.rotation,
+                    t.position + t.rotation * Vector3.forward * _cameraState.pivotDistance,
+                    _cameraState.pivotDistance);
+            }
+
+            if (!Mathf.Approximately(targetCamera.fieldOfView, _currentFov))
+            {
+                _currentFov = targetCamera.fieldOfView;
+            }
         }
 
         private void WriteCameraState()
