@@ -19,6 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.3] - 2026-07-13
 
+### Changed
+
+- Prefab `SceneViewStyleCamera` の構成と初期値を調整（Camera を子 GameObject に分離し、初期位置・向きを変更。FoV 60 → 12、Near Clip 0.3 → 0.01）
+
+## [1.0.2] - 2026-07-13
+
 ### Added
 
 - `Default Pivot Target`: 初期注視点を `Transform` で指定可能に（設定時はカメラが有効化時にその点を向き、ピボット点となる）
