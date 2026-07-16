@@ -26,6 +26,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - デフォルト感度プリセット `Settings/DefaultSensitivitySettings.asset`
 - セットアップ済み Prefab `Prefabs/SceneViewStyleCamera.prefab`（Camera / AudioListener / コントローラ同梱、シーンのカメラと置き換えるだけで使用可能）
 
+## [1.0.1] - 2026-04-16
+
+### Changed
+
+- Alt + 右ドラッグのドリー入力をマウス Y 移動のみから X + Y 移動の合算に変更（Scene ビューの挙動に合わせ、横方向のドラッグでもドリーできるように）
+
 ## [1.0.0] - 2026-04-12
 
 ### Added
