@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-07-30
+
 ### Added
 
 - Inline Sensitivity に `Enable` チェックボックスを追加（有効時は Preset の有無にかかわらずインライン感度値でオーバーライド。無効時はインラインフィールドが編集不可になり、Preset の値を使用。Preset 未設定時は従来どおりインライン値にフォールバック）
