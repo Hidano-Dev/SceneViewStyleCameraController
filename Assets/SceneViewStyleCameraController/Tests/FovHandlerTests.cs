@@ -241,16 +241,30 @@ namespace SceneViewStyleCameraController.Tests
         }
 
         [Test]
-        public void Apply_MinPivotDistanceClamp_DollyZoomReCalculatesFov()
+        public void Apply_MinPivotDistanceClamp_FovStillIncreases()
         {
-            // minPivotDistance でクランプされたとき、FoV が逆算されて整合性が保たれる
+            // minPivotDistance でクランプされても FoV は要求どおり増加する（逆算で固定されない）
             var state = new CameraState(new Vector3(0f, 0f, -1f), Quaternion.identity, Vector3.zero, 1f);
             float largeFovIncrease = 200f;
             var (result, newFov) = FovHandler.Apply(state, DefaultFov, largeFovIncrease, DefaultSensitivity, DefaultMinPivotDistance, false);
 
-            Assert.GreaterOrEqual(result.pivotDistance, DefaultMinPivotDistance);
-            Assert.GreaterOrEqual(newFov, 1f);
-            Assert.LessOrEqual(newFov, 179f);
+            Assert.AreEqual(DefaultMinPivotDistance, result.pivotDistance, 0.0001f);
+            Assert.AreEqual(179f, newFov, 0.0001f);
+        }
+
+        [Test]
+        public void Apply_AtMinPivotDistance_FovWideningNotBlocked()
+        {
+            // 距離が既に minPivotDistance に張り付いていても FoV を広げられる（回帰テスト）
+            var position = new Vector3(0f, 0f, -DefaultMinPivotDistance);
+            var state = new CameraState(position, Quaternion.identity, Vector3.zero, DefaultMinPivotDistance);
+            var (result, newFov) = FovHandler.Apply(state, DefaultFov, 10f, DefaultSensitivity, DefaultMinPivotDistance, false);
+
+            Assert.AreEqual(DefaultFov + 10f, newFov, 0.0001f);
+            Assert.AreEqual(DefaultMinPivotDistance, result.pivotDistance, 0.0001f);
+            // カメラ位置は pivotPoint から pivotDistance の距離を維持
+            float actualDist = Vector3.Distance(result.pivotPoint, result.position);
+            Assert.AreEqual(result.pivotDistance, actualDist, 0.0001f);
         }
 
         [Test]
