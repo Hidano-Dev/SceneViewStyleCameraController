@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Inline Sensitivity に `Enable` チェックボックスを追加（有効時は Preset の有無にかかわらずインライン感度値でオーバーライド。無効時はインラインフィールドが編集不可になり、Preset の値を使用。Preset 未設定時は従来どおりインライン値にフォールバック）
+- Inspector に `Copy From Preset` ボタンを追加（Preset 設定時のみ有効。Preset の各感度値をインライン側へコピー）
+
+### Changed
+
+- Play モード中にインライン感度値を変更した場合も即時反映されるように（感度値は毎フレーム評価される）
+
 ## [1.1.0] - 2026-07-30
 
 ### Changed

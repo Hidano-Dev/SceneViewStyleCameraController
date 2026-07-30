@@ -17,7 +17,9 @@ namespace SceneViewStyleCameraController
         [SerializeField] private float initialPivotDistance = 10f;
         [SerializeField] private float minPivotDistance = 0.1f;
 
-        [Header("Inline Sensitivity (used when Preset is null)")]
+        [Header("Inline Sensitivity")]
+        [Tooltip("有効にすると Preset の有無にかかわらずインライン感度値を使用する。無効時は Preset の値を使用する（Preset 未設定時はインライン値にフォールバック）。")]
+        [SerializeField] private bool inlineSensitivityEnabled;
         [SerializeField] private float orbitSensitivity = 0.3f;
         [SerializeField] private float panSensitivity = 0.001f;
         [SerializeField] private float dollyDragSensitivity = 0.005f;
@@ -39,22 +41,26 @@ namespace SceneViewStyleCameraController
         internal CameraState CurrentState => _cameraState;
         internal bool IsActive => _isActive;
 
+        // インライン感度が有効なら Preset の有無にかかわらずインライン値を使用する。
+        // 毎フレーム評価するため、Play モード中の Inspector 編集も即時反映される。
+        private bool UseInlineSensitivity => inlineSensitivityEnabled || sensitivityPreset == null;
+
         internal float GetOrbitSensitivity() =>
-            sensitivityPreset != null ? sensitivityPreset.OrbitSensitivity : orbitSensitivity;
+            UseInlineSensitivity ? orbitSensitivity : sensitivityPreset.OrbitSensitivity;
         internal float GetPanSensitivity() =>
-            sensitivityPreset != null ? sensitivityPreset.PanSensitivity : panSensitivity;
+            UseInlineSensitivity ? panSensitivity : sensitivityPreset.PanSensitivity;
         internal float GetDollyDragSensitivity() =>
-            sensitivityPreset != null ? sensitivityPreset.DollyDragSensitivity : dollyDragSensitivity;
+            UseInlineSensitivity ? dollyDragSensitivity : sensitivityPreset.DollyDragSensitivity;
         internal float GetDollyScrollSensitivity() =>
-            sensitivityPreset != null ? sensitivityPreset.DollyScrollSensitivity : dollyScrollSensitivity;
+            UseInlineSensitivity ? dollyScrollSensitivity : sensitivityPreset.DollyScrollSensitivity;
         internal float GetLookAroundSensitivity() =>
-            sensitivityPreset != null ? sensitivityPreset.LookAroundSensitivity : lookAroundSensitivity;
+            UseInlineSensitivity ? lookAroundSensitivity : sensitivityPreset.LookAroundSensitivity;
         internal float GetFlyMoveSensitivity() =>
-            sensitivityPreset != null ? sensitivityPreset.FlyMoveSensitivity : flyMoveSensitivity;
+            UseInlineSensitivity ? flyMoveSensitivity : sensitivityPreset.FlyMoveSensitivity;
         internal float GetFlyBoostMultiplier() =>
-            sensitivityPreset != null ? sensitivityPreset.FlyBoostMultiplier : flyBoostMultiplier;
+            UseInlineSensitivity ? flyBoostMultiplier : sensitivityPreset.FlyBoostMultiplier;
         internal float GetFovSensitivity() =>
-            sensitivityPreset != null ? sensitivityPreset.FovSensitivity : fovSensitivity;
+            UseInlineSensitivity ? fovSensitivity : sensitivityPreset.FovSensitivity;
 
         internal float MinPivotDistance => minPivotDistance;
 

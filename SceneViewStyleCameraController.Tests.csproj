@@ -49,6 +49,7 @@
   <ItemGroup>
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\LookAroundHandlerTests.cs" />
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\ExternalEditSyncTests.cs" />
+    <Compile Include="Assets\SceneViewStyleCameraController\Tests\InlineSensitivityOverrideTests.cs" />
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\SensitivitySettingsTests.cs" />
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\FovHandlerTests.cs" />
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\OrbitHandlerTests.cs" />

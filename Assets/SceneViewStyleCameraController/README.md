@@ -88,7 +88,7 @@ Prefab には `Camera` / `AudioListener` / `SceneViewStyleCameraController`（�
 感度は 2 つの方法で設定できます:
 
 - **Sensitivity Preset**: `Create > SceneViewCamera > SensitivitySettings` で ScriptableObject を作成し割り当て
-- **Inline Sensitivity**: プリセット未設定時に使用されるインラインの感度値
+- **Inline Sensitivity**: コンポーネント上のインライン感度値。`Enable` チェックを入れると Preset の有無にかかわらずインライン値が優先して使用される（チェックなしの場合、インライン値は Preset 未設定時のフォールバックとして使用され、編集は不可）。Preset 設定時は `Copy From Preset` ボタンで Preset の値をインライン側へコピーできる。Play モード中のインライン値の変更も即時反映される
 
 | パラメータ | デフォルト | 説明 |
 |-----------|-----------|------|
