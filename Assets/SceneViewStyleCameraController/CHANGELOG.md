@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-07-30
+
+### Changed
+
+- ドリー移動量をピボット距離に比例してスケーリングするように変更（遠景ほど速く、近景ほど遅く。Unity Scene ビューの実挙動に準拠）
+- Alt + 右ドラッグのドリーでピボット点をカメラと同量平行移動するように変更（ピボット距離を維持し、元のピボット位置を通り越して前進し続けられる。マウスホイールは従来どおりピボット固定でカメラのみ移動）
+- 上記に伴い `DollyHandler.Apply` を `ApplyScroll`（ホイール用）と `ApplyDrag`（右ドラッグ用）に分割
+- ドリー感度の初期値を調整: `Dolly Drag Sensitivity` 0.05 → 0.005、`Dolly Scroll Sensitivity` 1.0 → 0.1（距離比例スケーリング導入のため。ピボット距離 10 で従来と同等の速度）
+
 ## [1.0.4] - 2026-07-17
 
 ### Added

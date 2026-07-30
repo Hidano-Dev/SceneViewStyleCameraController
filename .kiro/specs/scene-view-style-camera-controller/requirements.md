@@ -26,7 +26,7 @@
 - **Adjacent expectations**:
   - 対象 `Camera` の `transform` と `fieldOfView` を直接書き換えるため、他のカメラ制御スクリプトと同時使用する場合は利用側で競合を調整すること
   - 入力取得は Unity の新 Input System（`com.unity.inputsystem`）のみを前提とし、旧 `UnityEngine.Input` は使用しない。Assembly Definition（`.asmdef`）で `com.unity.inputsystem` への依存を明示する
-  - ピボット距離はカメラとピボット間の距離を単一スカラー値として管理し、ドリー操作のみがこの値を変更する（Unity Scene ビューの実挙動に準拠）
+  - ピボット距離はカメラとピボット間の距離を単一スカラー値として管理し、マウスホイールのドリー操作および FoV 操作のみがこの値を変更する（Alt＋右ドラッグのドリーはピボット点ごと移動するため距離を変えない。Unity Scene ビューの実挙動に準拠）
 
 ## Requirements
 
@@ -75,9 +75,11 @@
 
 1. When Alt キーが押下された状態でマウス右ボタンのドラッグ差分が発生する, the SceneViewStyleCameraController shall マウスの水平方向差分に応じてカメラをビュー前方向へ前後移動させる
 2. When Shift キーが押下されていない状態でマウスホイールのスクロール差分が発生する, the SceneViewStyleCameraController shall スクロール量に応じてカメラをビュー前方向へ前後移動させる
-3. While ドリー操作中, the SceneViewStyleCameraController shall ピボット点のワールド座標を変更せず、カメラ位置のみを更新する
-4. If ドリー後のカメラ位置がピボット点に対して設定された最小距離を下回る, the SceneViewStyleCameraController shall カメラ位置を最小距離の位置でクランプし、それ以上の接近を行わない
-5. When ドリー入力の差分が発生する, the SceneViewStyleCameraController shall Requirement 7 で定義するドリー感度倍率を乗じた移動量で位置更新を行う
+3. While マウスホイールによるドリー操作中, the SceneViewStyleCameraController shall ピボット点のワールド座標を変更せず、カメラ位置のみを更新する
+4. While Alt＋右ドラッグによるドリー操作中, the SceneViewStyleCameraController shall ピボット点をカメラと同一の移動ベクトルで平行移動し、ピボット距離スカラーを維持する（Unity Scene ビューの実挙動に準拠。元のピボット位置を通り越して前進し続けられる）
+5. If マウスホイールによるドリー後のカメラ位置がピボット点に対して設定された最小距離を下回る, the SceneViewStyleCameraController shall カメラ位置を最小距離の位置でクランプし、それ以上の接近を行わない
+6. The SceneViewStyleCameraController shall ドリー移動量をピボット点からカメラまでの距離に比例してスケーリングし、遠景でのドリー操作が近景より大きな移動量をもたらすように調整する
+7. When ドリー入力の差分が発生する, the SceneViewStyleCameraController shall Requirement 7 で定義するドリー感度倍率を乗じた移動量で位置更新を行う
 
 ### Requirement 5: ルックアラウンド（右ドラッグ単体）操作
 
@@ -154,6 +156,7 @@
 2. The SceneViewStyleCameraController shall 初期ピボット距離をインスペクタから変更できる数値フィールドとして公開し、デフォルト値を持つ
 3. When ルックアラウンドによってカメラが回転する, the SceneViewStyleCameraController shall ピボット点を「カメラ前方へ内部保持するピボット距離だけ離れた位置」に再配置する（ピボット距離スカラーは変更しない）
 4. When パンまたはフライスルーによってカメラが平行移動する, the SceneViewStyleCameraController shall ピボット点を同一の移動ベクトルで平行移動する（ピボット距離スカラーは変更しない）
-5. When ドリーによってカメラ位置がビュー方向に移動する, the SceneViewStyleCameraController shall ピボット点のワールド座標を変更せず、ピボット距離スカラーを新しいカメラ〜ピボット間距離に更新する
-6. When FoV 操作によってカメラ位置が前後する, the SceneViewStyleCameraController shall ピボット点のワールド座標を変更せず、ピボット距離スカラーを新しいカメラ〜ピボット間距離に更新する
-6. If 初期ピボット距離として 0 以下の値が設定される, the SceneViewStyleCameraController shall 設定値を無視して直前の有効な初期ピボット距離を使用し、警告ログを出力する
+5. When マウスホイールのドリーによってカメラ位置がビュー方向に移動する, the SceneViewStyleCameraController shall ピボット点のワールド座標を変更せず、ピボット距離スカラーを新しいカメラ〜ピボット間距離に更新する
+6. When Alt＋右ドラッグのドリーによってカメラ位置がビュー方向に移動する, the SceneViewStyleCameraController shall ピボット点を同一の移動ベクトルで平行移動する（ピボット距離スカラーは変更しない）
+7. When FoV 操作によってカメラ位置が前後する, the SceneViewStyleCameraController shall ピボット点のワールド座標を変更せず、ピボット距離スカラーを新しいカメラ〜ピボット間距離に更新する
+8. If 初期ピボット距離として 0 以下の値が設定される, the SceneViewStyleCameraController shall 設定値を無視して直前の有効な初期ピボット距離を使用し、警告ログを出力する

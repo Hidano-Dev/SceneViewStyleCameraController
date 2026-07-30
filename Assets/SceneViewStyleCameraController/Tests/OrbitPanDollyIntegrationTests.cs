@@ -12,8 +12,8 @@ namespace SceneViewStyleCameraController.Tests
     {
         private const float OrbitSensitivity = 0.3f;
         private const float PanSensitivity = 0.001f;
-        private const float DollyDragSensitivity = 0.05f;
-        private const float DollyScrollSensitivity = 1.0f;
+        private const float DollyDragSensitivity = 0.005f;
+        private const float DollyScrollSensitivity = 0.1f;
         private const float MinPivotDistance = 0.1f;
 
         private static CameraState CreateDefaultState()
@@ -109,10 +109,15 @@ namespace SceneViewStyleCameraController.Tests
         public void DollyDrag_FunctionsCorrectly()
         {
             var state = CreateDefaultState();
-            var result = DollyHandler.Apply(state, 5f, DollyDragSensitivity, MinPivotDistance);
+            var result = DollyHandler.ApplyDrag(state, 5f, DollyDragSensitivity, MinPivotDistance);
 
-            Assert.AreEqual(state.pivotPoint, result.pivotPoint);
-            Assert.Less(result.pivotDistance, state.pivotDistance);
+            // ドラッグドリーはピボットもカメラと同量移動し、距離は維持される
+            Vector3 cameraDelta = result.position - state.position;
+            Vector3 pivotDelta = result.pivotPoint - state.pivotPoint;
+            Assert.AreEqual(cameraDelta.x, pivotDelta.x, 0.0001f);
+            Assert.AreEqual(cameraDelta.y, pivotDelta.y, 0.0001f);
+            Assert.AreEqual(cameraDelta.z, pivotDelta.z, 0.0001f);
+            Assert.AreEqual(state.pivotDistance, result.pivotDistance, 0.0001f);
             Assert.Greater(result.position.z, state.position.z);
         }
 
@@ -120,7 +125,7 @@ namespace SceneViewStyleCameraController.Tests
         public void DollyScroll_FunctionsCorrectly()
         {
             var state = CreateDefaultState();
-            var result = DollyHandler.Apply(state, 3f, DollyScrollSensitivity, MinPivotDistance);
+            var result = DollyHandler.ApplyScroll(state, 3f, DollyScrollSensitivity, MinPivotDistance);
 
             Assert.AreEqual(state.pivotPoint, result.pivotPoint);
             Assert.Less(result.pivotDistance, state.pivotDistance);
@@ -131,7 +136,7 @@ namespace SceneViewStyleCameraController.Tests
         {
             var state = CreateDefaultState();
             // Attempt to dolly far past the pivot point
-            var result = DollyHandler.Apply(state, 100f, DollyScrollSensitivity, MinPivotDistance);
+            var result = DollyHandler.ApplyScroll(state, 100f, DollyScrollSensitivity, MinPivotDistance);
 
             Assert.GreaterOrEqual(result.pivotDistance, MinPivotDistance);
             float actualDist = Vector3.Distance(result.pivotPoint, result.position);
@@ -142,7 +147,7 @@ namespace SceneViewStyleCameraController.Tests
         public void Dolly_PivotPointIsUnchanged()
         {
             var state = CreateDefaultState();
-            var result = DollyHandler.Apply(state, 5f, DollyScrollSensitivity, MinPivotDistance);
+            var result = DollyHandler.ApplyScroll(state, 5f, DollyScrollSensitivity, MinPivotDistance);
 
             Assert.AreEqual(state.pivotPoint.x, result.pivotPoint.x, 0.0001f);
             Assert.AreEqual(state.pivotPoint.y, result.pivotPoint.y, 0.0001f);
@@ -173,7 +178,7 @@ namespace SceneViewStyleCameraController.Tests
 
             // Step 3: Dolly
             Vector3 pivotBeforeDolly = state.pivotPoint;
-            state = DollyHandler.Apply(state, 2f, DollyScrollSensitivity, MinPivotDistance);
+            state = DollyHandler.ApplyScroll(state, 2f, DollyScrollSensitivity, MinPivotDistance);
             Assert.AreEqual(pivotBeforeDolly.x, state.pivotPoint.x, 0.001f,
                 "After dolly: pivotPoint must be unchanged");
             Assert.AreEqual(pivotBeforeDolly.y, state.pivotPoint.y, 0.001f);
@@ -205,7 +210,7 @@ namespace SceneViewStyleCameraController.Tests
                 "After orbit: pivotDistance must be unchanged");
 
             // Step 3: Dolly towards the pivot
-            state = DollyHandler.Apply(state, 5f, DollyScrollSensitivity, MinPivotDistance);
+            state = DollyHandler.ApplyScroll(state, 5f, DollyScrollSensitivity, MinPivotDistance);
 
             // Final consistency
             float finalDist = Vector3.Distance(state.pivotPoint, state.position);
@@ -219,7 +224,7 @@ namespace SceneViewStyleCameraController.Tests
             var state = CreateDefaultState();
 
             // Step 1: Dolly forward
-            state = DollyHandler.Apply(state, 4f, DollyScrollSensitivity, MinPivotDistance);
+            state = DollyHandler.ApplyScroll(state, 4f, DollyScrollSensitivity, MinPivotDistance);
             float distAfterDolly = Vector3.Distance(state.pivotPoint, state.position);
             Assert.AreEqual(state.pivotDistance, distAfterDolly, 0.001f);
 
@@ -253,7 +258,7 @@ namespace SceneViewStyleCameraController.Tests
             {
                 state = OrbitHandler.Apply(state, new Vector2(5f, 3f), OrbitSensitivity, MinPivotDistance);
                 state = PanHandler.Apply(state, new Vector2(10f, -5f), PanSensitivity, MinPivotDistance);
-                state = DollyHandler.Apply(state, 0.5f, DollyScrollSensitivity, MinPivotDistance);
+                state = DollyHandler.ApplyScroll(state, 0.5f, DollyScrollSensitivity, MinPivotDistance);
             }
 
             // After many sequential operations, state must still be self-consistent
@@ -279,7 +284,7 @@ namespace SceneViewStyleCameraController.Tests
             var state = CreateDefaultState();
 
             // Dolly all the way to min distance
-            state = DollyHandler.Apply(state, 100f, DollyScrollSensitivity, MinPivotDistance);
+            state = DollyHandler.ApplyScroll(state, 100f, DollyScrollSensitivity, MinPivotDistance);
             Assert.AreEqual(MinPivotDistance, state.pivotDistance, 0.001f);
 
             // Orbit at min distance: pivotDistance must remain at min

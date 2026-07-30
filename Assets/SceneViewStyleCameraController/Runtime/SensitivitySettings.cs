@@ -7,8 +7,8 @@ namespace SceneViewStyleCameraController
     {
         [SerializeField] private float orbitSensitivity = 0.3f;
         [SerializeField] private float panSensitivity = 0.001f;
-        [SerializeField] private float dollyDragSensitivity = 0.05f;
-        [SerializeField] private float dollyScrollSensitivity = 1.0f;
+        [SerializeField] private float dollyDragSensitivity = 0.005f;
+        [SerializeField] private float dollyScrollSensitivity = 0.1f;
         [SerializeField] private float lookAroundSensitivity = 0.3f;
         [SerializeField] private float flyMoveSensitivity = 5.0f;
         [SerializeField] private float flyBoostMultiplier = 5.0f;

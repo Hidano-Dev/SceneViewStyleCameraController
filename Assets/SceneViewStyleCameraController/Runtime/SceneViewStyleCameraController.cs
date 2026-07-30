@@ -20,8 +20,8 @@ namespace SceneViewStyleCameraController
         [Header("Inline Sensitivity (used when Preset is null)")]
         [SerializeField] private float orbitSensitivity = 0.3f;
         [SerializeField] private float panSensitivity = 0.001f;
-        [SerializeField] private float dollyDragSensitivity = 0.05f;
-        [SerializeField] private float dollyScrollSensitivity = 1.0f;
+        [SerializeField] private float dollyDragSensitivity = 0.005f;
+        [SerializeField] private float dollyScrollSensitivity = 0.1f;
         [SerializeField] private float lookAroundSensitivity = 0.3f;
         [SerializeField] private float flyMoveSensitivity = 5.0f;
         [SerializeField] private float flyBoostMultiplier = 5.0f;
@@ -173,11 +173,11 @@ namespace SceneViewStyleCameraController
                 {
                     state = PanHandler.Apply(state, frame.mouseDelta, GetPanSensitivity(), minPivotDistance);
                 }
-                // Alt + right drag → Dolly (drag-based)
+                // Alt + right drag → Dolly (drag-based, moves pivot together with camera)
                 else if (frame.isAltHeld && frame.isRightButtonHeld)
                 {
                     float dollyDelta = frame.mouseDelta.x + frame.mouseDelta.y;
-                    state = DollyHandler.Apply(state, dollyDelta, GetDollyDragSensitivity(), minPivotDistance);
+                    state = DollyHandler.ApplyDrag(state, dollyDelta, GetDollyDragSensitivity(), minPivotDistance);
                 }
                 // Right drag without Alt → LookAround + FlyThrough
                 else if (frame.isRightButtonHeld && !frame.isAltHeld)
@@ -196,10 +196,10 @@ namespace SceneViewStyleCameraController
                 state = result.newState;
                 _currentFov = result.newFov;
             }
-            // Scroll without Shift → Dolly (scroll-based, independent of drag)
+            // Scroll without Shift → Dolly (scroll-based, pivot stays fixed)
             else if (!frame.isShiftHeld && hasScrollInput)
             {
-                state = DollyHandler.Apply(state, frame.scrollDelta, GetDollyScrollSensitivity(), minPivotDistance);
+                state = DollyHandler.ApplyScroll(state, frame.scrollDelta, GetDollyScrollSensitivity(), minPivotDistance);
             }
 
             _cameraState = state;

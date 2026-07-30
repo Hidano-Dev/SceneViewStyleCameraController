@@ -61,8 +61,8 @@ MonoBehaviour:
   minPivotDistance: 0.1
   orbitSensitivity: 0.3
   panSensitivity: 0.001
-  dollyDragSensitivity: 0.05
-  dollyScrollSensitivity: 1
+  dollyDragSensitivity: 0.005
+  dollyScrollSensitivity: 0.1
   lookAroundSensitivity: 0.3
   flyMoveSensitivity: 5
   flyBoostMultiplier: 5

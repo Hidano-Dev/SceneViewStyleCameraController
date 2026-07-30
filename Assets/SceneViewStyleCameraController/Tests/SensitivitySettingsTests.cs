@@ -17,8 +17,8 @@ namespace SceneViewStyleCameraController.Tests
 
             Assert.AreEqual(0.3f, settings.OrbitSensitivity);
             Assert.AreEqual(0.001f, settings.PanSensitivity);
-            Assert.AreEqual(0.05f, settings.DollyDragSensitivity);
-            Assert.AreEqual(1.0f, settings.DollyScrollSensitivity);
+            Assert.AreEqual(0.005f, settings.DollyDragSensitivity);
+            Assert.AreEqual(0.1f, settings.DollyScrollSensitivity);
             Assert.AreEqual(0.3f, settings.LookAroundSensitivity);
             Assert.AreEqual(5.0f, settings.FlyMoveSensitivity);
             Assert.AreEqual(5.0f, settings.FlyBoostMultiplier);

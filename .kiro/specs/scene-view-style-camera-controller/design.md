@@ -205,11 +205,12 @@ stateDiagram-v2
 
 ```mermaid
 graph LR
-    Dolly[ドリー操作] -->|カメラ位置を前後移動| UpdateDistance[ピボット距離スカラーを更新]
+    DollyScroll[ホイールドリー] -->|カメラ位置を前後移動| UpdateDistance[ピボット距離スカラーを更新]
     Fov[FoV 操作] -->|カメラ位置を前後移動| UpdateDistance
     Orbit[オービット操作] -->|ピボット点不変・距離不変| NoDistanceChange[距離スカラー変更なし]
     LookAround[ルックアラウンド] -->|ピボット点を再配置| NoDistanceChange
     Pan[パン操作] -->|カメラとピボットを同量移動| NoDistanceChange
+    DollyDrag[ドラッグドリー] -->|カメラとピボットを同量移動| NoDistanceChange
     FlyThrough[フライスルー] -->|カメラとピボットを同量移動| NoDistanceChange
 ```
 
@@ -235,11 +236,13 @@ graph LR
 | 3.2 | Alt + 中ドラッグで同一パン挙動 | PanHandler | `InputFrame.isAltHeld` | — |
 | 3.3 | パン量をピボット距離でスケーリング | PanHandler | `pivotDistance` 比例 | — |
 | 3.4 | パン感度倍率適用 | PanHandler, SensitivitySettings | `panSensitivity` | — |
-| 4.1 | Alt + 右ドラッグでドリー | DollyHandler | `DollyHandler.Apply` | Update ループ |
-| 4.2 | Shift なしホイールでドリー | DollyHandler | `InputFrame.scrollDelta` | — |
-| 4.3 | ドリー中ピボット点不変 | DollyHandler | `pivotPoint` 不変 | — |
-| 4.4 | 最小距離クランプ | DollyHandler, CameraState | `minPivotDistance` | — |
-| 4.5 | ドリー感度倍率適用 | DollyHandler, SensitivitySettings | `dollyDragSensitivity`, `dollyScrollSensitivity` | — |
+| 4.1 | Alt + 右ドラッグでドリー | DollyHandler | `DollyHandler.ApplyDrag` | Update ループ |
+| 4.2 | Shift なしホイールでドリー | DollyHandler | `DollyHandler.ApplyScroll`, `InputFrame.scrollDelta` | — |
+| 4.3 | ホイールドリー中ピボット点不変 | DollyHandler | `ApplyScroll`: `pivotPoint` 不変 | — |
+| 4.4 | ドラッグドリー中ピボット点同量移動 | DollyHandler | `ApplyDrag`: `pivotPoint` 平行移動・距離維持 | — |
+| 4.5 | ホイールドリーの最小距離クランプ | DollyHandler, CameraState | `minPivotDistance` | — |
+| 4.6 | ドリー移動量を距離比例スケーリング | DollyHandler | `pivotDistance` 比例 | — |
+| 4.7 | ドリー感度倍率適用 | DollyHandler, SensitivitySettings | `dollyDragSensitivity`, `dollyScrollSensitivity` | — |
 | 5.1 | 右ドラッグ（Alt なし）でルックアラウンド | LookAroundHandler | `LookAroundHandler.Apply` | Update ループ |
 | 5.2 | ルックアラウンド中カメラ位置不変 | LookAroundHandler | `cameraPosition` 不変 | — |
 | 5.3 | ルックアラウンド後ピボット点再配置 | LookAroundHandler, CameraState | ピボット距離スカラー維持 | ピボット距離更新フロー |
@@ -274,9 +277,10 @@ graph LR
 | 10.2 | 初期ピボット距離フィールド公開 | SceneViewStyleCameraController | `initialPivotDistance` | — |
 | 10.3 | ルックアラウンド後ピボット点再配置 | LookAroundHandler, CameraState | — | ピボット距離更新フロー |
 | 10.4 | パン / フライ後ピボット点平行移動 | PanHandler, FlyThroughHandler | — | — |
-| 10.5 | ドリー後ピボット距離スカラー更新 | DollyHandler, CameraState | — | ピボット距離更新フロー |
-| 10.6 | FoV 後ピボット距離スカラー更新 | FovHandler, CameraState | — | ピボット距離更新フロー |
-| 10.6b | 初期ピボット距離 ≤ 0 の拒否 | SceneViewStyleCameraController | `OnValidate` | — |
+| 10.5 | ホイールドリー後ピボット距離スカラー更新 | DollyHandler, CameraState | `ApplyScroll` | ピボット距離更新フロー |
+| 10.6 | ドラッグドリー後ピボット点平行移動・距離維持 | DollyHandler, CameraState | `ApplyDrag` | ピボット距離更新フロー |
+| 10.7 | FoV 後ピボット距離スカラー更新 | FovHandler, CameraState | — | ピボット距離更新フロー |
+| 10.8 | 初期ピボット距離 ≤ 0 の拒否 | SceneViewStyleCameraController | `OnValidate` | — |
 
 ---
 
@@ -293,7 +297,7 @@ graph LR
 | SensitivitySettings | Config / ScriptableObject | 8 操作系の感度倍率パラメータ管理 | 7.1, 7.2, 7.3, 7.4 | — | State |
 | OrbitHandler | Handler / Static | Alt + 左ドラッグのオービットロジック | 2.2–2.6 | CameraState (P0) | Service |
 | PanHandler | Handler / Static | 中ドラッグのパンロジック | 3.1–3.4 | CameraState (P0) | Service |
-| DollyHandler | Handler / Static | Alt + 右ドラッグ / ホイールのドリーロジック | 4.1–4.5 | CameraState (P0) | Service |
+| DollyHandler | Handler / Static | Alt + 右ドラッグ / ホイールのドリーロジック | 4.1–4.7 | CameraState (P0) | Service |
 | LookAroundHandler | Handler / Static | 右ドラッグ（Alt なし）のルックアラウンドロジック | 5.1–5.5 | CameraState (P0) | Service |
 | FlyThroughHandler | Handler / Static | 右ボタン保持 + WASDQE のフライスルーロジック | 6.1–6.7 | CameraState (P0) | Service |
 | FovHandler | Handler / Static | Shift + ホイールの FoV 操作ロジック | 8.1–8.7 | CameraState (P0) | Service |
@@ -475,8 +479,8 @@ graph LR
 // class SensitivitySettings : ScriptableObject {
 //     float orbitSensitivity        = 0.3f;    // オービット（度/px）
 //     float panSensitivity          = 0.001f;  // パン（world units/px・距離1m基準）
-//     float dollyDragSensitivity    = 0.05f;   // ドリー右ドラッグ（m/px）
-//     float dollyScrollSensitivity  = 1.0f;    // ドリーホイール（m/tick）
+//     float dollyDragSensitivity    = 0.005f;  // ドリー右ドラッグ（距離1m あたり m/px）
+//     float dollyScrollSensitivity  = 0.1f;    // ドリーホイール（距離1m あたり m/tick）
 //     float lookAroundSensitivity   = 0.3f;    // ルックアラウンド（度/px）
 //     float flyMoveSensitivity      = 5.0f;    // フライスルー移動（m/s）
 //     float flyBoostMultiplier      = 5.0f;    // Shift 加速倍率
@@ -554,7 +558,7 @@ graph LR
 | Field | Detail |
 |-------|--------|
 | Intent | Alt + 右ドラッグまたはホイール入力からドリー後の `CameraState` を計算する |
-| Requirements | 4.1–4.5 |
+| Requirements | 4.1–4.7 |
 
 **Contracts**: Service [x]
 
@@ -562,9 +566,17 @@ graph LR
 
 ```csharp
 // static class DollyHandler {
-//     static CameraState Apply(
+//     // ホイールドリー: ピボット固定・カメラのみ移動
+//     static CameraState ApplyScroll(
 //         CameraState state,
 //         float dollyAmount,     // 正値 = 前進（ピボットへ接近）
+//         float sensitivity,
+//         float minPivotDistance
+//     );
+//     // ドラッグドリー: ピボットをカメラと同量移動・距離維持
+//     static CameraState ApplyDrag(
+//         CameraState state,
+//         float dollyAmount,     // 正値 = 前進
 //         float sensitivity,
 //         float minPivotDistance
 //     );
@@ -572,7 +584,9 @@ graph LR
 ```
 
 - Preconditions: `sensitivity > 0`
-- Postconditions: `state.pivotPoint` 不変。`state.pivotDistance` は `minPivotDistance` 以上にクランプ。`state.position` はビュー前方向に移動。
+- Postconditions（共通）: 移動量は `dollyAmount × sensitivity × pivotDistance`（ピボット距離に比例）。`state.rotation` 不変。
+- Postconditions（`ApplyScroll`）: `state.pivotPoint` 不変。`state.pivotDistance` は `minPivotDistance` 以上にクランプ。`state.position` はビュー前方向に移動。
+- Postconditions（`ApplyDrag`）: `state.position` と `state.pivotPoint` が同量平行移動。`state.pivotDistance` 不変（元のピボット位置を通り越して前進可能）。
 
 ---
 
@@ -724,7 +738,7 @@ graph LR
 
 - `OrbitHandlerTests`: ピボット距離不変性・ピッチクランプ（89 度超え入力）・ゼロ感度での早期リターン
 - `PanHandlerTests`: 移動量がピボット距離に比例することの検証・感度倍率適用
-- `DollyHandlerTests`: 最小距離クランプ・ピボット点不変性
+- `DollyHandlerTests`: 最小距離クランプ・ホイールドリーのピボット点不変性・ドラッグドリーのピボット点同量移動・距離比例スケーリング
 - `LookAroundHandlerTests`: カメラ位置不変性・ピボット点再配置計算・ピッチクランプ
 - `FlyThroughHandlerTests`: Shift 加速倍率・Q/E ワールド軸移動・右ボタン非押下時の無操作
 - `FovHandlerTests`: Dolly-Zoom 式の数値検証・FoV クランプ（1 度 / 179 度）・Orthographic 時の無操作・最小距離クランプ

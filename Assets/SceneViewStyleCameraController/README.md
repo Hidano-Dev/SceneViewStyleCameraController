@@ -60,7 +60,7 @@ Prefab には `Camera` / `AudioListener` / `SceneViewStyleCameraController`（�
 |------|------|
 | オービット（注視点中心の回転） | `Alt` + 左ドラッグ |
 | パン（平行移動） | 中ボタンドラッグ |
-| ドリー（前後移動） | `Alt` + 右ドラッグ / ホイール |
+| ドリー（前後移動） | `Alt` + 右ドラッグ / ホイール（速度はピボット距離に比例。ホイールはピボット固定でカメラのみ移動、`Alt` + 右ドラッグはピボットも同時に移動） |
 | ルックアラウンド（FPS 風見回し） | 右ドラッグ |
 | フライスルー（自由移動） | 右ドラッグ + `W` `A` `S` `D` `Q` `E` |
 | フライスルー加速 | 上記 + `Shift` |
@@ -81,7 +81,7 @@ Prefab には `Camera` / `AudioListener` / `SceneViewStyleCameraController`（�
 |-----------|-----------|------|
 | Default Pivot Target | なし | 初期注視点として使う `Transform`。設定するとカメラは有効化時にこの点を向き、その位置がピボット点（オービット中心）になる。未設定時はカメラ前方 × Initial Pivot Distance |
 | Initial Pivot Distance | 10 | 有効化時のピボット点（注視点）までの初期距離（Default Pivot Target 未設定時に使用） |
-| Min Pivot Distance | 0.1 | ドリー/FoV 操作でピボットに近づける最小距離 |
+| Min Pivot Distance | 0.1 | ホイールドリー/FoV 操作でピボットに近づける最小距離 |
 
 ### Sensitivity
 
@@ -94,8 +94,8 @@ Prefab には `Camera` / `AudioListener` / `SceneViewStyleCameraController`（�
 |-----------|-----------|------|
 | Orbit Sensitivity | 0.3 | オービット回転速度 |
 | Pan Sensitivity | 0.001 | パン移動速度 |
-| Dolly Drag Sensitivity | 0.05 | 右ドラッグでのドリー速度 |
-| Dolly Scroll Sensitivity | 1.0 | ホイールでのドリー速度 |
+| Dolly Drag Sensitivity | 0.005 | 右ドラッグでのドリー速度（ピボット距離 1m あたり） |
+| Dolly Scroll Sensitivity | 0.1 | ホイールでのドリー速度（ピボット距離 1m あたり） |
 | Look Around Sensitivity | 0.3 | ルックアラウンド回転速度 |
 | Fly Move Sensitivity | 5.0 | フライスルー移動速度 |
 | Fly Boost Multiplier | 5.0 | Shift 押下時の加速倍率 |

@@ -83,16 +83,19 @@ namespace SceneViewStyleCameraController.Tests
             var state = CreateDefaultState();
             float dollyAmount = 5f;
 
-            var resultDefault = DollyHandler.Apply(state, dollyAmount, settings.DollyDragSensitivity, MinPivotDistance);
+            var resultDefault = DollyHandler.ApplyDrag(state, dollyAmount, settings.DollyDragSensitivity, MinPivotDistance);
 
             var so = new UnityEditor.SerializedObject(settings);
             so.FindProperty("dollyDragSensitivity").floatValue = 0.2f;
             so.ApplyModifiedPropertiesWithoutUndo();
 
-            var resultChanged = DollyHandler.Apply(state, dollyAmount, settings.DollyDragSensitivity, MinPivotDistance);
+            var resultChanged = DollyHandler.ApplyDrag(state, dollyAmount, settings.DollyDragSensitivity, MinPivotDistance);
 
-            Assert.That(Mathf.Abs(resultDefault.pivotDistance - resultChanged.pivotDistance) > 0.0001f,
-                "DollyDrag sensitivity change must produce different pivot distance");
+            // ドラッグドリーは pivotDistance を変えないため、移動量で比較する
+            float moveDefault = Vector3.Distance(state.position, resultDefault.position);
+            float moveChanged = Vector3.Distance(state.position, resultChanged.position);
+            Assert.That(Mathf.Abs(moveDefault - moveChanged) > 0.0001f,
+                "DollyDrag sensitivity change must produce different movement");
 
             Object.DestroyImmediate(settings);
         }
@@ -104,13 +107,13 @@ namespace SceneViewStyleCameraController.Tests
             var state = CreateDefaultState();
             float dollyAmount = 3f;
 
-            var resultDefault = DollyHandler.Apply(state, dollyAmount, settings.DollyScrollSensitivity, MinPivotDistance);
+            var resultDefault = DollyHandler.ApplyScroll(state, dollyAmount, settings.DollyScrollSensitivity, MinPivotDistance);
 
             var so = new UnityEditor.SerializedObject(settings);
-            so.FindProperty("dollyScrollSensitivity").floatValue = 3.0f;
+            so.FindProperty("dollyScrollSensitivity").floatValue = 0.3f;
             so.ApplyModifiedPropertiesWithoutUndo();
 
-            var resultChanged = DollyHandler.Apply(state, dollyAmount, settings.DollyScrollSensitivity, MinPivotDistance);
+            var resultChanged = DollyHandler.ApplyScroll(state, dollyAmount, settings.DollyScrollSensitivity, MinPivotDistance);
 
             Assert.That(Mathf.Abs(resultDefault.pivotDistance - resultChanged.pivotDistance) > 0.0001f,
                 "DollyScroll sensitivity change must produce different pivot distance");
@@ -218,9 +221,10 @@ namespace SceneViewStyleCameraController.Tests
         public void ZeroSensitivity_DollyDrag_NoChange()
         {
             var state = CreateDefaultState();
-            var result = DollyHandler.Apply(state, 10f, 0f, MinPivotDistance);
+            var result = DollyHandler.ApplyDrag(state, 10f, 0f, MinPivotDistance);
 
             Assert.AreEqual(state.position, result.position);
+            Assert.AreEqual(state.pivotPoint, result.pivotPoint);
             Assert.AreEqual(state.pivotDistance, result.pivotDistance);
         }
 
@@ -228,7 +232,7 @@ namespace SceneViewStyleCameraController.Tests
         public void ZeroSensitivity_DollyScroll_NoChange()
         {
             var state = CreateDefaultState();
-            var result = DollyHandler.Apply(state, 5f, 0f, MinPivotDistance);
+            var result = DollyHandler.ApplyScroll(state, 5f, 0f, MinPivotDistance);
 
             Assert.AreEqual(state.position, result.position);
             Assert.AreEqual(state.pivotDistance, result.pivotDistance);
@@ -285,8 +289,11 @@ namespace SceneViewStyleCameraController.Tests
             var resultPan = PanHandler.Apply(state, new Vector2(50f, 30f), -0.5f, MinPivotDistance);
             Assert.AreEqual(state.position, resultPan.position, "Negative pan sensitivity must not move camera");
 
-            var resultDolly = DollyHandler.Apply(state, 5f, -1f, MinPivotDistance);
-            Assert.AreEqual(state.position, resultDolly.position, "Negative dolly sensitivity must not move camera");
+            var resultDollyScroll = DollyHandler.ApplyScroll(state, 5f, -1f, MinPivotDistance);
+            Assert.AreEqual(state.position, resultDollyScroll.position, "Negative dolly scroll sensitivity must not move camera");
+
+            var resultDollyDrag = DollyHandler.ApplyDrag(state, 5f, -1f, MinPivotDistance);
+            Assert.AreEqual(state.position, resultDollyDrag.position, "Negative dolly drag sensitivity must not move camera");
 
             var resultLook = LookAroundHandler.Apply(state, new Vector2(30f, 20f), -0.3f, MinPivotDistance);
             Assert.AreEqual(state.rotation, resultLook.rotation, "Negative lookAround sensitivity must not rotate camera");
@@ -453,7 +460,10 @@ namespace SceneViewStyleCameraController.Tests
             state = PanHandler.Apply(state, new Vector2(30f, -15f), settings.PanSensitivity, MinPivotDistance);
 
             // Dolly (scroll)
-            state = DollyHandler.Apply(state, 2f, settings.DollyScrollSensitivity, MinPivotDistance);
+            state = DollyHandler.ApplyScroll(state, 2f, settings.DollyScrollSensitivity, MinPivotDistance);
+
+            // Dolly (drag)
+            state = DollyHandler.ApplyDrag(state, 5f, settings.DollyDragSensitivity, MinPivotDistance);
 
             // LookAround
             state = LookAroundHandler.Apply(state, new Vector2(10f, 5f), settings.LookAroundSensitivity, MinPivotDistance);
