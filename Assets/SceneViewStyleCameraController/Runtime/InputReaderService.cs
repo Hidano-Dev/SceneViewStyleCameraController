@@ -66,6 +66,7 @@ namespace SceneViewStyleCameraController
                 isQHeld = keyboard.qKey.isPressed,
                 isEHeld = keyboard.eKey.isPressed,
                 isRPressed = keyboard.rKey.wasPressedThisFrame,
+                isFPressed = keyboard.fKey.wasPressedThisFrame,
 
                 unscaledDeltaTime = Time.unscaledDeltaTime,
                 isDragBlockedByUI = _isDragBlockedByUI

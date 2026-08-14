@@ -52,6 +52,7 @@
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\InlineSensitivityOverrideTests.cs" />
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\SensitivitySettingsTests.cs" />
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\FovHandlerTests.cs" />
+    <Compile Include="Assets\SceneViewStyleCameraController\Tests\FocusIntegrationTests.cs" />
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\OrbitHandlerTests.cs" />
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\CameraResolutionAndPivotTargetTests.cs" />
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\InputReaderServiceTests.cs" />
@@ -63,6 +64,7 @@
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\DollyHandlerTests.cs" />
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\OrbitPanDollyIntegrationTests.cs" />
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\CameraStateTests.cs" />
+    <Compile Include="Assets\SceneViewStyleCameraController\Tests\FocusHandlerTests.cs" />
     <Compile Include="Assets\SceneViewStyleCameraController\Tests\InputFrameTests.cs" />
     <None Include="Assets\SceneViewStyleCameraController\Tests\SceneViewStyleCameraController.Tests.asmdef" />
     <Reference Include="UnityEngine">

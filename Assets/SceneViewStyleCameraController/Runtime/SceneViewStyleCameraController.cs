@@ -17,6 +17,10 @@ namespace SceneViewStyleCameraController
         [SerializeField] private float initialPivotDistance = 10f;
         [SerializeField] private float minPivotDistance = 0.1f;
 
+        [Header("Focus")]
+        [Tooltip("F キー押下時のフォーカス対象。エディタ再生中は Hierarchy で選択中のシーンオブジェクトが優先され、未選択時（およびビルド実行時）にこの Transform が使われる。")]
+        [SerializeField] private Transform focusTarget;
+
         [Header("Inline Sensitivity")]
         [Tooltip("有効にすると Preset の有無にかかわらずインライン感度値を使用する。無効時は Preset の値を使用する（Preset 未設定時はインライン値にフォールバック）。")]
         [SerializeField] private bool inlineSensitivityEnabled;
@@ -63,6 +67,16 @@ namespace SceneViewStyleCameraController
             UseInlineSensitivity ? fovSensitivity : sensitivityPreset.FovSensitivity;
 
         internal float MinPivotDistance => minPivotDistance;
+
+        /// <summary>
+        /// F キー押下時のフォーカス対象（ビルド実行時・エディタで未選択時のフォールバック）。
+        /// スクリプトから差し替え可能。
+        /// </summary>
+        public Transform FocusTarget
+        {
+            get => focusTarget;
+            set => focusTarget = value;
+        }
 
         private void OnEnable()
         {
@@ -161,6 +175,13 @@ namespace SceneViewStyleCameraController
                 return;
             }
 
+            // F → フォーカス対象を画面中央にフレーミング（Scene ビューの Frame Selected 相当）
+            if (frame.isFPressed && !frame.isCtrlHeld)
+            {
+                if (Focus(ResolveFocusTarget()))
+                    return;
+            }
+
             bool isDragging = frame.isLeftButtonHeld || frame.isRightButtonHeld || frame.isMiddleButtonHeld;
             bool dragBlocked = frame.isDragBlockedByUI && isDragging;
             bool hasScrollInput = Mathf.Abs(frame.scrollDelta) > 0f;
@@ -236,6 +257,49 @@ namespace SceneViewStyleCameraController
             {
                 _currentFov = targetCamera.fieldOfView;
             }
+        }
+
+        /// <summary>
+        /// 指定した Transform を画面中央にフレーミングする（Scene ビューの F キー相当）。
+        /// 回転は保ったまま、対象の階層全体のバウンズが収まる距離までカメラを移動し、
+        /// ピボット点をバウンズ中心へ移す。対象が null またはコントローラ非アクティブ時は何もしない。
+        /// </summary>
+        /// <returns>フォーカスを実行した場合 true。</returns>
+        public bool Focus(Transform target)
+        {
+            if (!_isActive || target == null || targetCamera == null)
+                return false;
+
+            var bounds = FocusBoundsCalculator.Calculate(target);
+            float radius = bounds.extents.magnitude;
+
+            _cameraState = FocusHandler.Apply(
+                _cameraState, bounds.center, radius,
+                _currentFov, targetCamera.aspect, targetCamera.orthographic, minPivotDistance);
+
+            if (targetCamera.orthographic)
+            {
+                targetCamera.orthographicSize =
+                    FocusHandler.ComputeOrthographicSize(radius, targetCamera.aspect);
+            }
+
+            WriteCameraState();
+            return true;
+        }
+
+        /// <summary>
+        /// F キー押下時のフォーカス対象を解決する。
+        /// エディタ再生中は Hierarchy の選択オブジェクト（シーン内のもの）を優先し、
+        /// 未選択時およびビルド実行時は focusTarget フィールドにフォールバックする。
+        /// </summary>
+        private Transform ResolveFocusTarget()
+        {
+#if UNITY_EDITOR
+            var selected = UnityEditor.Selection.activeTransform;
+            if (selected != null)
+                return selected;
+#endif
+            return focusTarget;
         }
 
         private void WriteCameraState()
