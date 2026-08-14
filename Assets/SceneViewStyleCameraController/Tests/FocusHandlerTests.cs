@@ -199,5 +199,93 @@ namespace SceneViewStyleCameraController.Tests
             // 縦長画面では横幅（size × aspect）が律速なので size = radius / aspect
             Assert.AreEqual(4f, FocusHandler.ComputeOrthographicSize(2f, 0.5f), 0.001f);
         }
+
+        // =================================================================
+        // アニメーション補間: EaseOutCubic / Interpolate
+        // =================================================================
+
+        [Test]
+        public void EaseOutCubic_StartsAtZero_EndsAtOne()
+        {
+            Assert.AreEqual(0f, FocusHandler.EaseOutCubic(0f), 0.0001f);
+            Assert.AreEqual(1f, FocusHandler.EaseOutCubic(1f), 0.0001f);
+        }
+
+        [Test]
+        public void EaseOutCubic_IsMonotonicallyIncreasing()
+        {
+            float previous = 0f;
+            for (int i = 1; i <= 10; i++)
+            {
+                float current = FocusHandler.EaseOutCubic(i / 10f);
+                Assert.Greater(current, previous);
+                previous = current;
+            }
+        }
+
+        [Test]
+        public void EaseOutCubic_DeceleratesTowardEnd()
+        {
+            // ease-out なので前半の進みが後半より大きい
+            float firstHalf = FocusHandler.EaseOutCubic(0.5f);
+            float secondHalf = 1f - firstHalf;
+            Assert.Greater(firstHalf, secondHalf);
+        }
+
+        [Test]
+        public void EaseOutCubic_ClampsOutOfRangeInput()
+        {
+            Assert.AreEqual(0f, FocusHandler.EaseOutCubic(-1f), 0.0001f);
+            Assert.AreEqual(1f, FocusHandler.EaseOutCubic(2f), 0.0001f);
+        }
+
+        [Test]
+        public void Interpolate_AtZero_ReturnsFrom_AtOne_ReturnsTo()
+        {
+            var from = CreateDefaultState();
+            var to = new CameraState(
+                new Vector3(10f, 4f, -2f), Quaternion.identity, new Vector3(10f, 4f, 8f), 10f);
+
+            var atZero = FocusHandler.Interpolate(from, to, 0f);
+            var atOne = FocusHandler.Interpolate(from, to, 1f);
+
+            Assert.AreEqual(0f, Vector3.Distance(from.position, atZero.position), 0.001f);
+            Assert.AreEqual(0f, Vector3.Distance(from.pivotPoint, atZero.pivotPoint), 0.001f);
+            Assert.AreEqual(0f, Vector3.Distance(to.position, atOne.position), 0.001f);
+            Assert.AreEqual(0f, Vector3.Distance(to.pivotPoint, atOne.pivotPoint), 0.001f);
+        }
+
+        [Test]
+        public void Interpolate_Midpoint_IsHalfway()
+        {
+            var from = CreateDefaultState(); // pos (0,0,-10), pivot (0,0,0), distance 10
+            var to = new CameraState(
+                new Vector3(20f, 0f, -10f), Quaternion.identity, new Vector3(20f, 0f, -6f), 4f);
+
+            var mid = FocusHandler.Interpolate(from, to, 0.5f);
+
+            Assert.AreEqual(0f, Vector3.Distance(new Vector3(10f, 0f, -10f), mid.position), 0.001f);
+            Assert.AreEqual(0f, Vector3.Distance(new Vector3(10f, 0f, -3f), mid.pivotPoint), 0.001f);
+            Assert.AreEqual(7f, mid.pivotDistance, 0.001f);
+        }
+
+        [Test]
+        public void Interpolate_KeepsPivotOnForwardAxis_WhenBothEndpointsDo()
+        {
+            // 同一回転で両端が前方軸上にあれば、補間中も前方軸上に留まる
+            var rotation = Quaternion.Euler(15f, 40f, 0f);
+            Vector3 forward = rotation * Vector3.forward;
+
+            var from = new CameraState(Vector3.zero, rotation, forward * 10f, 10f);
+            var toPivot = new Vector3(7f, -2f, 12f);
+            var to = new CameraState(toPivot - forward * 3f, rotation, toPivot, 3f);
+
+            var mid = FocusHandler.Interpolate(from, to, 0.37f);
+
+            Vector3 expectedPivot = mid.position + forward * mid.pivotDistance;
+            Assert.AreEqual(0f, Vector3.Distance(expectedPivot, mid.pivotPoint), 0.001f);
+            Assert.AreEqual(mid.pivotDistance,
+                Vector3.Distance(mid.position, mid.pivotPoint), 0.001f);
+        }
     }
 }

@@ -11,7 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - F キーによるフォーカス機能（Scene ビューの Frame Selected 相当）。対象の階層全体の Renderer バウンズ（無い場合は Collider、どちらも無い場合は位置中心の単位バウンズ）が画面に収まる距離まで、回転を保ったままカメラを移動し、ピボット点をバウンズ中心へ移す
   - フォーカス対象: エディタ再生中は Hierarchy で選択中のシーンオブジェクトを優先し、未選択時およびビルド実行時は新設の `Focus Target`（Inspector / `FocusTarget` プロパティ）にフォールバック
-  - スクリプト API `Focus(Transform)` で任意の Transform へ即時フォーカス可能
+  - フォーカス移動は ease-out イージング付きのスムーズアニメーション（`Focus Animation Duration`、デフォルト 0.25 秒、0 で即時移動）。アニメーション中にドラッグ・スクロール操作をするとその場で中断して通常操作へ移行し、再フォーカス時は現在位置から滑らかに繋がる
+  - スクリプト API `Focus(Transform)` で任意の Transform へフォーカス可能（`Focus(Transform, bool instant)` で即時移動の強制も可）
   - 直交投影カメラでは `orthographicSize` を対象が収まるサイズに更新
 
 ## [1.2.0] - 2026-07-30

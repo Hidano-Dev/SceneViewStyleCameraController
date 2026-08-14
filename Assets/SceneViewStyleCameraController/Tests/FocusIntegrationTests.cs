@@ -36,9 +36,19 @@ namespace SceneViewStyleCameraController.Tests
 
             var so = new UnityEditor.SerializedObject(_controller);
             so.FindProperty("targetCamera").objectReferenceValue = _camera;
+            // フレーミング結果を直接検証するため、デフォルトでは即時移動にする
+            // （アニメーション挙動は末尾のアニメーションテスト群で個別に duration を設定して検証）
+            so.FindProperty("focusAnimationDuration").floatValue = 0f;
             so.ApplyModifiedPropertiesWithoutUndo();
 
             InvokeOnEnable(_controller);
+        }
+
+        private void SetAnimationDuration(float duration)
+        {
+            var so = new UnityEditor.SerializedObject(_controller);
+            so.FindProperty("focusAnimationDuration").floatValue = duration;
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         [TearDown]
@@ -222,6 +232,152 @@ namespace SceneViewStyleCameraController.Tests
             _controller.FocusTarget = _targetGo.transform;
 
             Assert.AreEqual(_targetGo.transform, _controller.FocusTarget);
+        }
+
+        // =================================================================
+        // フォーカスアニメーション（スムーズ移動）
+        // =================================================================
+
+        private const float AnimDuration = 0.25f;
+
+        [Test]
+        public void Focus_Animated_DoesNotJumpImmediately()
+        {
+            SetAnimationDuration(AnimDuration);
+            _targetGo = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            _targetGo.transform.position = new Vector3(20f, 0f, 0f);
+            var stateBefore = _controller.CurrentState;
+
+            bool focused = _controller.Focus(_targetGo.transform);
+
+            Assert.IsTrue(focused);
+            Assert.IsTrue(_controller.IsFocusAnimating);
+            Assert.AreEqual(0f,
+                Vector3.Distance(stateBefore.position, _controller.CurrentState.position), 0.001f,
+                "Animated focus must not move the camera on the starting frame");
+        }
+
+        [Test]
+        public void Focus_Animated_AdvanceFullDuration_ReachesTarget()
+        {
+            SetAnimationDuration(AnimDuration);
+            _targetGo = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            _targetGo.transform.position = new Vector3(20f, 5f, 3f);
+
+            _controller.Focus(_targetGo.transform);
+            _controller.AdvanceFocusAnimation(AnimDuration);
+
+            Assert.IsFalse(_controller.IsFocusAnimating);
+            Assert.AreEqual(0f,
+                Vector3.Distance(new Vector3(20f, 5f, 3f), _controller.CurrentState.pivotPoint), 0.001f,
+                "Pivot must reach the bounds center after the full animation duration");
+            Assert.AreEqual(0f,
+                Vector3.Distance(_controller.CurrentState.position, _camera.transform.position), 0.001f,
+                "Final state must be written to the camera transform");
+        }
+
+        [Test]
+        public void Focus_Animated_PartialAdvance_MovesTowardTargetKeepingInvariant()
+        {
+            SetAnimationDuration(AnimDuration);
+            _targetGo = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            _targetGo.transform.position = new Vector3(20f, 0f, 0f);
+            var startPivot = _controller.CurrentState.pivotPoint;
+
+            _controller.Focus(_targetGo.transform);
+            _controller.AdvanceFocusAnimation(AnimDuration * 0.4f);
+
+            var state = _controller.CurrentState;
+            var targetPivot = new Vector3(20f, 0f, 0f);
+
+            Assert.IsTrue(_controller.IsFocusAnimating);
+            Assert.Greater(Vector3.Distance(startPivot, state.pivotPoint), 0.01f,
+                "Pivot must have started moving");
+            Assert.Greater(Vector3.Distance(targetPivot, state.pivotPoint), 0.01f,
+                "Pivot must not have arrived yet");
+
+            // 補間中も「ピボットはカメラ前方軸上、距離 = pivotDistance」の不変条件を保つ
+            Vector3 expectedPivot = state.position + (state.rotation * Vector3.forward) * state.pivotDistance;
+            Assert.AreEqual(0f, Vector3.Distance(expectedPivot, state.pivotPoint), 0.001f,
+                "Pivot must stay on the camera forward axis during the animation");
+        }
+
+        [Test]
+        public void Focus_Animated_Cancel_StopsInPlace()
+        {
+            SetAnimationDuration(AnimDuration);
+            _targetGo = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            _targetGo.transform.position = new Vector3(20f, 0f, 0f);
+
+            _controller.Focus(_targetGo.transform);
+            _controller.AdvanceFocusAnimation(AnimDuration * 0.4f);
+            var stateAtCancel = _controller.CurrentState;
+
+            _controller.CancelFocusAnimation();
+            _controller.AdvanceFocusAnimation(AnimDuration);
+
+            Assert.IsFalse(_controller.IsFocusAnimating);
+            Assert.AreEqual(0f,
+                Vector3.Distance(stateAtCancel.position, _controller.CurrentState.position), 0.001f,
+                "Cancelled animation must stop in place and no longer advance");
+        }
+
+        [Test]
+        public void Focus_InstantOverload_BypassesAnimation()
+        {
+            SetAnimationDuration(AnimDuration);
+            _targetGo = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            _targetGo.transform.position = new Vector3(20f, 0f, 0f);
+
+            _controller.Focus(_targetGo.transform, instant: true);
+
+            Assert.IsFalse(_controller.IsFocusAnimating);
+            Assert.AreEqual(0f,
+                Vector3.Distance(new Vector3(20f, 0f, 0f), _controller.CurrentState.pivotPoint), 0.001f,
+                "Instant focus must frame the target immediately");
+        }
+
+        [Test]
+        public void Focus_Animated_RefocusDuringAnimation_RetargetsSmoothly()
+        {
+            SetAnimationDuration(AnimDuration);
+            _targetGo = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            _targetGo.transform.position = new Vector3(20f, 0f, 0f);
+
+            _controller.Focus(_targetGo.transform);
+            _controller.AdvanceFocusAnimation(AnimDuration * 0.4f);
+            var stateMidway = _controller.CurrentState;
+
+            var secondTarget = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            secondTarget.transform.position = new Vector3(0f, 30f, 0f);
+            _controller.Focus(secondTarget.transform);
+
+            // 再フォーカス直後は現在の補間位置が始点になる（ジャンプしない）
+            Assert.AreEqual(0f,
+                Vector3.Distance(stateMidway.position, _controller.CurrentState.position), 0.001f);
+
+            _controller.AdvanceFocusAnimation(AnimDuration);
+            Assert.AreEqual(0f,
+                Vector3.Distance(new Vector3(0f, 30f, 0f), _controller.CurrentState.pivotPoint), 0.001f,
+                "Refocus must animate to the new target");
+
+            Object.DestroyImmediate(secondTarget);
+        }
+
+        [Test]
+        public void Focus_Animated_Orthographic_SizeReachesTarget()
+        {
+            SetAnimationDuration(AnimDuration);
+            _camera.orthographic = true;
+            _camera.orthographicSize = 100f;
+            _targetGo = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            _targetGo.transform.position = new Vector3(2f, 0f, 0f);
+
+            _controller.Focus(_targetGo.transform);
+            _controller.AdvanceFocusAnimation(AnimDuration);
+
+            Assert.Less(_camera.orthographicSize, 10f,
+                "orthographicSize must shrink to fit the target after the animation completes");
         }
     }
 }

@@ -20,6 +20,8 @@ namespace SceneViewStyleCameraController
         [Header("Focus")]
         [Tooltip("F キー押下時のフォーカス対象。エディタ再生中は Hierarchy で選択中のシーンオブジェクトが優先され、未選択時（およびビルド実行時）にこの Transform が使われる。")]
         [SerializeField] private Transform focusTarget;
+        [Tooltip("フォーカス時の移動アニメーション時間（秒）。0 で即時移動。")]
+        [SerializeField, Min(0f)] private float focusAnimationDuration = 0.25f;
 
         [Header("Inline Sensitivity")]
         [Tooltip("有効にすると Preset の有無にかかわらずインライン感度値を使用する。無効時は Preset の値を使用する（Preset 未設定時はインライン値にフォールバック）。")]
@@ -41,6 +43,13 @@ namespace SceneViewStyleCameraController
         private float _lastValidInitialPivotDistance = 10f;
         private Camera _lastTargetCamera;
         private float _currentFov;
+
+        private bool _isFocusAnimating;
+        private float _focusAnimElapsed;
+        private CameraState _focusAnimStartState;
+        private CameraState _focusAnimTargetState;
+        private float _focusAnimStartOrthoSize;
+        private float _focusAnimTargetOrthoSize;
 
         internal CameraState CurrentState => _cameraState;
         internal bool IsActive => _isActive;
@@ -124,6 +133,7 @@ namespace SceneViewStyleCameraController
             _isActive = false;
             _inputReader = null;
             _lastTargetCamera = null;
+            _isFocusAnimating = false;
         }
 
         private void OnValidate()
@@ -162,18 +172,25 @@ namespace SceneViewStyleCameraController
             if (!_isActive)
                 return;
 
-            SyncFromExternalChanges();
+            // 外部編集を検出した場合、フォーカスアニメーションは古い目標へ向かい続けないよう中断する
+            if (SyncFromExternalChanges())
+                CancelFocusAnimation();
 
             var frame = _inputReader.ReadFrame();
 
             // Ctrl+R → 初期状態にリセット
             if (frame.isCtrlHeld && frame.isRPressed)
             {
+                CancelFocusAnimation();
                 _cameraState = _initialCameraState;
                 _currentFov = _initialFov;
                 WriteCameraState();
                 return;
             }
+
+            bool isDragging = frame.isLeftButtonHeld || frame.isRightButtonHeld || frame.isMiddleButtonHeld;
+            bool dragBlocked = frame.isDragBlockedByUI && isDragging;
+            bool hasScrollInput = Mathf.Abs(frame.scrollDelta) > 0f;
 
             // F → フォーカス対象を画面中央にフレーミング（Scene ビューの Frame Selected 相当）
             if (frame.isFPressed && !frame.isCtrlHeld)
@@ -182,9 +199,20 @@ namespace SceneViewStyleCameraController
                     return;
             }
 
-            bool isDragging = frame.isLeftButtonHeld || frame.isRightButtonHeld || frame.isMiddleButtonHeld;
-            bool dragBlocked = frame.isDragBlockedByUI && isDragging;
-            bool hasScrollInput = Mathf.Abs(frame.scrollDelta) > 0f;
+            // フォーカスアニメーション中はドラッグ・スクロール入力で中断し（その場で停止して
+            // 通常の入力処理へ移行）、入力がなければ補間を進める。Scene ビュー同様、途中で操作を奪える。
+            if (_isFocusAnimating)
+            {
+                if ((isDragging && !dragBlocked) || hasScrollInput)
+                {
+                    CancelFocusAnimation();
+                }
+                else
+                {
+                    AdvanceFocusAnimation(frame.unscaledDeltaTime);
+                    return;
+                }
+            }
 
             var state = _cameraState;
 
@@ -240,9 +268,11 @@ namespace SceneViewStyleCameraController
         /// Transform 変更時は pivotDistance を維持し、新しい前方軸上にピボットを再配置する
         /// （ハンドラ群の不変条件「ピボットはカメラ前方軸上」を保つため）。
         /// </summary>
-        internal void SyncFromExternalChanges()
+        /// <returns>外部編集を検出して内部状態へ取り込んだ場合 true。</returns>
+        internal bool SyncFromExternalChanges()
         {
             var t = targetCamera.transform;
+            bool changed = false;
 
             if (t.position != _cameraState.position || t.rotation != _cameraState.rotation)
             {
@@ -251,21 +281,32 @@ namespace SceneViewStyleCameraController
                     t.rotation,
                     t.position + t.rotation * Vector3.forward * _cameraState.pivotDistance,
                     _cameraState.pivotDistance);
+                changed = true;
             }
 
             if (!Mathf.Approximately(targetCamera.fieldOfView, _currentFov))
             {
                 _currentFov = targetCamera.fieldOfView;
+                changed = true;
             }
+
+            return changed;
         }
 
         /// <summary>
         /// 指定した Transform を画面中央にフレーミングする（Scene ビューの F キー相当）。
         /// 回転は保ったまま、対象の階層全体のバウンズが収まる距離までカメラを移動し、
-        /// ピボット点をバウンズ中心へ移す。対象が null またはコントローラ非アクティブ時は何もしない。
+        /// ピボット点をバウンズ中心へ移す。Focus Animation Duration が 0 より大きい場合は
+        /// イージング付きでスムーズに移動する。対象が null またはコントローラ非アクティブ時は何もしない。
         /// </summary>
-        /// <returns>フォーカスを実行した場合 true。</returns>
-        public bool Focus(Transform target)
+        /// <returns>フォーカスを開始（即時移動時は実行）した場合 true。</returns>
+        public bool Focus(Transform target) => Focus(target, instant: false);
+
+        /// <summary>
+        /// <see cref="Focus(Transform)"/> のアニメーション制御付きオーバーロード。
+        /// instant に true を渡すと Focus Animation Duration の設定にかかわらず即時移動する。
+        /// </summary>
+        public bool Focus(Transform target, bool instant)
         {
             if (!_isActive || target == null || targetCamera == null)
                 return false;
@@ -273,19 +314,69 @@ namespace SceneViewStyleCameraController
             var bounds = FocusBoundsCalculator.Calculate(target);
             float radius = bounds.extents.magnitude;
 
-            _cameraState = FocusHandler.Apply(
+            var targetState = FocusHandler.Apply(
                 _cameraState, bounds.center, radius,
                 _currentFov, targetCamera.aspect, targetCamera.orthographic, minPivotDistance);
+            float targetOrthoSize = targetCamera.orthographic
+                ? FocusHandler.ComputeOrthographicSize(radius, targetCamera.aspect)
+                : 0f;
+
+            if (instant || focusAnimationDuration <= 0f)
+            {
+                CancelFocusAnimation();
+                _cameraState = targetState;
+                if (targetCamera.orthographic)
+                    targetCamera.orthographicSize = targetOrthoSize;
+                WriteCameraState();
+                return true;
+            }
+
+            // アニメーション中の再フォーカスも現在の補間位置を始点に滑らかに繋がる
+            _isFocusAnimating = true;
+            _focusAnimElapsed = 0f;
+            _focusAnimStartState = _cameraState;
+            _focusAnimTargetState = targetState;
+            _focusAnimStartOrthoSize = targetCamera.orthographicSize;
+            _focusAnimTargetOrthoSize = targetOrthoSize;
+            return true;
+        }
+
+        /// <summary>
+        /// フォーカスアニメーションを deltaTime 秒ぶん進め、補間状態をカメラへ書き込む。
+        /// 経過が Focus Animation Duration に達したら完了する。
+        /// </summary>
+        internal void AdvanceFocusAnimation(float deltaTime)
+        {
+            if (!_isFocusAnimating)
+                return;
+
+            _focusAnimElapsed += deltaTime;
+            float t = focusAnimationDuration <= 0f
+                ? 1f
+                : Mathf.Clamp01(_focusAnimElapsed / focusAnimationDuration);
+            float eased = FocusHandler.EaseOutCubic(t);
+
+            _cameraState = FocusHandler.Interpolate(_focusAnimStartState, _focusAnimTargetState, eased);
 
             if (targetCamera.orthographic)
             {
-                targetCamera.orthographicSize =
-                    FocusHandler.ComputeOrthographicSize(radius, targetCamera.aspect);
+                targetCamera.orthographicSize = Mathf.Lerp(
+                    _focusAnimStartOrthoSize, _focusAnimTargetOrthoSize, eased);
             }
 
+            if (t >= 1f)
+                _isFocusAnimating = false;
+
             WriteCameraState();
-            return true;
         }
+
+        /// <summary>フォーカスアニメーションをその場で停止する（状態は現在の補間位置のまま）。</summary>
+        internal void CancelFocusAnimation()
+        {
+            _isFocusAnimating = false;
+        }
+
+        internal bool IsFocusAnimating => _isFocusAnimating;
 
         /// <summary>
         /// F キー押下時のフォーカス対象を解決する。
@@ -362,6 +453,7 @@ namespace SceneViewStyleCameraController
             _initialFov = _currentFov;
             _inputReader = new InputReaderService();
             _lastTargetCamera = targetCamera;
+            _isFocusAnimating = false;
             _isActive = true;
 
             WriteCameraState();

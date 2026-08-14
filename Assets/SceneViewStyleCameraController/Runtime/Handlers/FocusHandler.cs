@@ -52,6 +52,32 @@ namespace SceneViewStyleCameraController.Handlers
         }
 
         /// <summary>
+        /// フォーカスアニメーション用のイージング（ease-out cubic）。
+        /// 出だしが速く終端に向かって減速する、Scene ビューのフレーミングに近い曲線。
+        /// </summary>
+        public static float EaseOutCubic(float t)
+        {
+            float inv = 1f - Mathf.Clamp01(t);
+            return 1f - inv * inv * inv;
+        }
+
+        /// <summary>
+        /// 2 つの CameraState を補間する（t は 0〜1 にクランプ）。
+        /// フォーカスは回転を変えないため、両端でピボットが前方軸上にあれば
+        /// position / pivotPoint / pivotDistance の線形補間でも
+        /// 「ピボットはカメラ前方軸上」の不変条件が補間中ずっと保たれる。
+        /// </summary>
+        public static CameraState Interpolate(CameraState from, CameraState to, float t)
+        {
+            t = Mathf.Clamp01(t);
+            return new CameraState(
+                Vector3.Lerp(from.position, to.position, t),
+                Quaternion.Slerp(from.rotation, to.rotation, t),
+                Vector3.Lerp(from.pivotPoint, to.pivotPoint, t),
+                Mathf.Lerp(from.pivotDistance, to.pivotDistance, t));
+        }
+
+        /// <summary>
         /// 直交投影カメラでバウンディング球（半径）を縦横ともに収める orthographicSize を返す。
         /// orthographicSize は縦の半分の高さ。横幅は size × aspect のため、
         /// aspect &lt; 1（縦長画面）では横方向が律速になる。

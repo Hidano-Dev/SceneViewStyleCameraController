@@ -89,8 +89,9 @@ Prefab には `Camera` / `AudioListener` / `SceneViewStyleCameraController`（�
 | パラメータ | デフォルト | 説明 |
 |-----------|-----------|------|
 | Focus Target | なし | `F` キー押下時のフォーカス対象。エディタ再生中は Hierarchy で選択中のシーンオブジェクトが優先され、未選択時（およびビルド実行時）にこの `Transform` が使われる |
+| Focus Animation Duration | 0.25 | フォーカス時の移動アニメーション時間（秒）。0 で即時移動 |
 
-フォーカスは Scene ビューの Frame Selected（`F` キー）相当の動作です。対象の階層全体の Renderer バウンズ（無い場合は Collider、どちらも無い場合は位置中心の単位バウンズ）が画面に収まる距離まで、カメラの向きを保ったまま移動し、ピボット点（オービット中心）をバウンズ中心へ移します。スクリプトからは `Focus(Transform)` で任意の対象へ即時フォーカスできます。直交投影カメラでは `orthographicSize` が対象の収まるサイズに更新されます。
+フォーカスは Scene ビューの Frame Selected（`F` キー）相当の動作です。対象の階層全体の Renderer バウンズ（無い場合は Collider、どちらも無い場合は位置中心の単位バウンズ）が画面に収まる距離まで、カメラの向きを保ったまま ease-out イージング付きでスムーズに移動し、ピボット点（オービット中心）をバウンズ中心へ移します。アニメーション中にドラッグやスクロールを行うとその場で中断して通常操作に移行できます。スクリプトからは `Focus(Transform)` で任意の対象へフォーカスでき、`Focus(Transform, bool instant)` で即時移動を強制できます。直交投影カメラでは `orthographicSize` が対象の収まるサイズに更新されます。
 
 ### Sensitivity
 
