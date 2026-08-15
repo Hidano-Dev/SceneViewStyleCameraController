@@ -1,6 +1,6 @@
 {
   "name": "com.hidano.scene-view-style-camera-controller",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "displayName": "Scene View Style Camera Controller",
   "description": "Provides Scene-view-like camera controls (orbit, pan, dolly, look-around, flythrough, FoV) in Game view for any Camera component.",
   "unity": "6000.0",
