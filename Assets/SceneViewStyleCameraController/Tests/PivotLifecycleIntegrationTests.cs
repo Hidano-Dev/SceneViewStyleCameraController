@@ -273,11 +273,11 @@ namespace SceneViewStyleCameraController.Tests
         }
 
         // =================================================================
-        // 10.5: ホイールドリー後にピボット点のワールド座標が不変、pivotDistance が更新される
+        // 10.5: Alt+右ドラッグドリー後にピボット点のワールド座標が不変、pivotDistance が更新される
         // =================================================================
 
         [Test]
-        public void Dolly_PivotPoint_Unchanged_DistanceUpdated()
+        public void DollyDrag_PivotPoint_Unchanged_DistanceUpdated()
         {
             var state = new CameraState(
                 new Vector3(0f, 0f, -10f),
@@ -285,7 +285,7 @@ namespace SceneViewStyleCameraController.Tests
                 Vector3.zero,
                 10f);
 
-            var result = DollyHandler.ApplyScroll(state, 3f, 0.1f, MinPivotDistance);
+            var result = DollyHandler.ApplyDrag(state, 3f, 0.1f, MinPivotDistance);
 
             // ピボット点は不変
             Assert.AreEqual(state.pivotPoint, result.pivotPoint,
@@ -302,7 +302,7 @@ namespace SceneViewStyleCameraController.Tests
         }
 
         [Test]
-        public void Dolly_Backward_PivotPoint_Unchanged_DistanceIncreased()
+        public void DollyDrag_Backward_PivotPoint_Unchanged_DistanceIncreased()
         {
             var state = new CameraState(
                 new Vector3(0f, 0f, -10f),
@@ -310,7 +310,7 @@ namespace SceneViewStyleCameraController.Tests
                 Vector3.zero,
                 10f);
 
-            var result = DollyHandler.ApplyScroll(state, -3f, 0.1f, MinPivotDistance);
+            var result = DollyHandler.ApplyDrag(state, -3f, 0.1f, MinPivotDistance);
 
             Assert.AreEqual(state.pivotPoint, result.pivotPoint,
                 "Dolly backward must not change pivotPoint");
@@ -319,7 +319,7 @@ namespace SceneViewStyleCameraController.Tests
         }
 
         [Test]
-        public void Dolly_ClampedAtMinDistance_PivotPointUnchanged()
+        public void DollyDrag_ClampedAtMinDistance_PivotPointUnchanged()
         {
             var state = new CameraState(
                 new Vector3(0f, 0f, -10f),
@@ -328,7 +328,7 @@ namespace SceneViewStyleCameraController.Tests
                 10f);
 
             // 大きな前進量でピボット点を超えようとする
-            var result = DollyHandler.ApplyScroll(state, 100f, 0.1f, MinPivotDistance);
+            var result = DollyHandler.ApplyDrag(state, 100f, 0.1f, MinPivotDistance);
 
             Assert.AreEqual(state.pivotPoint, result.pivotPoint,
                 "Dolly clamped must not change pivotPoint");
@@ -337,11 +337,11 @@ namespace SceneViewStyleCameraController.Tests
         }
 
         // =================================================================
-        // ドラッグドリー後にピボット点がカメラと同量移動し、pivotDistance が維持される
+        // ホイールドリー後にピボット点がカメラと同量移動し、pivotDistance が維持される
         // =================================================================
 
         [Test]
-        public void DollyDrag_PivotPoint_MovesWithCamera_DistancePreserved()
+        public void DollyScroll_PivotPoint_MovesWithCamera_DistancePreserved()
         {
             var state = new CameraState(
                 new Vector3(0f, 0f, -10f),
@@ -349,7 +349,7 @@ namespace SceneViewStyleCameraController.Tests
                 Vector3.zero,
                 10f);
 
-            var result = DollyHandler.ApplyDrag(state, 3f, 0.1f, MinPivotDistance);
+            var result = DollyHandler.ApplyScroll(state, 3f, 0.1f, MinPivotDistance);
 
             // ピボット点はカメラと同一ベクトルで移動
             Vector3 cameraDelta = result.position - state.position;
@@ -360,10 +360,10 @@ namespace SceneViewStyleCameraController.Tests
 
             // pivotDistance は維持され、実距離とも一致
             Assert.AreEqual(state.pivotDistance, result.pivotDistance, 0.001f,
-                "Drag dolly must preserve pivotDistance");
+                "Scroll dolly must preserve pivotDistance");
             float actualDist = Vector3.Distance(result.position, result.pivotPoint);
             Assert.AreEqual(result.pivotDistance, actualDist, 0.001f,
-                "pivotDistance must match actual camera-to-pivot distance after drag dolly");
+                "pivotDistance must match actual camera-to-pivot distance after scroll dolly");
         }
 
         // =================================================================
@@ -437,8 +437,8 @@ namespace SceneViewStyleCameraController.Tests
             Assert.AreEqual(panCameraDelta.z, panPivotDelta.z, 0.001f);
             Assert.AreEqual(initialDist, afterPan.pivotDistance, 0.001f);
 
-            // 2. ドリー: ピボット点不変、pivotDistance 更新
-            var afterDolly = DollyHandler.ApplyScroll(afterPan, 2f, 0.1f, MinPivotDistance);
+            // 2. ドリー (Alt+右ドラッグ): ピボット点不変、pivotDistance 更新
+            var afterDolly = DollyHandler.ApplyDrag(afterPan, 2f, 0.1f, MinPivotDistance);
             Assert.AreEqual(afterPan.pivotPoint, afterDolly.pivotPoint);
             Assert.Less(afterDolly.pivotDistance, afterPan.pivotDistance);
 
@@ -484,8 +484,8 @@ namespace SceneViewStyleCameraController.Tests
             Assert.AreEqual(state.pivotDistance, afterFly.pivotDistance, 0.001f,
                 "FlyThrough must preserve pivotDistance");
 
-            // 2. ドリー: ピボット点不変、距離更新
-            var afterDolly = DollyHandler.ApplyScroll(afterFly, 5f, 0.1f, MinPivotDistance);
+            // 2. ドリー (Alt+右ドラッグ): ピボット点不変、距離更新
+            var afterDolly = DollyHandler.ApplyDrag(afterFly, 5f, 0.1f, MinPivotDistance);
             Assert.AreEqual(afterFly.pivotPoint, afterDolly.pivotPoint,
                 "Dolly after FlyThrough must not change pivotPoint");
 

@@ -228,7 +228,7 @@ namespace SceneViewStyleCameraController
                 {
                     state = PanHandler.Apply(state, frame.mouseDelta, GetPanSensitivity(), minPivotDistance);
                 }
-                // Alt + right drag → Dolly (drag-based, moves pivot together with camera)
+                // Alt + right drag → Dolly (drag-based, pivot stays fixed)
                 else if (frame.isAltHeld && frame.isRightButtonHeld)
                 {
                     float dollyDelta = frame.mouseDelta.x + frame.mouseDelta.y;
@@ -251,7 +251,7 @@ namespace SceneViewStyleCameraController
                 state = result.newState;
                 _currentFov = result.newFov;
             }
-            // Scroll without Shift → Dolly (scroll-based, pivot stays fixed)
+            // Scroll without Shift → Dolly (scroll-based, moves pivot together with camera)
             else if (!frame.isShiftHeld && hasScrollInput)
             {
                 state = DollyHandler.ApplyScroll(state, frame.scrollDelta, GetDollyScrollSensitivity(), minPivotDistance);

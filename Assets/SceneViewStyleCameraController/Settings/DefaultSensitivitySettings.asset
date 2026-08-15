@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: SceneViewStyleCameraController::SceneViewStyleCameraController.SensitivitySettings
   orbitSensitivity: 0.3
   panSensitivity: 0.001
-  dollyDragSensitivity: 0.005
+  dollyDragSensitivity: 0.003
   dollyScrollSensitivity: 0.1
   lookAroundSensitivity: 0.3
   flyMoveSensitivity: 5

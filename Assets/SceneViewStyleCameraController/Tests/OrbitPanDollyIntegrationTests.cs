@@ -111,7 +111,19 @@ namespace SceneViewStyleCameraController.Tests
             var state = CreateDefaultState();
             var result = DollyHandler.ApplyDrag(state, 5f, DollyDragSensitivity, MinPivotDistance);
 
-            // ドラッグドリーはピボットもカメラと同量移動し、距離は維持される
+            // ドラッグドリーはピボットを固定したままカメラのみ移動し、距離が更新される
+            Assert.AreEqual(state.pivotPoint, result.pivotPoint);
+            Assert.Less(result.pivotDistance, state.pivotDistance);
+            Assert.Greater(result.position.z, state.position.z);
+        }
+
+        [Test]
+        public void DollyScroll_FunctionsCorrectly()
+        {
+            var state = CreateDefaultState();
+            var result = DollyHandler.ApplyScroll(state, 3f, DollyScrollSensitivity, MinPivotDistance);
+
+            // スクロールドリーはピボットもカメラと同量移動し、距離は維持される
             Vector3 cameraDelta = result.position - state.position;
             Vector3 pivotDelta = result.pivotPoint - state.pivotPoint;
             Assert.AreEqual(cameraDelta.x, pivotDelta.x, 0.0001f);
@@ -122,21 +134,11 @@ namespace SceneViewStyleCameraController.Tests
         }
 
         [Test]
-        public void DollyScroll_FunctionsCorrectly()
-        {
-            var state = CreateDefaultState();
-            var result = DollyHandler.ApplyScroll(state, 3f, DollyScrollSensitivity, MinPivotDistance);
-
-            Assert.AreEqual(state.pivotPoint, result.pivotPoint);
-            Assert.Less(result.pivotDistance, state.pivotDistance);
-        }
-
-        [Test]
         public void Dolly_MinDistanceClamp_Works()
         {
             var state = CreateDefaultState();
-            // Attempt to dolly far past the pivot point
-            var result = DollyHandler.ApplyScroll(state, 100f, DollyScrollSensitivity, MinPivotDistance);
+            // Attempt to dolly far past the pivot point (2000 * 0.005 * 10 = 100 units)
+            var result = DollyHandler.ApplyDrag(state, 2000f, DollyDragSensitivity, MinPivotDistance);
 
             Assert.GreaterOrEqual(result.pivotDistance, MinPivotDistance);
             float actualDist = Vector3.Distance(result.pivotPoint, result.position);
@@ -147,7 +149,7 @@ namespace SceneViewStyleCameraController.Tests
         public void Dolly_PivotPointIsUnchanged()
         {
             var state = CreateDefaultState();
-            var result = DollyHandler.ApplyScroll(state, 5f, DollyScrollSensitivity, MinPivotDistance);
+            var result = DollyHandler.ApplyDrag(state, 5f, DollyDragSensitivity, MinPivotDistance);
 
             Assert.AreEqual(state.pivotPoint.x, result.pivotPoint.x, 0.0001f);
             Assert.AreEqual(state.pivotPoint.y, result.pivotPoint.y, 0.0001f);
@@ -176,9 +178,9 @@ namespace SceneViewStyleCameraController.Tests
             Assert.AreEqual(diffBeforePan.y, diffAfterPan.y, 0.001f);
             Assert.AreEqual(diffBeforePan.z, diffAfterPan.z, 0.001f);
 
-            // Step 3: Dolly
+            // Step 3: Dolly (Alt+右ドラッグ相当: ピボット固定)
             Vector3 pivotBeforeDolly = state.pivotPoint;
-            state = DollyHandler.ApplyScroll(state, 2f, DollyScrollSensitivity, MinPivotDistance);
+            state = DollyHandler.ApplyDrag(state, 2f, DollyDragSensitivity, MinPivotDistance);
             Assert.AreEqual(pivotBeforeDolly.x, state.pivotPoint.x, 0.001f,
                 "After dolly: pivotPoint must be unchanged");
             Assert.AreEqual(pivotBeforeDolly.y, state.pivotPoint.y, 0.001f);
@@ -283,8 +285,8 @@ namespace SceneViewStyleCameraController.Tests
         {
             var state = CreateDefaultState();
 
-            // Dolly all the way to min distance
-            state = DollyHandler.ApplyScroll(state, 100f, DollyScrollSensitivity, MinPivotDistance);
+            // Dolly all the way to min distance (2000 * 0.005 * 10 = 100 units)
+            state = DollyHandler.ApplyDrag(state, 2000f, DollyDragSensitivity, MinPivotDistance);
             Assert.AreEqual(MinPivotDistance, state.pivotDistance, 0.001f);
 
             // Orbit at min distance: pivotDistance must remain at min

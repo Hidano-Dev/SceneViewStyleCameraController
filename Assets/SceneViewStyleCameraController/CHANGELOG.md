@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- ドリー時のピボット追従の対応関係が本家 Scene ビューと逆になっていたのを修正（Alt + 右ドラッグはピボット固定でカメラのみ移動し最小距離でクランプ、マウスホイールはピボットをカメラと同量平行移動して距離を維持。1.1.0 での変更が逆の割り当てだった）
+
 ### Added
 
 - F キーによるフォーカス機能（Scene ビューの Frame Selected 相当）。対象の階層全体の Renderer バウンズ（無い場合は Collider、どちらも無い場合は位置中心の単位バウンズ）が画面に収まる距離まで、回転を保ったままカメラを移動し、ピボット点をバウンズ中心へ移す
