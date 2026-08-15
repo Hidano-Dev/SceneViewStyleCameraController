@@ -123,13 +123,9 @@ namespace SceneViewStyleCameraController.Tests
             var state = CreateDefaultState();
             var result = DollyHandler.ApplyScroll(state, 3f, DollyScrollSensitivity, MinPivotDistance);
 
-            // スクロールドリーはピボットもカメラと同量移動し、距離は維持される
-            Vector3 cameraDelta = result.position - state.position;
-            Vector3 pivotDelta = result.pivotPoint - state.pivotPoint;
-            Assert.AreEqual(cameraDelta.x, pivotDelta.x, 0.0001f);
-            Assert.AreEqual(cameraDelta.y, pivotDelta.y, 0.0001f);
-            Assert.AreEqual(cameraDelta.z, pivotDelta.z, 0.0001f);
-            Assert.AreEqual(state.pivotDistance, result.pivotDistance, 0.0001f);
+            // スクロールドリーもピボットを固定したままカメラのみ移動し、距離が更新される
+            Assert.AreEqual(state.pivotPoint, result.pivotPoint);
+            Assert.Less(result.pivotDistance, state.pivotDistance);
             Assert.Greater(result.position.z, state.position.z);
         }
 

@@ -115,11 +115,8 @@ namespace SceneViewStyleCameraController.Tests
 
             var resultChanged = DollyHandler.ApplyScroll(state, dollyAmount, settings.DollyScrollSensitivity, MinPivotDistance);
 
-            // スクロールドリーは pivotDistance を変えないため、移動量で比較する
-            float moveDefault = Vector3.Distance(state.position, resultDefault.position);
-            float moveChanged = Vector3.Distance(state.position, resultChanged.position);
-            Assert.That(Mathf.Abs(moveDefault - moveChanged) > 0.0001f,
-                "DollyScroll sensitivity change must produce different movement");
+            Assert.That(Mathf.Abs(resultDefault.pivotDistance - resultChanged.pivotDistance) > 0.0001f,
+                "DollyScroll sensitivity change must produce different pivot distance");
 
             Object.DestroyImmediate(settings);
         }

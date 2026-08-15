@@ -251,7 +251,7 @@ namespace SceneViewStyleCameraController
                 state = result.newState;
                 _currentFov = result.newFov;
             }
-            // Scroll without Shift → Dolly (scroll-based, moves pivot together with camera)
+            // Scroll without Shift → Dolly (scroll-based, pivot stays fixed)
             else if (!frame.isShiftHeld && hasScrollInput)
             {
                 state = DollyHandler.ApplyScroll(state, frame.scrollDelta, GetDollyScrollSensitivity(), minPivotDistance);

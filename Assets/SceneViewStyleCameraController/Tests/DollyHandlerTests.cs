@@ -263,7 +263,7 @@ namespace SceneViewStyleCameraController.Tests
         }
 
         // =================================================================
-        // ApplyScroll: ホイールドリー（ピボットもカメラと同時に移動）
+        // ApplyScroll: ホイールドリー（ApplyDrag と同一挙動: ピボット固定・カメラのみ移動）
         // =================================================================
 
         [Test]
@@ -289,29 +289,25 @@ namespace SceneViewStyleCameraController.Tests
         }
 
         [Test]
-        public void ApplyScroll_PivotMovesWithCamera()
+        public void ApplyScroll_PivotPointUnchanged()
         {
             var state = CreateDefaultState();
             var result = DollyHandler.ApplyScroll(state, 3f, DefaultSensitivity, DefaultMinPivotDistance);
 
-            Vector3 cameraDelta = result.position - state.position;
-            Vector3 pivotDelta = result.pivotPoint - state.pivotPoint;
-
-            Assert.AreEqual(cameraDelta.x, pivotDelta.x, 0.0001f);
-            Assert.AreEqual(cameraDelta.y, pivotDelta.y, 0.0001f);
-            Assert.AreEqual(cameraDelta.z, pivotDelta.z, 0.0001f);
+            Assert.AreEqual(state.pivotPoint, result.pivotPoint);
         }
 
         [Test]
-        public void ApplyScroll_PivotDistanceUnchanged()
+        public void ApplyScroll_PivotDistanceUpdated()
         {
             var state = CreateDefaultState();
             var result = DollyHandler.ApplyScroll(state, 3f, DefaultSensitivity, DefaultMinPivotDistance);
 
-            Assert.AreEqual(state.pivotDistance, result.pivotDistance, 0.0001f);
+            float expectedDistance = 10f - 3f; // 3 * 0.1 * 10 = 3 前進
+            Assert.AreEqual(expectedDistance, result.pivotDistance, 0.001f);
 
             float actualDistance = Vector3.Distance(result.pivotPoint, result.position);
-            Assert.AreEqual(state.pivotDistance, actualDistance, 0.001f);
+            Assert.AreEqual(result.pivotDistance, actualDistance, 0.001f);
         }
 
         [Test]
@@ -320,9 +316,9 @@ namespace SceneViewStyleCameraController.Tests
             var state = CreateDefaultState();
             var result = DollyHandler.ApplyScroll(state, 3f, DefaultSensitivity, DefaultMinPivotDistance);
 
-            // identity 回転なので前方は +Z。3 * 0.1 * 10 = 3 前進
-            Assert.AreEqual(state.position.z + 3f, result.position.z, 0.001f);
-            Assert.AreEqual(state.pivotPoint.z + 3f, result.pivotPoint.z, 0.001f);
+            // identity 回転なので前方は +Z。カメラは z=-10 から z=-7 へ近づく
+            Assert.Greater(result.position.z, state.position.z);
+            Assert.Less(result.pivotDistance, state.pivotDistance);
         }
 
         [Test]
@@ -331,21 +327,24 @@ namespace SceneViewStyleCameraController.Tests
             var state = CreateDefaultState();
             var result = DollyHandler.ApplyScroll(state, -3f, DefaultSensitivity, DefaultMinPivotDistance);
 
+            // 後退するので z が減少、pivotDistance が増加
             Assert.Less(result.position.z, state.position.z);
-            Assert.Less(result.pivotPoint.z, state.pivotPoint.z);
-            Assert.AreEqual(state.pivotDistance, result.pivotDistance, 0.0001f);
+            Assert.Greater(result.pivotDistance, state.pivotDistance);
+            Assert.AreEqual(state.pivotPoint, result.pivotPoint);
         }
 
         [Test]
-        public void ApplyScroll_CanTravelPastOriginalPivotPoint()
+        public void ApplyScroll_OvershootPivotPoint_ClampsProperly()
         {
-            // ピボットが同時に動くため、元のピボット位置を通り越して前進し続けられる
             var state = CreateDefaultState();
+            // pivotDistance=10 のところ 20 前進しようとする → クランプ
             var result = DollyHandler.ApplyScroll(state, 20f, DefaultSensitivity, DefaultMinPivotDistance);
 
-            // 20 * 0.1 * 10 = 20 前進 → z = -10 + 20 = +10（元のピボット z=0 を超えている）
-            Assert.AreEqual(10f, result.position.z, 0.001f);
-            Assert.AreEqual(state.pivotDistance, result.pivotDistance, 0.0001f);
+            Assert.AreEqual(DefaultMinPivotDistance, result.pivotDistance, 0.001f);
+            Assert.AreEqual(state.pivotPoint, result.pivotPoint);
+
+            float actualDistance = Vector3.Distance(result.pivotPoint, result.position);
+            Assert.AreEqual(DefaultMinPivotDistance, actualDistance, 0.001f);
         }
 
         [Test]
@@ -388,7 +387,7 @@ namespace SceneViewStyleCameraController.Tests
             var result = DollyHandler.ApplyScroll(state, 3f, DefaultSensitivity, DefaultMinPivotDistance);
 
             Assert.Greater(result.position.x, state.position.x);
-            Assert.Greater(result.pivotPoint.x, state.pivotPoint.x);
+            Assert.AreEqual(state.pivotPoint, result.pivotPoint);
             Assert.AreEqual(state.position.y, result.position.y, 0.001f);
         }
     }
